@@ -5,10 +5,18 @@
   02. Image upload    ([data-upload] preview + remove)
   03. Tabs            (.cs_dash_set_tabs / .cs_dash_set_panel)
 ===============================================================*/
-(function ($) {
+(() => {
   "use strict";
 
-  $(function () {
+  const ready = (fn) => {
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", fn);
+    } else {
+      fn();
+    }
+  };
+
+  ready(() => {
     checkAll();
     imageUpload();
     tabs();
@@ -18,18 +26,21 @@
     01. Check all
   -------------------------------------------------------------*/
   function checkAll() {
-    $("[data-check-all]").each(function () {
-      const $master = $(this);
-      const $items = $('input[name="' + $master.data("check-all") + '"]');
+    document.querySelectorAll("[data-check-all]").forEach((master) => {
+      const items = [...document.querySelectorAll(`input[name="${master.dataset.checkAll}"]`)];
 
-      $master.on("change", function () {
-        $items.prop("checked", this.checked);
+      master.addEventListener("change", () => {
+        items.forEach((item) => {
+          item.checked = master.checked;
+        });
       });
 
-      $items.on("change", function () {
-        const checked = $items.filter(":checked").length;
-        $master.prop("checked", checked === $items.length);
-        $master.prop("indeterminate", checked > 0 && checked < $items.length);
+      items.forEach((item) => {
+        item.addEventListener("change", () => {
+          const checked = items.filter((el) => el.checked).length;
+          master.checked = checked === items.length;
+          master.indeterminate = checked > 0 && checked < items.length;
+        });
       });
     });
   }
@@ -38,27 +49,40 @@
     02. Image upload preview
   -------------------------------------------------------------*/
   function imageUpload() {
-    $("[data-upload]").each(function () {
-      const $box = $(this);
-      const $input = $box.find('input[type="file"]');
-      const $img = $box.find(".cs_dash_set_upload_img");
+    document.querySelectorAll("[data-upload]").forEach((box) => {
+      const inputs = box.querySelectorAll('input[type="file"]');
+      const imgs = box.querySelectorAll(".cs_dash_set_upload_img");
       let objectUrl = null;
 
-      $input.on("change", function () {
-        const file = this.files && this.files[0];
-        if (!file || !/^image\//.test(file.type)) return;
-        if (objectUrl) URL.revokeObjectURL(objectUrl);
-        objectUrl = URL.createObjectURL(file);
-        $img.attr("src", objectUrl).prop("hidden", false);
-        $box.addClass("cs_has_image");
+      const setImage = (src, hidden) => {
+        imgs.forEach((img) => {
+          img.setAttribute("src", src);
+          img.hidden = hidden;
+        });
+      };
+
+      inputs.forEach((input) => {
+        input.addEventListener("change", () => {
+          const file = input.files?.[0];
+          if (!file || !/^image\//.test(file.type)) return;
+          if (objectUrl) URL.revokeObjectURL(objectUrl);
+          objectUrl = URL.createObjectURL(file);
+          setImage(objectUrl, false);
+          box.classList.add("cs_has_image");
+        });
       });
 
-      $box.find(".cs_dash_set_upload_remove").on("click", function () {
-        if (objectUrl) URL.revokeObjectURL(objectUrl);
-        objectUrl = null;
-        $input.val("");
-        $img.attr("src", "").prop("hidden", true);
-        $box.removeClass("cs_has_image");
+      box.querySelectorAll(".cs_dash_set_upload_remove").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (objectUrl) URL.revokeObjectURL(objectUrl);
+          objectUrl = null;
+          inputs.forEach((input) => {
+            input.value = "";
+          });
+          // 1x1 transparent GIF: keeps the <img> valid (src must not be empty)
+          setImage("data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==", true);
+          box.classList.remove("cs_has_image");
+        });
       });
     });
   }
@@ -67,38 +91,45 @@
     03. Tabs
   -------------------------------------------------------------*/
   function tabs() {
-    $(".cs_dash_set_tabs").each(function () {
-      const $tabs = $(this).find('[role="tab"]');
+    document.querySelectorAll(".cs_dash_set_tabs").forEach((tablist) => {
+      const tabEls = [...tablist.querySelectorAll('[role="tab"]')];
 
-      function activate($tab) {
-        $tabs.each(function () {
-          const on = this === $tab[0];
-          $(this)
-            .toggleClass("active", on)
-            .attr({ "aria-selected": on, tabindex: on ? null : -1 });
-          $("#" + $(this).attr("aria-controls"))
-            .toggleClass("active", on)
-            .prop("hidden", !on);
+      const activate = (target) => {
+        tabEls.forEach((tab) => {
+          const on = tab === target;
+          tab.classList.toggle("active", on);
+          tab.setAttribute("aria-selected", String(on));
+          if (on) {
+            tab.removeAttribute("tabindex");
+          } else {
+            tab.setAttribute("tabindex", "-1");
+          }
+          const panel = document.getElementById(tab.getAttribute("aria-controls"));
+          if (panel) {
+            panel.classList.toggle("active", on);
+            panel.hidden = !on;
+          }
         });
-      }
+      };
 
-      $tabs.on("click", function () {
-        activate($(this));
-      });
+      tabEls.forEach((tab, i) => {
+        tab.addEventListener("click", () => {
+          activate(tab);
+        });
 
-      $tabs.on("keydown", function (e) {
-        const i = $tabs.index(this);
-        let next = null;
-        if (e.key === "ArrowRight") next = (i + 1) % $tabs.length;
-        if (e.key === "ArrowLeft") next = (i - 1 + $tabs.length) % $tabs.length;
-        if (e.key === "Home") next = 0;
-        if (e.key === "End") next = $tabs.length - 1;
-        if (next === null) return;
-        e.preventDefault();
-        const $target = $tabs.eq(next);
-        activate($target);
-        $target.trigger("focus");
+        tab.addEventListener("keydown", (e) => {
+          let next = null;
+          if (e.key === "ArrowRight") next = (i + 1) % tabEls.length;
+          if (e.key === "ArrowLeft") next = (i - 1 + tabEls.length) % tabEls.length;
+          if (e.key === "Home") next = 0;
+          if (e.key === "End") next = tabEls.length - 1;
+          if (next === null) return;
+          e.preventDefault();
+          const target = tabEls[next];
+          activate(target);
+          target.focus();
+        });
       });
     });
   }
-})(jQuery);
+})();

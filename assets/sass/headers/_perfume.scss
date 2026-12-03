@@ -1,8 +1,6 @@
-/*---------------------------------------------------------
-  perfume header
-  Figma: PERFUME > HOME > header (3178:1352),
-  PRODUCT DETAILS / PRODUCT GRID header (3241:530 / 3255:2587)
------------------------------------------------------------*/
+/*============================================================
+  07.23 Perfume header
+==============================================================*/
 .cs_header_perfume {
   .cs_top_header {
     color: #191919;
@@ -174,9 +172,14 @@
       display: contents;
     }
 
-    .cs_header_actions>.cs_header_dropdown_wrap {
+    .cs_header_search_toggle {
       order: 2;
       margin-left: auto;
+    }
+
+    .cs_header_actions>.cs_header_dropdown_wrap {
+      order: 2;
+      margin-left: 20px;
     }
 
     .cs_header_cart {

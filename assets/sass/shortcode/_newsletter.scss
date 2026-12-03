@@ -1,6 +1,6 @@
-/*==================================================
- Newsletter
-====================================================*/
+/*============================================================
+  21. Newsletter
+==============================================================*/
 .cs_newsletter_style_1,
 .cs_newsletter_style_2,
 .cs_newsletter_style_3 {
@@ -21,7 +21,7 @@
       padding: 10px 15px;
       border: 0;
       outline: 0;
-      color: var(--dark-dark-color);
+      color: #191919; // always on a white field / white hover fill
     }
 
     .cs_btn_style_1 {
@@ -30,8 +30,20 @@
       }
 
       &:hover {
-        color: var(--dark-dark-color);
+        color: #191919; // always on a white field / white hover fill
       }
+    }
+  }
+
+  /* Dark mode: the primary button is already white, so a white hover fill
+     would not show – use the accent colour instead */
+  .cs_dark & .cs_newsletter_form .cs_btn_style_1.cs_primary_bg {
+    &:before {
+      background-color: var(--accent-color);
+    }
+
+    &:hover {
+      color: #fff;
     }
   }
 

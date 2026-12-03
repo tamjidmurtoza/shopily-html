@@ -6,24 +6,26 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Shopily - Multivendor eCommerce Website HTML Template">
+    <meta name="description" content="Shopily - Multivendor eCommerce Marketplace Template With Admin & Seller Dashboard">
     <meta name="author" content="Laralink">
     <!-- Site Title -->
-    <title>Shopily - Seller Profile</title>
+    <title>Seller Profile | Shopily - Multivendor eCommerce Marketplace Template With Admin & Seller Dashboard | Laralink</title>
     <link rel="icon" href="../assets/img/favicon.webp">
     <!-- Stylesheets -->
     <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../assets/css/tom-select.min.css">
     <link rel="stylesheet" href="../assets/css/style.css">
   </head>
 
   <body class="cs_dashboard_body">
+    <script>try{var q=/[?&]dir=(rtl|ltr)/.exec(location.search),d=q?q[1]:localStorage.getItem("shopily-dir");q&&localStorage.setItem("shopily-dir",d);d&&document.documentElement.setAttribute("dir",d)}catch(e){}</script>
     <!-- Start Sidebar -->
     <aside class="cs_dash_sidebar" id="dashSidebar">
       <div class="cs_dash_sidebar_header">
         <a href="index.html" class="cs_dash_logo" aria-label="Shopily seller dashboard">
           <span class="cs_dash_logo_icon">
-            <img src="../assets/img/dashboard/logo-circle.svg" alt="" class="cs_dash_logo_circle">
-            <img src="../assets/img/dashboard/logo-bag.png" alt="" class="cs_dash_logo_bag">
+            <img src="../assets/img/dashboard/logo-circle.svg" alt="Shopily logo" class="cs_dash_logo_circle" width="55" height="55">
+            <img src="../assets/img/dashboard/logo-bag.png" alt="Shopily logo" class="cs_dash_logo_bag" width="512" height="512">
           </span>
           <span>Shopily</span>
         </a>
@@ -35,84 +37,88 @@
         <ul>
           <li>
             <a href="index.html" class="cs_dash_nav_link">
-              <img src="../assets/img/dashboard/icon-home.svg" alt="" class="cs_dash_nav_icon">
+              <img src="../assets/img/dashboard/icon-home.svg" alt="Dashboard icon" class="cs_dash_nav_icon" width="25" height="25">
               <span>Dashboard</span>
             </a>
           </li>
           <li class="cs_dash_has_sub">
             <button type="button" class="cs_dash_nav_link" aria-expanded="false">
-              <img src="../assets/img/dashboard/icon-box-open.svg" alt="" class="cs_dash_nav_icon">
+              <img src="../assets/img/dashboard/icon-box-open.svg" alt="Product icon" class="cs_dash_nav_icon" width="25" height="25">
               <span>Product</span>
-              <img src="../assets/img/dashboard/icon-caret.svg" alt="" class="cs_dash_nav_caret">
+              <img src="../assets/img/dashboard/icon-caret.svg" alt="Dropdown arrow" class="cs_dash_nav_caret" width="12" height="7">
             </button>
             <ul class="cs_dash_submenu">
-              <li><a href="add-product.html"><img src="../assets/img/dashboard/submenu-dot.svg" alt="">Add New Product</a></li>
-              <li><a href="products.html"><img src="../assets/img/dashboard/submenu-dot.svg" alt="">All Product</a></li>
-              <li><a href="categories.html"><img src="../assets/img/dashboard/submenu-dot.svg" alt="">Category</a></li>
-              <li><a href="attributes.html"><img src="../assets/img/dashboard/submenu-dot.svg" alt="">Attribute</a></li>
+              <li><a href="add-product.html"><img src="../assets/img/dashboard/submenu-dot.svg" alt="Submenu bullet" width="11" height="11">Add New Product</a></li>
+              <li><a href="products.html"><img src="../assets/img/dashboard/submenu-dot.svg" alt="Submenu bullet" width="11" height="11">All Product</a></li>
+              <li><a href="categories.html"><img src="../assets/img/dashboard/submenu-dot.svg" alt="Submenu bullet" width="11" height="11">Category</a></li>
+              <li><a href="attributes.html"><img src="../assets/img/dashboard/submenu-dot.svg" alt="Submenu bullet" width="11" height="11">Attribute</a></li>
             </ul>
           </li>
           <li>
             <a href="pos.html" class="cs_dash_nav_link">
-              <img src="../assets/img/dashboard/icon-pos.svg" alt="" class="cs_dash_nav_icon">
+              <img src="../assets/img/dashboard/icon-pos.svg" alt="POS Manager icon" class="cs_dash_nav_icon" width="25" height="25">
               <span>POS Manager</span>
             </a>
           </li>
           <li class="cs_dash_has_sub">
             <button type="button" class="cs_dash_nav_link" aria-expanded="false">
-              <img src="../assets/img/dashboard/icon-cart.svg" alt="" class="cs_dash_nav_icon">
+              <img src="../assets/img/dashboard/icon-cart.svg" alt="Orders icon" class="cs_dash_nav_icon" width="25" height="25">
               <span>Orders</span>
-              <img src="../assets/img/dashboard/icon-caret.svg" alt="" class="cs_dash_nav_caret">
+              <img src="../assets/img/dashboard/icon-caret.svg" alt="Dropdown arrow" class="cs_dash_nav_caret" width="12" height="7">
             </button>
             <ul class="cs_dash_submenu">
-              <li><a href="orders.html"><img src="../assets/img/dashboard/submenu-dot.svg" alt="">All Orders</a></li>
+              <li><a href="orders.html"><img src="../assets/img/dashboard/submenu-dot.svg" alt="Submenu bullet" width="11" height="11">All Orders</a></li>
             </ul>
           </li>
           <li>
             <a href="commission-history.html" class="cs_dash_nav_link">
-              <img src="../assets/img/dashboard/icon-shop.svg" alt="" class="cs_dash_nav_icon">
-              <span>Commission</span>
+              <img src="../assets/img/dashboard/icon-shop.svg" alt="Sellers icon" class="cs_dash_nav_icon" width="25" height="25">
+              <span>Sellers</span>
             </a>
           </li>
           <li>
-            <a href="#" class="cs_dash_nav_link">
-              <img src="../assets/img/dashboard/icon-headset.svg" alt="" class="cs_dash_nav_icon">
+            <a href="support-tickets.html" class="cs_dash_nav_link">
+              <img src="../assets/img/dashboard/icon-headset.svg" alt="Support icon" class="cs_dash_nav_icon" width="25" height="25">
               <span>Support</span>
             </a>
           </li>
           <li>
             <a href="chat.html" class="cs_dash_nav_link">
-              <img src="../assets/img/dashboard/icon-messages.svg" alt="" class="cs_dash_nav_icon">
+              <img src="../assets/img/dashboard/icon-messages.svg" alt="Message icon" class="cs_dash_nav_icon" width="25" height="25">
               <span>Message</span>
             </a>
           </li>
-          <li>
-            <a href="#" class="cs_dash_nav_link">
-              <img src="../assets/img/dashboard/icon-refund.svg" alt="" class="cs_dash_nav_icon">
+          <li class="cs_dash_has_sub">
+            <button type="button" class="cs_dash_nav_link" aria-expanded="false">
+              <img src="../assets/img/dashboard/icon-refund.svg" alt="Refund icon" class="cs_dash_nav_icon" width="25" height="25">
               <span>Refund</span>
-            </a>
+              <img src="../assets/img/dashboard/icon-caret.svg" alt="Dropdown arrow" class="cs_dash_nav_caret" width="12" height="7">
+            </button>
+            <ul class="cs_dash_submenu">
+              <li><a href="refund-request.html"><img src="../assets/img/dashboard/submenu-dot.svg" alt="Submenu bullet" width="11" height="11">Refund Request</a></li>
+            </ul>
           </li>
           <li>
             <a href="wallet.html" class="cs_dash_nav_link">
-              <img src="../assets/img/dashboard/icon-card.svg" alt="" class="cs_dash_nav_icon">
+              <img src="../assets/img/dashboard/icon-card.svg" alt="Wallet icon" class="cs_dash_nav_icon" width="25" height="19">
               <span>Wallet</span>
             </a>
           </li>
           <li>
             <a href="coupons.html" class="cs_dash_nav_link">
-              <img src="../assets/img/dashboard/icon-badge-percent.svg" alt="" class="cs_dash_nav_icon">
+              <img src="../assets/img/dashboard/icon-badge-percent.svg" alt="Coupon icon" class="cs_dash_nav_icon" width="25" height="25">
               <span>Coupon</span>
             </a>
           </li>
           <li>
             <a href="profile.html" class="cs_dash_nav_link">
-              <img src="../assets/img/dashboard/icon-settings.svg" alt="" class="cs_dash_nav_icon">
+              <img src="../assets/img/dashboard/icon-settings.svg" alt="Settings icon" class="cs_dash_nav_icon" width="25" height="25">
               <span>Settings</span>
             </a>
           </li>
           <li>
-            <a href="../index.html" class="cs_dash_nav_link">
-              <img src="../assets/img/dashboard/icon-sign-out.svg" alt="" class="cs_dash_nav_icon">
+            <a href="../login.html" class="cs_dash_nav_link">
+              <img src="../assets/img/dashboard/icon-sign-out.svg" alt="Logout icon" class="cs_dash_nav_icon" width="25" height="25">
               <span>Logout</span>
             </a>
           </li>
@@ -133,31 +139,38 @@
         </div>
         <div class="cs_dash_topbar_right">
           <div class="cs_dash_topbar_icons">
-            <button type="button" class="cs_dash_lang" aria-label="Change language">
-              <img src="../assets/img/dashboard/icon-lang.svg" alt="">
-            </button>
+            <div class="cs_dash_lang_wrap">
+              <button type="button" class="cs_dash_lang" aria-label="Change language" aria-expanded="false" aria-haspopup="true">
+                <img src="../assets/img/dashboard/icon-lang.svg" alt="" width="23" height="23">
+              </button>
+              <ul class="cs_dash_lang_dropdown" aria-label="Languages">
+                <li><button type="button" class="active" data-lang="en" data-lang-flag="../assets/img/dashboard/icon-lang.svg"><img src="../assets/img/dashboard/icon-lang.svg" alt="" width="23" height="23">English</button></li>
+                <li><button type="button" data-lang="es" data-lang-flag="../assets/img/dashboard/flag-es.svg"><img src="../assets/img/dashboard/flag-es.svg" alt="" width="23" height="23">Spanish</button></li>
+                <li><button type="button" data-lang="fr" data-lang-flag="../assets/img/dashboard/flag-fr.svg"><img src="../assets/img/dashboard/flag-fr.svg" alt="" width="23" height="23">French</button></li>
+              </ul>
+            </div>
             <button type="button" class="cs_dash_mode_toggle" aria-label="Toggle dark mode">
-              <img src="../assets/img/dashboard/icon-dark.svg" alt="">
+              <img src="../assets/img/dashboard/icon-dark.svg" alt="Dark mode icon" width="25" height="25">
             </button>
             <a href="chat.html" class="cs_dash_notification" aria-label="Notifications, 11 unread">
-              <img src="../assets/img/dashboard/icon-bell.svg" alt="">
+              <img src="../assets/img/dashboard/icon-bell.svg" alt="Notifications, 11 unread" width="24" height="25">
               <span class="cs_dash_notification_count">11</span>
             </a>
           </div>
           <div class="cs_dash_profile">
             <button type="button" class="cs_dash_profile_btn" aria-expanded="false" aria-haspopup="true">
-              <img src="../assets/img/dashboard/avatar.png" alt="Andrew Karla">
+              <img src="../assets/img/dashboard/avatar.png" alt="Andrew Karla" width="640" height="960">
               <span class="cs_dash_profile_info">
                 <span>
                   <span class="cs_dash_profile_name">Andrew Karla</span>
-                  <span class="cs_dash_profile_role">Seller</span>
+                  <span class="cs_dash_profile_role">Super Admin</span>
                 </span>
-                <img src="../assets/img/dashboard/icon-caret-down.svg" alt="">
+                <img src="../assets/img/dashboard/icon-caret-down.svg" alt="Dropdown arrow" width="22" height="22">
               </span>
             </button>
             <ul class="cs_dash_profile_dropdown">
-              <li><a href="profile.html">Edit Profile</a></li>
-              <li><a href="../index.html">Log Out</a></li>
+              <li><a href="profile.html"><img src="../assets/img/dashboard/icon-user-edit.svg" alt="" class="cs_dash_profile_dropdown_icon" width="24" height="24">Edit Profile</a></li>
+              <li><a href="../login.html"><img src="../assets/img/dashboard/icon-sign-out.svg" alt="" class="cs_dash_profile_dropdown_icon" width="25" height="25">Log Out</a></li>
             </ul>
           </div>
         </div>
@@ -175,7 +188,8 @@
         </div>
 
         <!-- Basic Info -->
-        <form class="cs_dash_set_panel active" id="panelBasic" role="tabpanel" aria-labelledby="tabBasic" action="#">
+        <div class="cs_dash_set_panel active" id="panelBasic" role="tabpanel" aria-labelledby="tabBasic">
+          <form class="cs_dash_set_panel_form" action="#">
           <div class="cs_dash_set_profile_grid">
             <div class="cs_dash_set_profile_fields">
               <div class="cs_dash_form_group">
@@ -188,7 +202,7 @@
               </div>
               <div class="cs_dash_form_group">
                 <label class="cs_dash_label cs_dash_set_label" for="businessSlogan">Business Slogan</label>
-                <input type="text" id="businessSlogan" class="cs_dash_input" value="Gadget &amp; Gear Soloution">
+                <input type="text" id="businessSlogan" class="cs_dash_input" value="Gadget & Gear Soloution">
               </div>
               <div class="cs_dash_form_group">
                 <label class="cs_dash_label cs_dash_set_label" for="sellerEmail">Email</label>
@@ -205,14 +219,14 @@
                 <span class="cs_dash_label cs_dash_set_label" id="storeLogoLabel">Upload Logo</span>
                 <div class="cs_dash_set_upload_row">
                   <div class="cs_dash_set_upload" data-upload>
-                    <img src="" alt="Store logo preview" class="cs_dash_set_upload_img" hidden>
+                    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Store logo preview" class="cs_dash_set_upload_img" hidden decoding="async">
                     <label class="cs_dash_set_upload_add" for="storeLogo">
                       <span class="cs_dash_set_upload_icon" aria-hidden="true">+</span>
                       <span class="visually-hidden">Choose store logo</span>
                     </label>
                     <input type="file" id="storeLogo" accept="image/*" class="visually-hidden" aria-labelledby="storeLogoLabel">
                     <button type="button" class="cs_dash_set_upload_remove" aria-label="Remove logo">
-                      <img src="../assets/img/dashboard/icon-delete.svg" alt="">
+                      <img src="../assets/img/dashboard/icon-delete.svg" alt="Remove logo" loading="lazy" decoding="async" width="20" height="24">
                     </button>
                   </div>
                   <p class="cs_dash_set_upload_hint">Recommended image size is 200x200</p>
@@ -221,14 +235,14 @@
               <div class="cs_dash_form_group mb-0">
                 <span class="cs_dash_label cs_dash_set_label" id="storeBannerLabel">Upload Banner</span>
                 <div class="cs_dash_set_upload cs_dash_set_upload_banner" data-upload>
-                  <img src="" alt="Store banner preview" class="cs_dash_set_upload_img" hidden>
+                  <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Store banner preview" class="cs_dash_set_upload_img" hidden decoding="async">
                   <label class="cs_dash_set_upload_add" for="storeBanner">
                     <span class="cs_dash_set_upload_icon" aria-hidden="true">+</span>
                     <span class="visually-hidden">Choose store banner</span>
                   </label>
                   <input type="file" id="storeBanner" accept="image/*" class="visually-hidden" aria-labelledby="storeBannerLabel">
                   <button type="button" class="cs_dash_set_upload_remove" aria-label="Remove banner">
-                    <img src="../assets/img/dashboard/icon-delete.svg" alt="">
+                    <img src="../assets/img/dashboard/icon-delete.svg" alt="Remove banner" loading="lazy" decoding="async" width="20" height="24">
                   </button>
                 </div>
                 <p class="cs_dash_set_upload_hint text-center">Recommended image size is 1600x400</p>
@@ -236,13 +250,15 @@
             </div>
           </div>
         </form>
+        </div>
 
         <!-- Address -->
-        <form class="cs_dash_set_panel" id="panelAddress" role="tabpanel" aria-labelledby="tabAddress" action="#" hidden>
+        <div class="cs_dash_set_panel" id="panelAddress" role="tabpanel" aria-labelledby="tabAddress" hidden>
+          <form class="cs_dash_set_panel_form" action="#">
           <div class="cs_dash_set_profile_fields">
             <div class="cs_dash_form_group">
               <label class="cs_dash_label cs_dash_set_label" for="addrStreet">Street Address</label>
-              <input type="text" id="addrStreet" class="cs_dash_input" value="2972 Westheimer Rd" autocomplete="street-address">
+              <input type="text" id="addrStreet" class="cs_dash_input" value="2972 Westheimer Rd" autocomplete="address-line1">
             </div>
             <div class="row gx-4">
               <div class="col-sm-6 cs_dash_form_group">
@@ -270,9 +286,11 @@
             <button type="submit" class="cs_dash_btn cs_green cs_dash_set_submit">Save</button>
           </div>
         </form>
+        </div>
 
         <!-- Payment Method -->
-        <form class="cs_dash_set_panel" id="panelPayment" role="tabpanel" aria-labelledby="tabPayment" action="#" hidden>
+        <div class="cs_dash_set_panel" id="panelPayment" role="tabpanel" aria-labelledby="tabPayment" hidden>
+          <form class="cs_dash_set_panel_form" action="#">
           <div class="cs_dash_set_profile_fields">
             <div class="cs_dash_form_group">
               <label class="cs_dash_label cs_dash_set_label" for="payMethod">Payout Method</label>
@@ -296,9 +314,11 @@
             <button type="submit" class="cs_dash_btn cs_green cs_dash_set_submit">Save</button>
           </div>
         </form>
+        </div>
 
         <!-- Change Password -->
-        <form class="cs_dash_set_panel" id="panelPassword" role="tabpanel" aria-labelledby="tabPassword" action="#" hidden>
+        <div class="cs_dash_set_panel" id="panelPassword" role="tabpanel" aria-labelledby="tabPassword" hidden>
+          <form class="cs_dash_set_panel_form" action="#">
           <div class="cs_dash_set_profile_fields">
             <div class="cs_dash_form_group">
               <label class="cs_dash_label cs_dash_set_label" for="pwCurrent">Current Password</label>
@@ -315,12 +335,13 @@
             <button type="submit" class="cs_dash_btn cs_green cs_dash_set_submit">Update Password</button>
           </div>
         </form>
+        </div>
       </div>
       <!-- End Seller Details -->
     </main>
 
     <!-- Scripts -->
-    <script src="../assets/js/jquery.min.js"></script>
+    <script src="../assets/js/tom-select.min.js"></script>
     <script src="../assets/js/dashboard.js"></script>
     <script src="../assets/js/dashboard-settings.js"></script>
   </body>

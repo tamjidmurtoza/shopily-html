@@ -1,6 +1,6 @@
-/*=============================================================
-  18. Products Styling
-===============================================================*/
+/*============================================================
+  25. Products
+==============================================================*/
 .cs_product_style_1 {
   width: 100%;
   height: 100%;
@@ -1343,9 +1343,9 @@
   }
 }
 
-/*==========================================================
- Products Layouts & Grid
-============================================================*/
+/*============================================================
+  Products Layouts & Grid
+==============================================================*/
 .cs_products_grid_style_1 {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
@@ -2137,9 +2137,9 @@
   }
 }
 
-/*==========================================================
- Products Filter Options
-============================================================*/
+/*============================================================
+  Products Filter Options
+==============================================================*/
 .cs_product_filter_style_1 {
   width: min(100%, 235px);
 
@@ -2215,9 +2215,9 @@
   }
 }
 
-/*=============================================
+/*============================================================
   Form and input Components Contact Section
-===============================================*/
+==============================================================*/
 
 .cs_custom_checkbox {
   display: inline-block;
@@ -2292,9 +2292,9 @@ input[type="number"] {
   -moz-appearance: textfield;
 }
 
-/*=================================================
- Products Quantity Controls Buttons
-===================================================*/
+/*============================================================
+  Products Quantity Controls Buttons
+==============================================================*/
 .cs_quantity_controls {
   width: 94px;
   display: flex;
@@ -2324,9 +2324,9 @@ input[type="number"] {
   }
 }
 
-/*=================================================
- Products View
-===================================================*/
+/*============================================================
+  Products View
+==============================================================*/
 .cs_products {
   flex: 1;
   padding-left: 20px;
@@ -2345,6 +2345,90 @@ input[type="number"] {
   @media (max-width: 991px) {
     flex-direction: column;
     gap: 40px;
+
+    >.cs_product_filter_style_1 {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1112;
+      width: min(100%, 320px);
+      height: 100%;
+      padding: 0 24px 24px;
+      overflow-y: auto;
+      background-color: var(--white-color);
+      transform: translateX(-100%);
+      transition: transform 0.3s cubic-bezier(0.5, 0.1, 0.5, 1);
+
+      &.active {
+        transform: translateX(0);
+      }
+
+      .cs_filter_heading {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        margin: 0 -24px 24px !important;
+        padding: 18px 60px 18px 24px;
+        background-color: var(--white-color);
+        border-bottom: 1px solid var(--gray-color2);
+      }
+    }
+  }
+}
+
+.cs_shop_filter_toggle,
+.cs_shop_filter_close,
+.cs_shop_filter_overlay {
+  display: none;
+}
+
+@media (max-width: 991px) {
+  .cs_shop_filter_toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px;
+    border: 1px solid var(--gray-color2);
+    border-radius: 5px;
+    background-color: transparent;
+    color: var(--primary-color);
+
+    &:hover {
+      color: var(--accent-color);
+    }
+  }
+
+  .cs_shop_filter_close {
+    display: flex;
+    position: absolute;
+    top: 50%;
+    right: 20px;
+    transform: translateY(-50%);
+    border: 0;
+    padding: 0;
+    background-color: transparent;
+    color: var(--primary-color);
+
+    &:hover {
+      color: var(--red-color);
+    }
+  }
+
+  .cs_shop_filter_overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 1111;
+    background-color: var(--primary-color);
+    opacity: 0;
+    visibility: hidden;
+    cursor: zoom-out;
+    transition: all 0.3s ease;
+
+    &.active {
+      opacity: 0.2;
+      visibility: visible;
+    }
   }
 }
 
@@ -2392,9 +2476,9 @@ input[type="number"] {
   }
 }
 
-/*=========================================================
- Tom Select For Select Element
-===========================================================*/
+/*============================================================
+  Tom Select For Select Element
+==============================================================*/
 .tom_select {
   position: relative;
 
@@ -2413,46 +2497,67 @@ input[type="number"] {
     transition: all 0.3s ease;
   }
 
+  &.ts-wrapper {
+    min-width: 190px;
+  }
+
   .ts-control {
-    width: 190px;
-    padding: 10px 15px;
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 40px 10px 15px;
     font-size: 16px;
     border: 1px solid var(--secondary-color);
+    border-radius: 5px;
+    cursor: pointer;
 
-    input {
-      min-width: auto;
+    .item {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
     }
   }
 
   .ts-control,
-  .ts-control input,
   .ts-dropdown {
     color: var(--secondary-color);
     font-size: 16px;
   }
 
-  .ts-dropdown {
-    border: 1px solid var(--secondary-color);
-    border-radius: 5px;
-    overflow: hidden;
+  .ts-control,
+  &.input-active .ts-control {
+    background-color: transparent !important;
   }
 
-  .ts-dropdown,
-  .ts-control,
-  .input-active {
-    background-color: transparent !important;
-    color: var(--secondary-color);
+  .ts-dropdown {
+    left: 0;
+    width: 100%;
+    margin-top: 6px;
+    z-index: 20;
+    border: 1px solid var(--gray-color2);
+    border-radius: 5px;
+    overflow: hidden;
+    background-color: var(--white-color) !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  }
+
+  .ts-dropdown-content {
+    max-height: 320px;
   }
 
   .ts-dropdown .option {
-    padding: 10px;
+    padding: 10px 15px;
     background-color: transparent;
+    cursor: pointer;
   }
 
-  .ts-dropdown .option.selected,
   .ts-dropdown .option.active {
-    background-color: transparent;
+    background-color: var(--gray-color1);
     color: var(--primary-color);
+  }
+
+  .ts-dropdown .option.selected {
+    color: var(--primary-color);
+    font-weight: 500;
   }
 
   &.dropdown-active {
@@ -2462,16 +2567,16 @@ input[type="number"] {
   }
 }
 
-/*=========================================================
- Product Filter Float
-===========================================================*/
+/*============================================================
+  Product Filter Float
+==============================================================*/
 .cs_fullscreen_filter {
   width: 100%;
   height: 100%;
   position: fixed;
   left: 0;
   top: 0;
-  z-index: 11;
+  z-index: 1111;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -2536,9 +2641,9 @@ input[type="number"] {
   }
 }
 
-/*===========================================================
+/*============================================================
   Pagination Box
-=============================================================*/
+==============================================================*/
 .cs_pagination_box {
   display: flex;
   justify-content: center;

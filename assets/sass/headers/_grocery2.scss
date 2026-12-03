@@ -1,8 +1,6 @@
-/*---------------------------------------------------------
-  grocery2 header
-  Figma: GROSERY2 > hero > top (80px green bar above the fixed left sidebar)
-  The same design is used by grocery3 (see _grocery3.scss), hence the mixin.
------------------------------------------------------------*/
+/*============================================================
+  07.15 Grocery 2 header
+==============================================================*/
 @mixin cs-grocery-topbar-header($header) {
   #{$header} {
     color: #191919;
@@ -141,7 +139,15 @@
     #{$header} {
       position: sticky;
       top: 0;
-      margin-left: -280px;
+      // Bar spans the full screen; its content stays in the 1920px area
+      margin-left: calc(-280px - var(--cs-gutter, 0px));
+      margin-right: calc(-1 * var(--cs-gutter, 0px));
+
+      .cs_main_header_in {
+        max-width: 1920px;
+        margin-left: auto;
+        margin-right: auto;
+      }
     }
 
     body:has(#{$header}) .cs_side_header {

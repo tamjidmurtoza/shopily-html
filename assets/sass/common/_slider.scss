@@ -1,6 +1,6 @@
-/*========================================================
-  08. Slider
-==========================================================*/
+/*============================================================
+  10. Slider
+==============================================================*/
 .cs_slider.cs_style_3 {
   padding-bottom: 30px;
 }
@@ -117,9 +117,9 @@
   width: min(100%, 1456px);
 }
 
-/*=================================================
- Slider Arrows
-===================================================*/
+/*============================================================
+  Slider Arrows
+==============================================================*/
 .cs_arrows_style_1,
 .cs_arrows_style_3,
 .cs_arrows_style_4,
@@ -213,6 +213,11 @@
       transform: initial;
     }
   }
+}
+
+/* Petfood hero: the 40% arrows vanish into the patterned purple background */
+.cs_hero_style_7 .cs_arrows_style_3 path {
+  opacity: 1;
 }
 
 .cs_arrows_style_3 {
@@ -443,9 +448,9 @@
   }
 }
 
-/*=================================================
- Slider Pagination
-===================================================*/
+/*============================================================
+  Slider Pagination
+==============================================================*/
 .swiper-pagination.cs_style_1,
 .swiper-pagination.cs_style_2,
 .swiper-pagination.cs_style_3,
@@ -603,6 +608,20 @@
   }
 }
 
+/* Hero sliders with vertical dots (pharmacy, cosmetics, showpiece, pottery,
+   bookstore; container 1446px): on wide screens keep the dots 80px outside
+   the content's start edge instead of at 7% of the screen */
+@media (min-width: 1700px) {
+  .cs_slider:not(.cs_hero_style_15) {
+    .swiper-pagination.cs_style_3,
+    .swiper-pagination.cs_style_4,
+    .swiper-pagination.cs_style_7,
+    .swiper-pagination.cs_style_9 {
+      right: calc(50% + 791px);
+    }
+  }
+}
+
 .swiper-pagination.cs_style_9,
 .swiper-pagination.cs_style_10 {
   .swiper-pagination-bullet {
@@ -667,9 +686,9 @@
   top: 94%;
 }
 
-/*========================================
- Single Product Slider
-==========================================*/
+/*============================================================
+  Single Product Slider
+==============================================================*/
 .cs_single_product_nav {
   .cs_nav_thumbnail {
     width: 76px;
@@ -683,9 +702,9 @@
   }
 }
 
-/*====================================
- Horizontal Slider
-======================================*/
+/*============================================================
+  Horizontal Slider
+==============================================================*/
 .cs_horizontal_slider_wrapper {
   .cs_horizontal_slider {
     margin-bottom: 80px;
@@ -752,9 +771,9 @@
   }
 }
 
-/*=====================================
- Partners Logo
-=======================================*/
+/*============================================================
+  Partners Logo
+==============================================================*/
 .cs_logo_list,
 .cs_announcements {
   min-width: 100%;

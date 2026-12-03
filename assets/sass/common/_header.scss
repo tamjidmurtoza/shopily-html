@@ -1,15 +1,28 @@
-/*=========================================================
-  05. All Headers
-===========================================================*/
+/*============================================================
+  06. Header
+==============================================================*/
 
-/*---------------------------------------------------------
+/*============================================================
   Shared site header building blocks
   Each category adds its own look in sass/headers/_<category>.scss
   through a modifier class on .cs_site_header (e.g. .cs_header_main)
------------------------------------------------------------*/
+==============================================================*/
 .cs_site_header {
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 100;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  &.cs_stuck {
+    box-shadow: 0 6px 30px rgba(0, 0, 0, 0.08);
+  }
+
+  &.cs_hidden {
+    transform: translateY(-100%);
+    box-shadow: none;
+  }
+
+  overflow-x: clip;
   background-color: var(--white-color);
   color: var(--primary-color);
 
@@ -231,6 +244,104 @@
   }
 }
 
+/* Hamburger placed in the actions row (opt-in: data-menu-toggle="actions") */
+.cs_header_actions > .cs_menu_toggle {
+  display: none;
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+/* Search modal toggle (shown under 992px, where the inline search is hidden) */
+.cs_header_search_toggle,
+.cs_header_search_toggle_item {
+  display: none;
+}
+
+.cs_header_search_toggle {
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--primary-color);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+
+  img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+  }
+
+  &.cs_white {
+    color: #fff;
+  }
+}
+
+@media (max-width: 991px) {
+  .cs_site_header .cs_header_search,
+  .cs_site_header .cs_header_search_wrap {
+    display: none !important;
+  }
+
+  .cs_header_search_toggle {
+    display: inline-flex;
+  }
+
+  .cs_header_search_toggle_item {
+    display: flex;
+    align-items: center;
+  }
+}
+
+@media (max-width: 575px) {
+  .cs_header_search_toggle {
+    width: 24px;
+  }
+}
+
+@media (max-width: 350px) {
+  .cs_site_header {
+    .cs_header_search_toggle,
+    .cs_header_search_toggle_item,
+    .cs_header_account_btn img[src*="user-arrow"],
+    .cs_header_actions > .cs_mode_toggle {
+      display: none !important;
+    }
+  }
+
+  .cs_header_grocery2 li:has(> .cs_mode_toggle),
+  .cs_header_grocery3 li:has(> .cs_mode_toggle) {
+    display: none !important;
+  }
+}
+
+/* "Call us free" phone number */
+.cs_header_contact_number {
+  transition: color 0.3s ease;
+}
+
+.cs_site_header .cs_header_contact .cs_header_contact_number:hover,
+.cs_site_header .cs_header_contact .cs_header_contact_number:focus-visible {
+  color: var(--accent-color);
+}
+
+.cs_site_header.cs_header_autopart .cs_header_contact .cs_header_contact_number:hover,
+.cs_site_header.cs_header_autopart .cs_header_contact .cs_header_contact_number:focus-visible {
+  color: var(--yellow-color2);
+}
+
+.cs_site_header.cs_header_cosmetics .cs_header_contact .cs_header_contact_number:hover,
+.cs_site_header.cs_header_cosmetics .cs_header_contact .cs_header_contact_number:focus-visible {
+  color: #4e118c;
+}
+
 /* Account & cart actions */
 .cs_header_actions {
   display: flex;
@@ -248,12 +359,16 @@
   cursor: pointer;
 }
 
+.cs_header_actions > .cs_header_dropdown_wrap {
+  display: flex;
+  align-items: center;
+}
+
 .cs_header_cart {
   position: relative;
   display: inline-flex;
   align-items: center;
   gap: 11px;
-  padding-top: 10px;
   font-size: 14px;
   line-height: 16.6px;
   font-weight: 500;
@@ -388,6 +503,10 @@
     font-size: 16px;
     line-height: 26px;
     cursor: pointer;
+
+    img {
+      border-radius: 0;
+    }
 
     .cs_category_btn_arrow {
       margin-left: auto;
@@ -543,8 +662,10 @@
 @media (max-width: 1199px) {
   .cs_nav {
     position: static;
+  }
 
-    .cs_menu_toggle {
+  .cs_nav .cs_menu_toggle,
+  .cs_header_actions > .cs_menu_toggle {
       position: relative;
       display: inline-block;
       width: 30px;
@@ -591,8 +712,9 @@
           transform: rotate(-45deg);
         }
       }
-    }
+  }
 
+  .cs_nav {
     .cs_nav_list_wrap {
       position: absolute;
       top: 100%;
@@ -794,9 +916,9 @@
   }
 }
 
-/*===================================================
- Floating Shopping Cart
-=====================================================*/
+/*============================================================
+  Floating Shopping Cart
+==============================================================*/
 .cs_floating_cart {
   width: min(100%, 70px);
   position: fixed;

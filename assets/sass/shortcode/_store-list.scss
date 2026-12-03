@@ -1,0 +1,72 @@
+/*============================================================
+  32. Store List
+==============================================================*/
+.cs_store_card {
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--gray-color2);
+  border-radius: 5px;
+  background-color: var(--white-color);
+  transition: box-shadow 0.3s ease;
+
+  &:hover {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  }
+
+  .cs_store_banner {
+    height: 120px;
+    background-color: var(--gray-color1);
+    background-size: cover;
+    background-position: center;
+  }
+
+  .cs_store_body {
+    position: relative;
+    padding: 0 22px 24px;
+  }
+
+  .cs_store_logo {
+    width: 76px;
+    height: 76px;
+    margin-top: -38px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 4px solid var(--white-color);
+    border-radius: 50%;
+    background-color: var(--accent-color);
+    color: #fff;
+    font-size: 26px;
+    font-weight: 600;
+  }
+
+  .cs_store_meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    margin: 10px 0 18px;
+    padding: 0;
+    list-style: none;
+    font-size: 14px;
+    color: var(--secondary-color);
+  }
+}
+
+.cs_store_toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+
+  .cs_form_field {
+    width: min(100%, 320px);
+  }
+}
+
+.cs_store_card .cs_review_wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}

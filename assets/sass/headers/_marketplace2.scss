@@ -1,6 +1,6 @@
-/*---------------------------------------------------------
-  marketplace2 header
-  Figma: MARKETPLACE2 > hero > header — identical to the marketplace1 header,
-  so it reuses the mixin defined in _marketplace1.scss.
------------------------------------------------------------*/
+/*============================================================
+  07.21 Marketplace 2 header
+==============================================================*/
+@use 'marketplace1' as *;
+
 @include cs-marketplace-header(".cs_header_marketplace2");

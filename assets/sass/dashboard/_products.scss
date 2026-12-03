@@ -1,9 +1,10 @@
-/*==============================================================
-  05. products pages
-  (All products, Add product, Categories, Attributes + modals)
-================================================================*/
+/*============================================================
+  39.05 Products
+==============================================================*/
 
-/* ---------- List cards ---------- */
+/*========================================================= 
+  List cards
+===========================================================*/
 .cs_dash_prd_card {
   .cs_dash_card_header {
     margin-bottom: 46px;
@@ -66,7 +67,9 @@
   }
 }
 
-/* ---------- Form helpers ---------- */
+/*========================================================= 
+  Form helpers
+===========================================================*/
 .cs_dash_prd_label {
   margin-bottom: 15px;
   font-size: 14px;
@@ -104,7 +107,9 @@
   }
 }
 
-/* ---------- Upload tiles ---------- */
+/*========================================================= 
+  Upload tiles
+===========================================================*/
 .cs_dash_prd_upload {
   position: relative;
   display: flex;
@@ -201,7 +206,9 @@
   color: var(--dash-heading);
 }
 
-/* ---------- Add product ---------- */
+/*========================================================= 
+  Add product
+===========================================================*/
 .cs_dash_product_form {
   padding-top: 27px;
 }
@@ -305,7 +312,9 @@
   }
 }
 
-/* ---------- Form modals (category / attribute) ---------- */
+/*========================================================= 
+  Form modals
+===========================================================*/
 .cs_dash_modal_box.cs_dash_prd_modal {
   max-width: 800px;
   padding: 45px 100px 52px;
@@ -360,7 +369,9 @@
   margin-top: 25px;
 }
 
-/* ---------- Simple edit form (edit blog category) ---------- */
+/*========================================================= 
+  Simple edit form
+===========================================================*/
 .cs_dash_prd_simple_form {
   max-width: 485px;
 
@@ -373,7 +384,9 @@
   }
 }
 
-/* ---------- Responsive ---------- */
+/*========================================================= 
+  Responsive
+===========================================================*/
 @media (max-width: 1599px) {
   .cs_dash_product_grid {
     grid-template-columns: minmax(280px, 400px) minmax(0, 1fr);
@@ -398,7 +411,24 @@
   }
 
   .cs_dash_product_media {
-    max-width: 500px;
+    width: 100%;
+  }
+
+  .cs_dash_prd_cover {
+    max-width: none;
+    aspect-ratio: auto;
+    height: clamp(260px, 50vw, 440px);
+
+    > img {
+      width: auto;
+      max-width: 100%;
+      height: 95%;
+    }
+  }
+
+  .cs_dash_prd_thumbs {
+    grid-template-columns: repeat(auto-fit, minmax(110px, 160px));
+    justify-content: center;
   }
 }
 
@@ -425,6 +455,7 @@
   }
 
   .cs_dash_prd_thumbs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 12px;
   }
 

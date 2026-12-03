@@ -1,7 +1,6 @@
-/*==============================================================
-  05. cms pages
-  (themes, pages, testimonials, subscribers, blog)
-================================================================*/
+/*============================================================
+  39.10 CMS pages
+==============================================================*/
 .cs_dashboard_body {
   --dash-cms-upload-bg: #d9d9d9;
   --dash-cms-chip-bg: #efefef;
@@ -12,7 +11,9 @@
   }
 }
 
-/* ---------- Card that fills the viewport (list + form pages) ---------- */
+/*========================================================= 
+  Card that fills the viewport
+===========================================================*/
 .cs_dash_cms_card {
   display: flex;
   flex-direction: column;
@@ -23,7 +24,9 @@
   }
 }
 
-/* ---------- List toolbar (Bulk action / Apply / filters / search / create) ---------- */
+/*========================================================= 
+  List toolbar
+===========================================================*/
 .cs_dash_cms_toolbar {
   display: flex;
   align-items: center;
@@ -48,7 +51,6 @@
     font-size: 16px;
   }
 
-  // style.css gives every <label> margin-bottom: 8px
   .cs_dash_search {
     margin: 0;
   }
@@ -66,7 +68,9 @@
   margin-left: auto;
 }
 
-/* ---------- Checkbox ---------- */
+/*========================================================= 
+  Checkbox
+===========================================================*/
 .cs_dash_cms_check {
   appearance: none;
   -webkit-appearance: none;
@@ -84,8 +88,8 @@
   transition: background-color 0.2s ease, border-color 0.2s ease;
 
   &:checked {
-    border-color: var(--dash-green);
-    background-color: var(--dash-green);
+    border-color: var(--dash-green-fill);
+    background-color: var(--dash-green-fill);
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='8' viewBox='0 0 11 8' fill='none'%3E%3Cpath d='M1 4L4 7L10 1' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   }
 
@@ -95,7 +99,9 @@
   }
 }
 
-/* ---------- Table tweaks ---------- */
+/*========================================================= 
+  Table tweaks
+===========================================================*/
 .cs_dash_cms_table {
   .cs_dash_cms_check_cell {
     width: 67px;
@@ -150,7 +156,9 @@
   }
 }
 
-/* ---------- Themes ---------- */
+/*========================================================= 
+  Themes
+===========================================================*/
 .cs_dash_themes {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -202,7 +210,7 @@
   padding: 5px 10px;
   border: 0;
   border-radius: var(--dash-radius);
-  background-color: var(--dash-green);
+  background-color: var(--dash-green-fill);
   font-size: 14px;
   line-height: 16.6px;
   font-weight: 500;
@@ -215,11 +223,13 @@
   }
 
   &.cs_blue {
-    background-color: var(--dash-blue);
+    background-color: var(--dash-blue-fill);
   }
 }
 
-/* ---------- Forms ---------- */
+/*========================================================= 
+  Forms
+===========================================================*/
 .cs_dash_cms_form {
   width: 600px;
   max-width: 100%;
@@ -304,11 +314,6 @@
   }
 }
 
-.cs_dash_cms_rating {
-  background-image: url("../img/dashboard/cms/icon-up-down.svg");
-  background-size: 11px 19px;
-}
-
 .cs_dash_cms_submit {
   display: flex;
   justify-content: flex-end;
@@ -327,7 +332,9 @@
   }
 }
 
-/* ---------- Image upload ---------- */
+/*========================================================= 
+  Image upload
+===========================================================*/
 .cs_dash_cms_upload_row {
   display: flex;
   align-items: center;
@@ -421,7 +428,9 @@
   }
 }
 
-/* ---------- Blog post form ---------- */
+/*========================================================= 
+  Blog post form
+===========================================================*/
 .cs_dash_blog_form {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 485px;
@@ -586,7 +595,9 @@
   }
 }
 
-/* ---------- Responsive ---------- */
+/*========================================================= 
+  Responsive
+===========================================================*/
 @media (max-width: 1599px) {
   .cs_dash_themes {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -602,6 +613,7 @@
 @media (max-width: 1199px) {
   .cs_dash_themes {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 16px;
   }
 
   .cs_dash_blog_form {
@@ -613,16 +625,7 @@
   }
 }
 
-@media (max-width: 767px) {
-  .cs_dash_cms_card {
-    min-height: 0;
-  }
-
-  .cs_dash_themes {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 30px 15px;
-  }
-
+@media (max-width: 991px) {
   .cs_dash_cms_toolbar {
     .cs_dash_select,
     .cs_dash_select.cs_sm {
@@ -638,6 +641,17 @@
       flex: 1 1 200px;
       width: auto;
     }
+  }
+}
+
+@media (max-width: 767px) {
+  .cs_dash_cms_card {
+    min-height: 0;
+  }
+
+  .cs_dash_themes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 30px;
   }
 
   .cs_dash_cms_editor_body {

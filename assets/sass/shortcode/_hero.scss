@@ -1,6 +1,6 @@
-/*==============================================================
-  10. Hero Sections
- ===============================================================*/
+/*============================================================
+  14. Hero
+==============================================================*/
 .cs_hero_style_1 {
   height: 100%;
   padding: 130px 30px 140px 67px;
@@ -509,6 +509,22 @@
     padding: 270px 30px;
   }
 
+  @media (min-width: 992px) {
+
+    .cs_hero_left,
+    .cs_hero_right {
+      width: calc(var(--cs-vw, 1vw) * 50);
+    }
+
+    .cs_hero_left {
+      margin-left: calc(100% + var(--bs-gutter-x, 24px) / 2 - var(--cs-vw, 1vw) * 50);
+    }
+
+    .cs_hero_right {
+      margin-left: calc(var(--bs-gutter-x, 24px) / -2);
+    }
+  }
+
   @media (max-width: 991px) {
 
     .cs_hero_left,
@@ -763,6 +779,27 @@
     right: -40px;
     top: -20px;
     animation: curcularRotation 15s linear infinite;
+
+    @media (max-width: 1199px) {
+      right: 0;
+    }
+
+    @media (max-width: 767px) {
+      top: -36px;
+      width: 48px;
+
+      img,
+      svg {
+        width: 100%;
+        height: auto;
+      }
+    }
+  }
+
+  @media (max-width: 767px) {
+    .cs_shape_1 {
+      max-width: 100%;
+    }
   }
 
   @media (max-width: 1600px) {
@@ -1298,9 +1335,9 @@
   }
 }
 
-/*==============================================================
+/*============================================================
   10. Page Header Sections
- ===============================================================*/
+==============================================================*/
 .cs_page_header_style_1 {
   padding: 73px 15px;
 

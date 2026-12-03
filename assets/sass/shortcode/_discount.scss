@@ -1,6 +1,6 @@
-/*=====================================================
-  15. Discount Banner
-=======================================================*/
+/*============================================================
+  19. Discount Banner
+==============================================================*/
 .cs_promo_banner_style_1,
 .cs_promo_banner_style_14 {
   padding: 50px 30px;
@@ -15,12 +15,21 @@
     padding: 15px 15px 0 53%;
 
     img {
+      width: auto;
       height: 100%;
+      object-fit: contain;
+      object-position: center bottom;
     }
   }
 
   @media (max-width: 1199px) {
     padding: 30px 15px;
+  }
+
+  @media (max-width: 575px) {
+    .cs_promo_info {
+      max-width: 55%;
+    }
   }
 }
 
@@ -96,6 +105,11 @@
   .cs_promo_text {
     width: min(100%, 300px);
   }
+}
+
+/* Light photo in both modes: keep the light-mode title colour */
+.cs_dark .cs_promo_banner_style_7 .cs_promo_title {
+  color: #191919;
 }
 
 .cs_promo_banner_style_8 {
@@ -218,9 +232,9 @@
   }
 }
 
-/*==============================================
- Coupon Card With Discount Button
-================================================*/
+/*============================================================
+  Coupon Card With Discount Button
+==============================================================*/
 .cs_coupon_card_style_1 {
   padding: 35px 50px 40px;
   overflow: hidden;

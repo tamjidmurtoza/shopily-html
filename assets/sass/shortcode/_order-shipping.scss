@@ -1,6 +1,6 @@
-/*==================================================
- 17. Product Order & Shipping
-====================================================*/
+/*============================================================
+  29. Order & Shipping
+==============================================================*/
 .cs_order_summery_wrapper {
   display: flex;
   flex-direction: column;
@@ -218,11 +218,27 @@
   .cs_cart_product_style_1 {
     min-width: 700px;
   }
+
+  @media (max-width: 1199px) {
+
+    .cs_order_item_heading,
+    .cs_cart_product_style_1 {
+      min-width: 0;
+    }
+  }
+
+  @media (max-width: 767px) {
+    overflow-x: visible;
+
+    .cs_order_item_heading {
+      padding: 16px;
+    }
+  }
 }
 
-/*=========================================================
- Payment Modal Info & Summery
-===========================================================*/
+/*============================================================
+  Payment Modal Info & Summery
+==============================================================*/
 .cs_shipping_methods {
   .cs_payment_options_wrapper {
     display: flex;
@@ -460,7 +476,7 @@
   .tom_select {
     .ts-control {
       width: 100%;
-      padding: 12px 15px 13px;
+      padding: 12px 40px 13px 15px;
     }
 
     .ts-dropdown,

@@ -1,8 +1,6 @@
-/*--------------------------------------------------------------
- 02. Typography
-----------------------------------------------------------------*/
-@import url('https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Libre+Franklin:wght@700&family=Montserrat+Alternates:wght@700&family=Oswald:wght@200..700&family=Rubik:ital,wght@0,300..900;1,300..900&family=Rufina:wght@400;700&family=Unna:ital,wght@0,400;0,700;1,400;1,700&display=swap');
-
+/*============================================================
+  03. Typography
+==============================================================*/
 body {
   &.cs_dark {
     background-color: #191919;
@@ -10,6 +8,19 @@ body {
 
   &.has_sidebar {
     padding-left: 280px;
+  }
+  --cs-gutter: max(0px, calc((var(--cs-vw, 1vw) * 100 - 1920px) / 2));
+
+
+  @media (min-width: 1280px) {
+    &.has_sidebar {
+      padding-left: calc(280px + var(--cs-gutter));
+      padding-right: var(--cs-gutter);
+
+      .cs_side_header {
+        left: var(--cs-gutter);
+      }
+    }
   }
 
   @media (max-width: 1279px) {
@@ -27,7 +38,7 @@ body {
 
 body,
 html {
-  font-size: 16px;
+  font-size: 100%;
   line-height: 1.63em;
   font-weight: 400;
   overflow-x: clip;
@@ -113,11 +124,29 @@ address {
   margin: 0 0 15px;
 }
 
+/* Hide every scrollbar; content still scrolls with wheel, touch and keyboard */
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+}
+
 img {
   border: 0;
   max-width: 100%;
   height: auto;
   border-radius: inherit;
+}
+
+select {
+  cursor: pointer;
+}
+
+img[src$='.svg'] {
+  border-radius: 0;
 }
 
 a {
@@ -136,7 +165,6 @@ button {
   cursor: pointer;
 }
 
-// Keyboard focus ring (mouse clicks don't show it).
 a:focus-visible,
 button:focus-visible,
 [role="button"]:focus-visible,

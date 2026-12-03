@@ -1,10 +1,10 @@
-/*=============================================================
-  04. General
-===============================================================*/
+/*============================================================
+  05. General
+==============================================================*/
 
-/*=====================================  
-  Classess for Fonts Size  
-=======================================*/
+/*============================================================
+  Classess for Fonts Size
+==============================================================*/
 .cs_fs_12 {
   font-size: 12px;
   line-height: 1.25em;
@@ -77,10 +77,6 @@
     font-size: 65px;
   }
 
-  @media (max-width: 991px) {}
-
-  @media (max-width: 575px) {}
-
   @media (max-width: 420px) {
     font-size: 30px;
   }
@@ -115,18 +111,14 @@
   font-size: 100px;
   line-height: 1em;
 
-  @media (max-width: 991px) {}
-
-  @media (max-width: 575px) {}
-
   @media (max-width: 420px) {
     font-size: 40px;
   }
 }
 
-/*=====================================  
+/*============================================================
   Classess for Fonts Weight
-=======================================*/
+==============================================================*/
 .cs_light {
   font-weight: 300;
 }
@@ -155,9 +147,9 @@
   font-weight: 900;
 }
 
-/*=====================================  
+/*============================================================
   Classess for Fonts Color
-=======================================*/
+==============================================================*/
 
 .cs_primary_color {
   color: var(--primary-color);
@@ -165,6 +157,16 @@
 
 .cs_dark_color {
   color: var(--dark-color);
+}
+
+/* These gray section backgrounds are redefined under .cs_dark and turn dark,
+   so the fixed dark text inside them has to flip to the light text colour.
+   (gray_bg12/13/15 and 19+ stay light, so their dark text stays dark.) */
+.cs_dark :is(.cs_gray_bg1, .cs_gray_bg2, .cs_gray_bg3, .cs_gray_bg4, .cs_gray_bg5,
+  .cs_gray_bg6, .cs_gray_bg7, .cs_gray_bg8, .cs_gray_bg9, .cs_gray_bg10,
+  .cs_gray_bg11, .cs_gray_bg14, .cs_gray_bg16, .cs_gray_bg17, .cs_gray_bg18):not(.cs_bg_filed) .cs_dark_color,
+.cs_dark .cs_white_bg.cs_dark_color {
+  color: var(--primary-color);
 }
 
 .cs_dark_color2 {
@@ -311,9 +313,9 @@
   filter: brightness(0) saturate(100%) invert(9%) sepia(0%) saturate(0%) hue-rotate(185deg) brightness(90%) contrast(96%);
 }
 
-/*=====================================  
-  Classess for Fonts Family 
-=======================================*/
+/*============================================================
+  Classess for Fonts Family
+==============================================================*/
 .cs_primary_font {
   font-family: var(--primary-font);
 }
@@ -389,9 +391,9 @@
   }
 }
 
-/*=============================================  
+/*============================================================
   Classess for Background Size & Colors
-===============================================*/
+==============================================================*/
 .cs_accent_bg {
   background-color: var(--accent-color);
 }
@@ -488,6 +490,16 @@
   background-color: var(--gray-color19);
 }
 
+/* The cream panel (cs_gray_bg19) stays light in dark mode, so its text
+   keeps the light-mode colours */
+.cs_dark .cs_gray_bg19 {
+  --primary-color: #191919;
+  --secondary-color: #6e6e6e;
+  --white-color: #fff;
+  --gray-color2: #e8e8e8;
+  color: var(--secondary-color);
+}
+
 .cs_gray_bg20 {
   background-color: var(--gray-color20);
 }
@@ -572,9 +584,9 @@
   background-size: cover;
 }
 
-/*=============================================  
+/*============================================================
   Classess for Border Radius
-===============================================*/
+==============================================================*/
 .cs_radius_3 {
   border-radius: 3px;
 }
@@ -615,9 +627,9 @@
   border-radius: 50%;
 }
 
-/*=============================================  
+/*============================================================
   Classess for Utility Components
-===============================================*/
+==============================================================*/
 .cs_mp_0 {
   list-style: none;
   margin: 0;
@@ -637,9 +649,9 @@
   justify-content: center;
 }
 
-/*=======================================================
- All Buttons
-=========================================================*/
+/*============================================================
+  All Buttons
+==============================================================*/
 .cs_btn_style_1 {
   display: inline-flex;
   text-align: center;
@@ -863,9 +875,9 @@
   }
 }
 
-/*=======================================================
+/*============================================================
   Section Heading
-=========================================================*/
+==============================================================*/
 .cs_section_heading_style_1 {
   .cs_horizontal_line {
     width: 50px;
@@ -965,26 +977,30 @@
   }
 }
 
-/*===============================================
- Countdown Component
-=================================================*/
+/*============================================================
+  Countdown Component
+==============================================================*/
 .cs_countdown {
   display: flex;
   gap: 20px;
 
   .cs_timer_wrapper {
-    color: #ff0000;
+    color: #e00000;
   }
 
   span {
     display: inline-block;
-    width: 40px;
+    min-width: 40px; // grows for 3-digit hours (long-running offers)
     padding: 0 4px;
     text-align: center;
-    background-color: #ff0000;
+    background-color: #e00000; // white text 5:1 (WCAG AA)
     color: var(--dark-white-color);
     border-radius: 2px;
   }
+}
+
+.cs_dark .cs_countdown .cs_timer_wrapper {
+  color: #ff6b6b;
 }
 
 .cs_zoom {
@@ -1005,13 +1021,17 @@
   cursor: pointer;
 }
 
-/*=============================================  
-  Bootstrap Classess 
-===============================================*/
+/*============================================================
+  Bootstrap Classess
+==============================================================*/
 @media (min-width: 1400px) {
   .container {
     max-width: 1446px;
   }
+}
+
+.cs_site_header .container {
+  max-width: 1446px;
 }
 
 .container-fluid {
@@ -1042,9 +1062,9 @@
   gap: 50px 0;
 }
 
-/*===========================================================  
+/*============================================================
   Rating Component
-=============================================================*/
+==============================================================*/
 .cs_rating,
 .cs_rating_percentage {
   overflow: hidden;
@@ -1079,9 +1099,9 @@
   }
 }
 
-/*===========================================================  
+/*============================================================
   Responsive For Common Component & Hide Elements
-=============================================================*/
+==============================================================*/
 
 @media (max-width: 991px) {
   br {
@@ -1089,9 +1109,9 @@
   }
 }
 
-/*===========================================================  
+/*============================================================
   Why Choose Us
-=============================================================*/
+==============================================================*/
 .cs_why_choose_item {
   display: flex;
   gap: 25px;
@@ -1121,9 +1141,9 @@
   }
 }
 
-/*===========================================================  
+/*============================================================
   All Common Animation
-=============================================================*/
+==============================================================*/
 @keyframes pulseBorder {
   100% {
     opacity: 0;
@@ -1165,4 +1185,41 @@
   50% {
     transform: rotate(5deg);
   }
+}
+/* LTR / RTL demo switcher (injected by main.js / dashboard.js; set DIR_SWITCHER = false to remove) */
+.cs_dir_switcher {
+  position: fixed;
+  top: 50%;
+  inset-inline-start: 0;
+  z-index: 999;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-start-end-radius: 6px;
+  border-end-end-radius: 6px;
+  transform: translateY(-50%);
+  background-color: #191919;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+
+  &:hover,
+  &:focus-visible {
+    background-color: #000;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: -4px;
+  }
+}
+
+.cs_dark .cs_dir_switcher {
+  background-color: #fff;
+  color: #191919;
 }

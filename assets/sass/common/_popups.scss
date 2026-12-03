@@ -1,0 +1,348 @@
+/*============================================================
+  12. Popups
+==============================================================*/
+body.hidden {
+  overflow: hidden;
+}
+
+.cs_qv_modal,
+.cs_newsletter_popup {
+  position: fixed;
+  inset: 0;
+  z-index: 10001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+
+  &.active {
+    opacity: 1;
+    pointer-events: all;
+    visibility: visible;
+    transition: opacity 0.3s ease, visibility 0s;
+
+    .cs_qv_dialog {
+      transform: none;
+    }
+  }
+
+  .cs_qv_overlay {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.45);
+    cursor: zoom-out;
+  }
+
+  .cs_qv_dialog {
+    position: relative;
+    width: min(100%, 960px);
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    border-radius: 5px;
+    background-color: var(--white-color);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+    transform: translateY(20px);
+    transition: transform 0.3s ease;
+  }
+
+  .cs_qv_close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 2;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background-color: var(--white-color);
+    color: var(--primary-color);
+    font-size: 20px;
+    transition: color 0.3s ease;
+
+    &:hover {
+      color: var(--red-color);
+    }
+  }
+}
+
+/* Header search modal (opened from .cs_header_search_toggle under 992px) */
+.cs_search_modal {
+  align-items: flex-start;
+  padding-top: 90px;
+
+  .cs_search_dialog {
+    width: min(100%, 640px);
+    padding: 50px 24px 26px;
+  }
+
+  .cs_qv_close {
+    top: 6px;
+    right: 6px;
+  }
+}
+
+.cs_search_modal_title {
+  margin: 0 0 16px;
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: 500;
+  color: var(--primary-color);
+}
+
+.cs_search_modal_form {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--gray-color2);
+  border-radius: 5px;
+  background-color: var(--gray-color1);
+  transition: border-color 0.3s ease;
+
+  &:focus-within {
+    border-color: var(--primary-color);
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    height: 52px;
+    padding: 12px 60px 12px 16px;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--primary-color);
+    font-size: 16px;
+
+    &::placeholder {
+      color: #989898;
+    }
+  }
+
+  button {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 56px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    background: transparent;
+    color: var(--primary-color);
+    font-size: 18px;
+    cursor: pointer;
+  }
+}
+
+@media (max-width: 575px) {
+  .cs_search_modal {
+    padding-top: 60px;
+
+    .cs_search_dialog {
+      padding: 46px 16px 20px;
+    }
+  }
+}
+
+.cs_qv_body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  @media (max-width: 767px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cs_qv_media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  background-color: var(--gray-color1);
+
+  img {
+    width: 100%;
+    max-height: 460px;
+    object-fit: contain;
+  }
+}
+
+.cs_qv_info {
+  padding: 45px 40px 40px;
+
+  @media (max-width: 575px) {
+    padding: 30px 20px;
+  }
+
+  .cs_qv_title {
+    margin-bottom: 12px;
+    font-size: 25px;
+    font-weight: 500;
+  }
+
+  .cs_qv_price {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 14px 0 16px;
+    font-size: 25px;
+    font-weight: 500;
+    color: var(--primary-color);
+
+    s {
+      font-size: 16px;
+      color: var(--secondary-color);
+    }
+  }
+
+  .cs_qv_actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 25px 0 20px;
+  }
+
+  .cs_qv_links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    font-size: 14px;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--primary-color);
+    }
+  }
+}
+
+/* Newsletter popup */
+.cs_newsletter_popup {
+  .cs_qv_dialog {
+    width: min(100%, 780px);
+  }
+
+  .cs_np_body {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+
+    @media (max-width: 767px) {
+      grid-template-columns: 1fr;
+
+      .cs_np_media {
+        display: none;
+      }
+    }
+  }
+
+  .cs_np_media {
+    min-height: 360px;
+    background-size: cover;
+    background-position: center;
+  }
+
+  .cs_np_content {
+    padding: 50px 40px 40px;
+
+    @media (max-width: 575px) {
+      padding: 50px 20px 30px;
+    }
+  }
+
+  .cs_np_form {
+    display: grid;
+    gap: 12px;
+    margin: 22px 0 16px;
+
+    label {
+      margin-bottom: 0;
+    }
+  }
+}
+
+/* Cookie consent */
+.cs_cookie_bar {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 10000;
+  width: min(calc(100% - 40px), 440px);
+  padding: 22px 24px;
+  border-radius: 5px;
+  background-color: var(--white-color);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+  font-size: 14px;
+  transform: translateY(150%);
+  visibility: hidden;
+  transition: transform 0.4s ease, visibility 0s linear 0.4s;
+
+  &.active {
+    transform: none;
+    visibility: visible;
+    transition: transform 0.4s ease, visibility 0s;
+  }
+
+  p {
+    margin-bottom: 14px;
+  }
+
+  a {
+    color: var(--primary-color);
+    text-decoration: underline;
+  }
+
+  .cs_cookie_actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}
+
+.cs_qv_info .cs_review_wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cs_np_dismiss {
+  color: var(--secondary-color);
+}
+
+/* RTL */
+:where([dir='rtl']) {
+  .cs_search_modal .cs_qv_close {
+    right: auto;
+    left: 6px;
+  }
+
+  .cs_search_modal_form {
+    input {
+      padding: 12px 16px 12px 60px;
+    }
+
+    button {
+      right: auto;
+      left: 0;
+    }
+  }
+
+  .cs_qv_modal .cs_qv_close,
+  .cs_newsletter_popup .cs_qv_close {
+    right: auto;
+    left: 10px;
+  }
+
+  .cs_cookie_bar {
+    left: auto;
+    right: 20px;
+  }
+}

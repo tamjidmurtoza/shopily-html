@@ -1,30 +1,10 @@
-/*==============================================================
-  RTL (right-to-left) support
-  ----------------------------------------------------------------
-  Turn it on per page in the markup:
+/*============================================================
+  38. RTL
+==============================================================*/
 
-      <html lang="ar" dir="rtl">
-
-  Every rule below is scoped to :where([dir='rtl']). :where() adds
-  no specificity, so each override has exactly the specificity of
-  the LTR rule it mirrors and wins only because this partial is
-  imported last. Keep it the last import in style.scss.
-
-  When you add or change a left/right value elsewhere (left, right,
-  margin-*, padding-*, border-*, border-*-radius, text-align, float,
-  translateX, rotate, box-shadow x-offset, background-position),
-  add the mirrored value here under the same selector.
-
-  Sections:
+/*============================================================
   01. Bootstrap utilities used by the template
-  02. Icons & content that must not / must flip
-  03. Animations
-  04. Mirrored layout rules (same order as style.scss)
-================================================================*/
-
-/*--------------------------------------------------------------
-  01. Bootstrap utilities used by the template
-----------------------------------------------------------------*/
+==============================================================*/
 :where([dir='rtl']) {
   .text-end {
     text-align: left !important;
@@ -76,13 +56,10 @@
   }
 }
 
-/*--------------------------------------------------------------
+/*============================================================
   02. Icons & content
-----------------------------------------------------------------*/
+==============================================================*/
 :where([dir='rtl']) {
-  /* Arrows that mean "forward" / "back" point the other way.
-     `scale` is used (not transform) so it stacks with any rotate or
-     translate the icon already has. */
   .fa-arrow-right,
   .fa-arrow-left,
   .fa-chevron-right,
@@ -103,7 +80,6 @@
     scale: -1 1;
   }
 
-  /* Phone numbers, emails and numeric inputs stay left-to-right */
   a[href^='tel:'],
   a[href^='mailto:'],
   input[type='email'],
@@ -112,11 +88,20 @@
     direction: ltr;
     unicode-bidi: isolate;
   }
+
+  // Typed email/phone/number stays LTR but sits on the right like the other fields;
+  // while empty, the placeholder follows RTL ("* Email Address").
+  input[type='email'],
+  input[type='tel'],
+  input[type='number'] {
+    text-align: right;
+
+    &:placeholder-shown {
+      direction: rtl;
+    }
+  }
 }
 
-/*--------------------------------------------------------------
-  03. Animations
-----------------------------------------------------------------*/
 @keyframes scrollingAnimationRtl {
   0% {
     transform: translateX(0%);
@@ -135,16 +120,26 @@
   }
 }
 
-/*--------------------------------------------------------------
+/*============================================================
   04. Mirrored layout rules
-----------------------------------------------------------------*/
+==============================================================*/
 
-/*--------------------------------------------------------------
-02. Typography
-----------------------------------------------------------------*/
+/*============================================================
+  02. Typography
+==============================================================*/
 :where([dir='rtl']) body.has_sidebar {
   padding-right: 280px;
   padding-left: 0;
+}
+@media (min-width: 1280px) {
+  :where([dir='rtl']) body.has_sidebar {
+    padding-right: calc(280px + var(--cs-gutter));
+    padding-left: var(--cs-gutter);
+  }
+  :where([dir='rtl']) body.has_sidebar .cs_side_header {
+    right: var(--cs-gutter);
+    left: auto;
+  }
 }
 @media (max-width: 1279px) {
   :where([dir='rtl']) body.has_sidebar {
@@ -160,9 +155,9 @@
   padding-left: 0;
 }
 
-/*=======================================================
-All Buttons
-=========================================================*/
+/*============================================================
+  All Buttons
+==============================================================*/
 :where([dir='rtl']) .cs_btn_style_1::before {
   right: 0;
   left: auto;
@@ -170,16 +165,10 @@ All Buttons
 :where([dir='rtl']) .cs_text_btn_style_1 .cs_btn_icon {
   transform: rotate(45deg);
 }
-:where([dir='rtl']) .cs_text_btn_style_1:hover {
-  background-position: 0% calc(100% - 0px);
-}
-:where([dir='rtl']) .cs_text_btn_style_1:hover .cs_btn_icon i {
-  transform: translateX(-30px);
-}
 
-/*=======================================================
-Section Heading
-=========================================================*/
+/*============================================================
+  Section Heading
+==============================================================*/
 :where([dir='rtl']) .cs_section_heading_style_3::before {
   right: 0;
   left: auto;
@@ -206,24 +195,21 @@ Section Heading
   margin-right: 0;
 }
 
-/*===========================================================
-Rating Component
-=============================================================*/
-:where([dir='rtl']) .cs_rating::before,
-:where([dir='rtl']) .cs_rating_percentage::before {
-  right: 0;
-  left: auto;
-}
-:where([dir='rtl']) .cs_rating_percentage {
-  right: 0;
-  left: auto;
+/*============================================================
+  Rating Component
+==============================================================*/
+/* Render the LTR stars and mirror them: the fill runs from the right and the
+   trailing letter-spacing stays clipped on the outside edge (no cut-off star),
+   whatever letter-spacing the context uses. */
+:where([dir='rtl']) .cs_rating {
+  scale: -1 1;
 }
 
-/*---------------------------------------------------------
-Shared site header building blocks
-Each category adds its own look in sass/headers/_<category>.scss
-through a modifier class on .cs_site_header (e.g. .cs_header_main)
------------------------------------------------------------*/
+/*============================================================
+  Shared site header building blocks
+  Each category adds its own look in sass/headers/_<category>.scss
+  through a modifier class on .cs_site_header (e.g. .cs_header_main)
+==============================================================*/
 :where([dir='rtl']) .cs_top_header_list > li:not(:last-child) {
   margin-left: 24px;
   margin-right: 0;
@@ -290,14 +276,19 @@ through a modifier class on .cs_site_header (e.g. .cs_header_main)
 @media (max-width: 1199px) {
   :where([dir='rtl']) .cs_nav .cs_menu_toggle span,
   :where([dir='rtl']) .cs_nav .cs_menu_toggle span::before,
-  :where([dir='rtl']) .cs_nav .cs_menu_toggle span::after {
+  :where([dir='rtl']) .cs_nav .cs_menu_toggle span::after,
+  :where([dir='rtl']) .cs_header_actions > .cs_menu_toggle span,
+  :where([dir='rtl']) .cs_header_actions > .cs_menu_toggle span::before,
+  :where([dir='rtl']) .cs_header_actions > .cs_menu_toggle span::after {
     right: 0;
     left: auto;
   }
-  :where([dir='rtl']) .cs_nav .cs_menu_toggle.active span::before {
+  :where([dir='rtl']) .cs_nav .cs_menu_toggle.active span::before,
+  :where([dir='rtl']) .cs_header_actions > .cs_menu_toggle.active span::before {
     transform: rotate(-45deg);
   }
-  :where([dir='rtl']) .cs_nav .cs_menu_toggle.active span::after {
+  :where([dir='rtl']) .cs_nav .cs_menu_toggle.active span::after,
+  :where([dir='rtl']) .cs_header_actions > .cs_menu_toggle.active span::after {
     transform: rotate(45deg);
   }
   :where([dir='rtl']) .cs_nav .cs_nav_list_wrap {
@@ -330,6 +321,7 @@ through a modifier class on .cs_site_header (e.g. .cs_header_main)
   padding: 10px 15px 10px 10px;
 }
 :where([dir='rtl']) .cs_side_header .menu-item-has-children > a::after {
+  content: "\f053"; /* chevron-left; -90deg when open points it down */
   left: 15px;
   right: auto;
 }
@@ -355,19 +347,19 @@ through a modifier class on .cs_site_header (e.g. .cs_header_main)
   }
 }
 
-/*===================================================
-Floating Shopping Cart
-=====================================================*/
+/*============================================================
+  Floating Shopping Cart
+==============================================================*/
 :where([dir='rtl']) .cs_floating_cart {
   left: 0;
   right: auto;
   border-radius: 0 10px 10px 0;
 }
 
-/*---------------------------------------------------------
-Main header (root pages & default demo)
-Figma: HOME > hero > top bar / search bar / nav
------------------------------------------------------------*/
+/*============================================================
+  Main header
+  Figma: HOME > hero > top bar / search bar / nav
+==============================================================*/
 :where([dir='rtl']) .cs_header_main .cs_header_contact {
   margin-right: 37px;
   margin-left: 0;
@@ -402,10 +394,10 @@ Figma: HOME > hero > top bar / search bar / nav
   }
 }
 
-/*---------------------------------------------------------
-artwork header
-Figma: ARTWORK > hero > top bar (3468:478) + nav (3470:2363)
------------------------------------------------------------*/
+/*============================================================
+  artwork header
+  Figma: ARTWORK > hero > top bar (3468:478) + nav (3470:2363)
+==============================================================*/
 :where([dir='rtl']) .cs_header_artwork .cs_header_search .cs_header_search_btn {
   left: auto;
   right: 0;
@@ -452,11 +444,11 @@ Figma: ARTWORK > hero > top bar (3468:478) + nav (3470:2363)
   }
 }
 
-/*---------------------------------------------------------
-autopart header
-Figma: AUTOPART HOME > header > top bar (1955:289) / search bar (1955:311) / nav (1955:357)
-All categories open state: "Expand menu" (1988:879)
------------------------------------------------------------*/
+/*============================================================
+  autopart header
+  Figma: AUTOPART HOME > header > top bar (1955:289) / search bar (1955:311) / nav (1955:357)
+  All categories open state: "Expand menu" (1988:879)
+==============================================================*/
 :where([dir='rtl']) .cs_header_autopart .cs_site_branding {
   margin-left: 64px;
   margin-right: 15px;
@@ -508,10 +500,10 @@ All categories open state: "Expand menu" (1988:879)
   }
 }
 
-/*---------------------------------------------------------
-bicycle header
-Figma: BICYCLE > HOME > header (2689:346)
------------------------------------------------------------*/
+/*============================================================
+  bicycle header
+  Figma: BICYCLE > HOME > header (2689:346)
+==============================================================*/
 :where([dir='rtl']) .cs_header_bicycle .cs_header_actions .cs_header_dropdown::before {
   right: 0;
   left: auto;
@@ -539,11 +531,11 @@ Figma: BICYCLE > HOME > header (2689:346)
   }
 }
 
-/*---------------------------------------------------------
-bookstore header
-Figma: BOOK STORE > hero > header (2555:1028)
-Inner pages (shop / product details) add a bottom border (cs_header_bordered)
------------------------------------------------------------*/
+/*============================================================
+  bookstore header
+  Figma: BOOK STORE > hero > header (2555:1028)
+  Inner pages (shop / product details) add a bottom border (cs_header_bordered)
+==============================================================*/
 :where([dir='rtl']) .cs_header_bookstore .cs_header_search .cs_header_search_input {
   padding: 11px 16px 11px 56px;
 }
@@ -571,11 +563,11 @@ Inner pages (shop / product details) add a bottom border (cs_header_bordered)
   }
 }
 
-/*---------------------------------------------------------
-cosmetics header
-Figma: COSMETICS > hero > header (1468:4039) – no top bar,
-30px white space above the search row, purple nav bar
------------------------------------------------------------*/
+/*============================================================
+  cosmetics header
+  Figma: COSMETICS > hero > header (1468:4039) – no top bar,
+  30px white space above the search row, purple nav bar
+==============================================================*/
 :where([dir='rtl']) .cs_header_cosmetics .cs_header_contact {
   margin-right: 40px;
   margin-left: 0;
@@ -618,11 +610,11 @@ Figma: COSMETICS > hero > header (1468:4039) – no top bar,
   }
 }
 
-/*---------------------------------------------------------
-electronics header
-Figma: ELECTRONICS > hero > top bar (3629:1372) / search bar (3629:1394) / nav (3629:1424)
-All categories open state: "Expand option" (3706:476)
------------------------------------------------------------*/
+/*============================================================
+  electronics header
+  Figma: ELECTRONICS > hero > top bar (3629:1372) / search bar (3629:1394) / nav (3629:1424)
+  All categories open state: "Expand option" (3706:476)
+==============================================================*/
 :where([dir='rtl']) .cs_header_electronics .cs_header_search .cs_header_search_input {
   padding-right: 15px;
   padding-left: 0;
@@ -664,10 +656,10 @@ All categories open state: "Expand option" (3706:476)
   }
 }
 
-/*---------------------------------------------------------
-fashion header
-Figma: FASHION > header (544:1684), PRODUCT DETAILS / SHOP GRID > header
------------------------------------------------------------*/
+/*============================================================
+  fashion header
+  Figma: FASHION > header (544:1684), PRODUCT DETAILS / SHOP GRID > header
+==============================================================*/
 :where([dir='rtl']) .cs_header_fashion .cs_nav {
   margin-right: 38px;
   margin-left: 0;
@@ -725,10 +717,10 @@ Figma: FASHION > header (544:1684), PRODUCT DETAILS / SHOP GRID > header
   }
 }
 
-/*---------------------------------------------------------
-flower header
-Figma: FLOWER > hero > header (3708:737)
------------------------------------------------------------*/
+/*============================================================
+  flower header
+  Figma: FLOWER > hero > header (3708:737)
+==============================================================*/
 :where([dir='rtl']) .cs_header_flower .cs_site_branding {
   margin-left: 35px;
   margin-right: 0;
@@ -785,10 +777,10 @@ Figma: FLOWER > hero > header (3708:737)
   }
 }
 
-/*---------------------------------------------------------
-footware header
-Figma: FOOTWARE > header (2455:5386) = top bar (2455:5387) + menu (2455:5409)
------------------------------------------------------------*/
+/*============================================================
+  footware header
+  Figma: FOOTWARE > header (2455:5386) = top bar (2455:5387) + menu (2455:5409)
+==============================================================*/
 :where([dir='rtl']) .cs_header_footware .cs_nav {
   margin-right: 60px;
   margin-left: 0;
@@ -853,10 +845,10 @@ Figma: FOOTWARE > header (2455:5386) = top bar (2455:5387) + menu (2455:5409)
   }
 }
 
-/*---------------------------------------------------------
-furniture header
-Figma: FURNITURE > hero > header (544:228), Expand menu (323:2350)
------------------------------------------------------------*/
+/*============================================================
+  furniture header
+  Figma: FURNITURE > hero > header (544:228), Expand menu (323:2350)
+==============================================================*/
 :where([dir='rtl']) .cs_header_furniture .cs_furniture_logo .cs_furniture_logo_1 {
   right: 0;
   left: auto;
@@ -918,12 +910,12 @@ Figma: FURNITURE > hero > header (544:228), Expand menu (323:2350)
   }
 }
 
-/*---------------------------------------------------------
-gaming header
-Figma: GAMING > top bar (1747:2381) + nav (1747:2345) over the hero,
-GAMING DARK > top bar (1931:1552) + nav (1931:1508) (same, "Light Mode" toggle),
-PRODUCT DETAILS (1793:1604) / SHOP GRID (1818:830) > hero banner (205px) with the same bars
------------------------------------------------------------*/
+/*============================================================
+  gaming header
+  Figma: GAMING > top bar (1747:2381) + nav (1747:2345) over the hero,
+  GAMING DARK > top bar (1931:1552) + nav (1931:1508) (same, "Light Mode" toggle),
+  PRODUCT DETAILS (1793:1604) / SHOP GRID (1818:830) > hero banner (205px) with the same bars
+==============================================================*/
 :where([dir='rtl']) .cs_header_gaming .cs_nav {
   margin-right: 38px;
   margin-left: 0;
@@ -986,10 +978,10 @@ PRODUCT DETAILS (1793:1604) / SHOP GRID (1818:830) > hero banner (205px) with th
   }
 }
 
-/*---------------------------------------------------------
-gardening header
-Figma: GARDENING > hero > header (1601:1629)
------------------------------------------------------------*/
+/*============================================================
+  gardening header
+  Figma: GARDENING > hero > header (1601:1629)
+==============================================================*/
 :where([dir='rtl']) .cs_header_gardening .cs_gardening_logo .cs_gardening_logo_1 {
   right: 0;
   left: auto;
@@ -1040,11 +1032,11 @@ Figma: GARDENING > hero > header (1601:1629)
   }
 }
 
-/*---------------------------------------------------------
-grocery1 header
-Figma: GROSERY1 > hero > horizontal scroll text / search bar area / nav
-(home: "all categories active" = panel always open; inner pages: closed)
------------------------------------------------------------*/
+/*============================================================
+  grocery1 header
+  Figma: GROSERY1 > hero > horizontal scroll text / search bar area / nav
+  (home: "all categories active" = panel always open; inner pages: closed)
+==============================================================*/
 :where([dir='rtl']) .cs_header_grocery1 .cs_marquee_group {
   padding-left: 8px;
   padding-right: 20px;
@@ -1093,7 +1085,7 @@ Figma: GROSERY1 > hero > horizontal scroll text / search bar area / nav
 }
 :where([dir='rtl']) .cs_header_grocery1 .cs_category_list a {
   padding-right: 17px;
-  padding-left: 0;
+  padding-left: 20px;
 }
 :where([dir='rtl']) .cs_header_grocery1 .cs_category_submenu {
   right: 100%;
@@ -1131,11 +1123,11 @@ Figma: GROSERY1 > hero > horizontal scroll text / search bar area / nav
   }
 }
 
-/*---------------------------------------------------------
-grocery2 header
-Figma: GROSERY2 > hero > top (80px green bar above the fixed left sidebar)
-The same design is used by grocery3 (see _grocery3.scss), hence the mixin.
------------------------------------------------------------*/
+/*============================================================
+  grocery2 header
+  Figma: GROSERY2 > hero > top (80px green bar above the fixed left sidebar)
+  The same design is used by grocery3 (see _grocery3.scss), hence the mixin.
+==============================================================*/
 :where([dir='rtl']) .cs_header_grocery2 .cs_logo_icon .cs_logo_part_1 {
   right: 2.762px;
   left: auto;
@@ -1174,8 +1166,8 @@ The same design is used by grocery3 (see _grocery3.scss), hence the mixin.
 }
 @media (min-width: 1280px) {
   :where([dir='rtl']) .cs_header_grocery2 {
-    margin-right: -280px;
-    margin-left: 0;
+    margin-right: calc(-280px - var(--cs-gutter, 0px));
+    margin-left: calc(-1 * var(--cs-gutter, 0px));
   }
 }
 @media (max-width: 991px) {
@@ -1197,11 +1189,11 @@ The same design is used by grocery3 (see _grocery3.scss), hence the mixin.
   }
 }
 
-/*---------------------------------------------------------
-grocery3 header
-Figma: GROSERY3 > hero > top — identical to the grocery2 header,
-so it reuses the mixin defined in _grocery2.scss.
------------------------------------------------------------*/
+/*============================================================
+  grocery3 header
+  Figma: GROSERY3 > hero > top — identical to the grocery2 header,
+  so it reuses the mixin defined in _grocery2.scss.
+==============================================================*/
 :where([dir='rtl']) .cs_header_grocery3 .cs_logo_icon .cs_logo_part_1 {
   right: 2.762px;
   left: auto;
@@ -1240,8 +1232,8 @@ so it reuses the mixin defined in _grocery2.scss.
 }
 @media (min-width: 1280px) {
   :where([dir='rtl']) .cs_header_grocery3 {
-    margin-right: -280px;
-    margin-left: 0;
+    margin-right: calc(-280px - var(--cs-gutter, 0px));
+    margin-left: calc(-1 * var(--cs-gutter, 0px));
   }
 }
 @media (max-width: 991px) {
@@ -1263,10 +1255,10 @@ so it reuses the mixin defined in _grocery2.scss.
   }
 }
 
-/*---------------------------------------------------------
-jewelry header
-Figma: JEWELRY > header (1873:2406), PRODUCT DETAILS (1899:1811) / SHOP GRID (1911:3718) > header
------------------------------------------------------------*/
+/*============================================================
+  jewelry header
+  Figma: JEWELRY > header (1873:2406), PRODUCT DETAILS (1899:1811) / SHOP GRID (1911:3718) > header
+==============================================================*/
 :where([dir='rtl']) .cs_header_jewelry .cs_nav {
   margin-right: 40px;
   margin-left: 0;
@@ -1327,11 +1319,11 @@ Figma: JEWELRY > header (1873:2406), PRODUCT DETAILS (1899:1811) / SHOP GRID (19
   }
 }
 
-/*---------------------------------------------------------
-lingerie header
-Figma: LINGERIE > HOME > header (2980:362),
-PRODUCT DETAILS / PRODUCT GRID header (3022:376 / 3032:1907)
------------------------------------------------------------*/
+/*============================================================
+  lingerie header
+  Figma: LINGERIE > HOME > header (2980:362),
+  PRODUCT DETAILS / PRODUCT GRID header (3022:376 / 3032:1907)
+==============================================================*/
 :where([dir='rtl']) .cs_header_lingerie .cs_header_actions .cs_header_dropdown::before {
   right: 0;
   left: auto;
@@ -1359,11 +1351,11 @@ PRODUCT DETAILS / PRODUCT GRID header (3022:376 / 3032:1907)
   }
 }
 
-/*---------------------------------------------------------
-liquor header
-Figma: LIQUOR > top bar (2388:2916) + menu (2391:3039)
-Inner pages (shop / product details) add a bottom border (cs_header_bordered)
------------------------------------------------------------*/
+/*============================================================
+  liquor header
+  Figma: LIQUOR > top bar (2388:2916) + menu (2391:3039)
+  Inner pages (shop / product details) add a bottom border (cs_header_bordered)
+==============================================================*/
 :where([dir='rtl']) .cs_header_liquor .cs_site_branding_icon .cs_logo_glass_1 {
   right: 0;
   left: auto;
@@ -1432,12 +1424,12 @@ Inner pages (shop / product details) add a bottom border (cs_header_bordered)
   }
 }
 
-/*---------------------------------------------------------
-marketplace1 header
-Figma: MARKETPLACE1 > hero > header (top bar / midle bar / nav)
-+ hidden "drop down" frame (search category list & mega menu).
-The same design is used by marketplace2 (see _marketplace2.scss), hence the mixin.
------------------------------------------------------------*/
+/*============================================================
+  marketplace1 header
+  Figma: MARKETPLACE1 > hero > header (top bar / midle bar / nav)
+  + hidden "drop down" frame (search category list & mega menu).
+  The same design is used by marketplace2 (see _marketplace2.scss), hence the mixin.
+==============================================================*/
 :where([dir='rtl']) .cs_header_marketplace1 .cs_top_header_list > li:not(:last-child) {
   margin-left: 25px;
   margin-right: 0;
@@ -1512,11 +1504,11 @@ The same design is used by marketplace2 (see _marketplace2.scss), hence the mixi
   }
 }
 
-/*---------------------------------------------------------
-marketplace2 header
-Figma: MARKETPLACE2 > hero > header — identical to the marketplace1 header,
-so it reuses the mixin defined in _marketplace1.scss.
------------------------------------------------------------*/
+/*============================================================
+  marketplace2 header
+  Figma: MARKETPLACE2 > hero > header — identical to the marketplace1 header,
+  so it reuses the mixin defined in _marketplace1.scss.
+==============================================================*/
 :where([dir='rtl']) .cs_header_marketplace2 .cs_top_header_list > li:not(:last-child) {
   margin-left: 25px;
   margin-right: 0;
@@ -1591,10 +1583,10 @@ so it reuses the mixin defined in _marketplace1.scss.
   }
 }
 
-/*---------------------------------------------------------
-music header
-Figma: MUSIC > hero > header (2284:2235)
------------------------------------------------------------*/
+/*============================================================
+  music header
+  Figma: MUSIC > hero > header (2284:2235)
+==============================================================*/
 :where([dir='rtl']) .cs_header_music .cs_account_dropdown {
   left: -45px;
   right: auto;
@@ -1629,11 +1621,11 @@ Figma: MUSIC > hero > header (2284:2235)
   }
 }
 
-/*---------------------------------------------------------
-perfume header
-Figma: PERFUME > HOME > header (3178:1352),
-PRODUCT DETAILS / PRODUCT GRID header (3241:530 / 3255:2587)
------------------------------------------------------------*/
+/*============================================================
+  perfume header
+  Figma: PERFUME > HOME > header (3178:1352),
+  PRODUCT DETAILS / PRODUCT GRID header (3241:530 / 3255:2587)
+==============================================================*/
 :where([dir='rtl']) .cs_header_perfume .cs_header_actions {
   margin-right: auto;
   margin-left: 0;
@@ -1666,8 +1658,12 @@ PRODUCT DETAILS / PRODUCT GRID header (3241:530 / 3255:2587)
   :where([dir='rtl']) .cs_header_perfume .cs_site_branding {
     margin-left: 0;
   }
-  :where([dir='rtl']) .cs_header_perfume .cs_header_actions > .cs_header_dropdown_wrap {
+  :where([dir='rtl']) .cs_header_perfume .cs_header_search_toggle {
     margin-right: auto;
+    margin-left: 0;
+  }
+  :where([dir='rtl']) .cs_header_perfume .cs_header_actions > .cs_header_dropdown_wrap {
+    margin-right: 20px;
     margin-left: 0;
   }
   :where([dir='rtl']) .cs_header_perfume .cs_header_cart {
@@ -1688,11 +1684,11 @@ PRODUCT DETAILS / PRODUCT GRID header (3241:530 / 3255:2587)
   }
 }
 
-/*---------------------------------------------------------
-petfood header
-Figma: PET FOOD > header (1519:455) over the hero (top bar 1519:454),
-PRODUCT DETAILS (1568:1643) / SHOP GRID (1580:3741) > header with its own background
------------------------------------------------------------*/
+/*============================================================
+  petfood header
+  Figma: PET FOOD > header (1519:455) over the hero (top bar 1519:454),
+  PRODUCT DETAILS (1568:1643) / SHOP GRID (1580:3741) > header with its own background
+==============================================================*/
 :where([dir='rtl']) .cs_header_petfood .cs_logo_part_1 {
   inset: 0 66.72% 48.52% -0.01%;
 }
@@ -1776,16 +1772,20 @@ PRODUCT DETAILS (1568:1643) / SHOP GRID (1580:3741) > header with its own backgr
     padding-right: 0;
   }
   :where([dir='rtl']) .cs_header_petfood .cs_account_dropdown {
-    left: -50px;
+    left: 0;
     right: auto;
   }
 }
+:where([dir='rtl']) .cs_header_petfood .cs_account_dropdown {
+  left: 0;
+  right: auto;
+}
 
-/*---------------------------------------------------------
-pharmacy header
-Figma: PHARMACY > hero > header (467:389),
-PRODUCT DETAILS / SHOP GRID header (554:22 / 625:737 – nav with bottom border)
------------------------------------------------------------*/
+/*============================================================
+  pharmacy header
+  Figma: PHARMACY > hero > header (467:389),
+  PRODUCT DETAILS / SHOP GRID header (554:22 / 625:737 – nav with bottom border)
+==============================================================*/
 :where([dir='rtl']) .cs_header_pharmacy .cs_header_contact {
   margin-right: 37px;
   margin-left: 0;
@@ -1824,14 +1824,14 @@ PRODUCT DETAILS / SHOP GRID header (554:22 / 625:737 – nav with bottom border)
   }
 }
 
-/*---------------------------------------------------------
-pottery header
-Figma: POTTERY > hero > top bar (3535:486) / navbar (3535:465)
-Inner pages (PRODUCT DETAILS 3593:536 / PRODUCT GRID 3609:2026): navbar on a #f5f1e6 band
-Index (.cs_header_transparent): navbar floats over the (#f5f1e6) hero slider.
-The beige band / hero stay light in dark mode, so the navbar keeps its light palette;
-dropdown panels follow the theme.
------------------------------------------------------------*/
+/*============================================================
+  pottery header
+  Figma: POTTERY > hero > top bar (3535:486) / navbar (3535:465)
+  Inner pages (PRODUCT DETAILS 3593:536 / PRODUCT GRID 3609:2026): navbar on a #f5f1e6 band
+  Index (.cs_header_transparent): navbar floats over the (#f5f1e6) hero slider.
+  The beige band / hero stay light in dark mode, so the navbar keeps its light palette;
+  dropdown panels follow the theme.
+==============================================================*/
 :where([dir='rtl']) .cs_header_pottery.cs_header_transparent .cs_main_header {
   right: 0;
   left: auto;
@@ -1874,10 +1874,10 @@ dropdown panels follow the theme.
   }
 }
 
-/*---------------------------------------------------------
-restaurant header
-Figma: RESTAURANT FOOD > hero > header (3315:416), drop down (3346:1929)
------------------------------------------------------------*/
+/*============================================================
+  restaurant header
+  Figma: RESTAURANT FOOD > hero > header (3315:416), drop down (3346:1929)
+==============================================================*/
 :where([dir='rtl']) .cs_header_restaurant .cs_header_search .cs_header_search_btn {
   left: auto;
   right: 0;
@@ -1947,13 +1947,13 @@ Figma: RESTAURANT FOOD > hero > header (3315:416), drop down (3346:1929)
   }
 }
 
-/*---------------------------------------------------------
-showpiece header (Figma "MINIMAL SHOWPIECE")
-Figma: hero > top bar (2088:467) / navbar (2088:446) / search (2088:489)
-Side menu: "side menu" (2124:11704) — opened by the menu button
-Inner pages (PRODUCT DETAILS 2111:306 / PRODUCT GRID 2118:7722): solid navbar + bottom line
-Index (.cs_header_transparent): navbar floats over the hero slider
------------------------------------------------------------*/
+/*============================================================
+  showpiece header
+  Figma: hero > top bar (2088:467) / navbar (2088:446) / search (2088:489)
+  Side menu: "side menu" (2124:11704) — opened by the menu button
+  Inner pages (PRODUCT DETAILS 2111:306 / PRODUCT GRID 2118:7722): solid navbar + bottom line
+  Index (.cs_header_transparent): navbar floats over the hero slider
+==============================================================*/
 :where([dir='rtl']) .cs_header_showpiece.cs_header_transparent .cs_main_header {
   right: 0;
   left: auto;
@@ -1973,7 +1973,7 @@ Index (.cs_header_transparent): navbar floats over the hero slider
   right: auto;
 }
 :where([dir='rtl']) .cs_header_showpiece .cs_side_menu {
-  right: 0;
+  right: var(--cs-gutter, 0px);
   left: auto;
   transform: translateX(100%);
 }
@@ -1993,10 +1993,10 @@ Index (.cs_header_transparent): navbar floats over the hero slider
   }
 }
 
-/*---------------------------------------------------------
-sunglass header
-Figma: SUNGLASS > hero > header (3408:430)
------------------------------------------------------------*/
+/*============================================================
+  sunglass header
+  Figma: SUNGLASS > hero > header (3408:430)
+==============================================================*/
 :where([dir='rtl']) .cs_header_sunglass .cs_header_right {
   margin-right: auto;
   margin-left: 0;
@@ -2047,11 +2047,11 @@ Figma: SUNGLASS > hero > header (3408:430)
   }
 }
 
-/*---------------------------------------------------------
-watch header
-Figma: WATCHES > HOME > header (2852:6395),
-PRODUCT DETAILS / PRODUCT GRID header (2929:358 / 2948:1455)
------------------------------------------------------------*/
+/*============================================================
+  watch header
+  Figma: WATCHES > HOME > header (2852:6395),
+  PRODUCT DETAILS / PRODUCT GRID header (2929:358 / 2948:1455)
+==============================================================*/
 :where([dir='rtl']) .cs_header_watch .cs_header_search .cs_header_search_input {
   padding: 10px 15.5px 10px 56px;
 }
@@ -2083,16 +2083,12 @@ PRODUCT DETAILS / PRODUCT GRID header (2929:358 / 2948:1455)
   }
 }
 
-/*=====================================================
-06. All Footer
-=======================================================*/
-:where([dir='rtl']) .cs_footer_style_1 .cs_footer_menu a {
-  background-position: 0% calc(100% - 0px);
-}
+/*============================================================
+  06. All Footer
+==============================================================*/
 :where([dir='rtl']) .cs_footer_style_1 .cs_contact p a {
   margin-right: 6px;
   margin-left: 0;
-  background-position: 0% calc(100% - 0px);
 }
 :where([dir='rtl']) .cs_footer_style_1 .cs_footer_bottom::before {
   right: 0;
@@ -2105,9 +2101,9 @@ PRODUCT DETAILS / PRODUCT GRID header (2929:358 / 2948:1455)
   border-left: none;
 }
 
-/*--------------------------------------------------------------
-9. Instagram
-----------------------------------------------------------------*/
+/*============================================================
+  9. Instagram
+==============================================================*/
 :where([dir='rtl']) .cs_instagram .cs_instagram_thumb img {
   right: 0;
   left: auto;
@@ -2117,16 +2113,16 @@ PRODUCT DETAILS / PRODUCT GRID header (2929:358 / 2948:1455)
   left: auto;
 }
 
-/*========================================================
-08. Slider
-==========================================================*/
+/*============================================================
+  08. Slider
+==============================================================*/
 :where([dir='rtl']) .cs_slider_gap_0 .swiper-slide {
   margin-left: 0 !important;
 }
 
-/*=================================================
-Slider Arrows
-===================================================*/
+/*============================================================
+  Slider Arrows
+==============================================================*/
 :where([dir='rtl']) .cs_arrows_style_1 .cs_left_arrow,
 :where([dir='rtl']) .cs_arrows_style_3 .cs_left_arrow,
 :where([dir='rtl']) .cs_arrows_style_4 .cs_left_arrow,
@@ -2210,9 +2206,9 @@ Slider Arrows
   right: auto;
 }
 
-/*=================================================
-Slider Pagination
-===================================================*/
+/*============================================================
+  Slider Pagination
+==============================================================*/
 :where([dir='rtl']) .swiper-pagination.cs_style_1,
 :where([dir='rtl']) .swiper-pagination.cs_style_2,
 :where([dir='rtl']) .swiper-pagination.cs_style_3,
@@ -2229,9 +2225,18 @@ Slider Pagination
   right: calc(100% - 55px);
   left: auto;
 }
+/* Bottom-centre dots keep the same spot as LTR */
+:where([dir='rtl']) .swiper-pagination.cs_style_10,
+:where([dir='rtl']) .swiper-pagination.cs_style_11,
+:where([dir='rtl']) .swiper-pagination.cs_style_12,
+:where([dir='rtl']) .swiper-pagination.cs_style_13 {
+  left: 50%;
+  right: auto;
+}
+/* Hero dots keep the same spot as LTR (bottom-left) */
 :where([dir='rtl']) .swiper-pagination.cs_style_2 {
-  right: 96px;
-  left: auto;
+  left: 96px;
+  right: auto;
 }
 :where([dir='rtl']) .swiper-pagination.cs_style_3,
 :where([dir='rtl']) .swiper-pagination.cs_style_4,
@@ -2248,6 +2253,14 @@ Slider Pagination
     left: calc(100vw - 7%);
     right: auto;
   }
+  /* Hero sliders: dots stay 80px outside the content's start edge (mirrors LTR) */
+  :where([dir='rtl']) .cs_slider:not(.cs_hero_style_15) .swiper-pagination.cs_style_3,
+  :where([dir='rtl']) .cs_slider:not(.cs_hero_style_15) .swiper-pagination.cs_style_4,
+  :where([dir='rtl']) .cs_slider:not(.cs_hero_style_15) .swiper-pagination.cs_style_7,
+  :where([dir='rtl']) .cs_slider:not(.cs_hero_style_15) .swiper-pagination.cs_style_9 {
+    left: calc(50% + 791px);
+    right: auto;
+  }
 }
 :where([dir='rtl']) .swiper-pagination.cs_style_5,
 :where([dir='rtl']) .swiper-pagination.cs_style_6,
@@ -2262,9 +2275,9 @@ Slider Pagination
   }
 }
 
-/*================================================================
-09. Video Modal
-==================================================================*/
+/*============================================================
+  09. Video Modal
+==============================================================*/
 :where([dir='rtl']) .cs_video_popup {
   right: -100%;
   left: auto;
@@ -2285,24 +2298,14 @@ Slider Pagination
   left: 0;
   right: auto;
 }
-:where([dir='rtl']) .cs_video_popup_close:before {
-  margin-right: -10px;
-  margin-left: 0;
-  transform: rotate(45deg);
-}
-:where([dir='rtl']) .cs_video_popup_close:after {
-  margin-right: -10px;
-  margin-left: 0;
-  transform: rotate(-45deg);
-}
 :where([dir='rtl']) .cs_video_popup-layer {
   right: 0;
   left: auto;
 }
 
-/*==============================================================
-10. Hero Sections
-===============================================================*/
+/*============================================================
+  10. Hero Sections
+==============================================================*/
 :where([dir='rtl']) .cs_hero_style_1 {
   padding: 130px 67px 140px 30px;
 }
@@ -2318,6 +2321,8 @@ Slider Pagination
 :where([dir='rtl']) .cs_hero_style_3 .cs_hero_overlay {
   right: 0;
   left: auto;
+  // fade from the right, where the text sits in RTL
+  background: linear-gradient(270deg, #fff0db 0.3%, rgba(255, 240, 219, 0) 49.99%);
 }
 :where([dir='rtl']) .cs_hero_style_3 .cs_hero_content {
   margin-right: auto;
@@ -2399,6 +2404,16 @@ Slider Pagination
   margin-right: -15px;
   margin-left: 0;
 }
+@media (min-width: 992px) {
+  :where([dir='rtl']) .cs_hero_style_14 .cs_hero_left {
+    margin-right: calc(100% + var(--bs-gutter-x, 24px) / 2 - var(--cs-vw, 1vw) * 50);
+    margin-left: 0;
+  }
+  :where([dir='rtl']) .cs_hero_style_14 .cs_hero_right {
+    margin-right: calc(var(--bs-gutter-x, 24px) / -2);
+    margin-left: 0;
+  }
+}
 :where([dir='rtl']) .cs_hero_style_15 .cs_slide_img {
   margin-right: calc(-47vw + 100%);
   margin-left: 0;
@@ -2445,6 +2460,12 @@ Slider Pagination
 :where([dir='rtl']) .cs_hero_style_20 .cs_star {
   left: -40px;
   right: auto;
+}
+@media (max-width: 1199px) {
+  :where([dir='rtl']) .cs_hero_style_20 .cs_star {
+    left: 0;
+    right: auto;
+  }
 }
 @media (max-width: 1600px) {
   :where([dir='rtl']) .cs_hero_style_20 .cs_hero_img:first-child {
@@ -2592,17 +2613,17 @@ Slider Pagination
   padding: 50px 35px 50px 28px;
 }
 
-/*==============================================================
-10. Page Header Sections
-===============================================================*/
+/*============================================================
+  10. Page Header Sections
+==============================================================*/
 :where([dir='rtl']) .cs_page_header_style_3::before {
   right: 0;
   left: auto;
 }
 
-/*==============================================================
-11. Cards
-================================================================*/
+/*============================================================
+  11. Cards
+==============================================================*/
 :where([dir='rtl']) .cs_card_style_1 .cs_card_info,
 :where([dir='rtl']) .cs_card_style_4 .cs_card_info {
   right: 26px;
@@ -2654,10 +2675,19 @@ Slider Pagination
   margin-right: initial;
   margin-left: 0;
 }
+@media (min-width: 992px) {
+  :where([dir='rtl']) .cs_card_style_13 {
+    margin-right: calc(100% + var(--bs-gutter-x, 24px) / 2 - var(--cs-vw, 1vw) * 50);
+    margin-left: 0;
+  }
+  :where([dir='rtl']) .cs_card_style_13.cs_type_1 {
+    margin-right: initial;
+  }
+}
 
-/*==================================================
-16. Product Carts
-====================================================*/
+/*============================================================
+  16. Product Carts
+==============================================================*/
 :where([dir='rtl']) .cs_cart_product_style_1 .cs_custom_checkbox,
 :where([dir='rtl']) .cs_cart_product_style_2 .cs_custom_checkbox {
   right: 24px;
@@ -2700,9 +2730,48 @@ Slider Pagination
   right: auto;
 }
 
-/*=========================================================
-Product Cart Drawer
-===========================================================*/
+@media (max-width: 767px) {
+  :where([dir='rtl']) .cs_cart_product_style_1 {
+    padding: 16px 52px 16px 16px;
+  }
+  :where([dir='rtl']) .cs_cart_product_style_1.cs_checkout {
+    padding: 16px;
+  }
+  :where([dir='rtl']) .cs_cart_product_style_1 .cs_custom_checkbox {
+    right: 18px;
+    left: auto;
+  }
+  :where([dir='rtl']) .cs_cart_product_style_1 .cs_wishlist_btn {
+    left: 34px;
+    right: auto;
+  }
+  :where([dir='rtl']) .cs_cart_product_style_1 .cs_trash_btn {
+    left: 0;
+    right: auto;
+  }
+  :where([dir='rtl']) .cs_cart_product_style_2 .cs_company_summery,
+  :where([dir='rtl']) .cs_cart_product_style_2 .cs_shipping_summery,
+  :where([dir='rtl']) .cs_cart_product_style_2 .cs_action_btns_wrapper {
+    text-align: right !important;
+  }
+}
+
+@media (max-width: 575px) {
+  :where([dir='rtl']) .cs_cart_product_style_1:not(.cs_checkout) {
+    padding-right: 44px;
+  }
+  :where([dir='rtl']) .cs_cart_product_style_1 .cs_custom_checkbox {
+    right: 14px;
+  }
+  :where([dir='rtl']) .cs_cart_product_style_1 .cs_custom_checkbox::before {
+    right: auto;
+    left: 50%;
+  }
+}
+
+/*============================================================
+  Product Cart Drawer
+==============================================================*/
 :where([dir='rtl']) .cs_fullscreen_cart {
   left: 0;
   right: auto;
@@ -2728,17 +2797,17 @@ Product Cart Drawer
   margin-left: 0;
 }
 
-/*=========================================================
-Product Cart Table
-===========================================================*/
+/*============================================================
+  Product Cart Table
+==============================================================*/
 :where([dir='rtl']) .cs_cart_header .cs_custom_checkbox > label::after {
   right: 6px;
   left: auto;
 }
 
-/*======================================================
-12. CTA Banner
-========================================================*/
+/*============================================================
+  12. CTA Banner
+==============================================================*/
 :where([dir='rtl']) .cs_cta_style_1 {
   padding: 110px 30px 115px 10%;
 }
@@ -2793,9 +2862,9 @@ Product Cart Table
   padding-left: 0;
 }
 
-/*====================================================
-13. Category Section
-======================================================*/
+/*============================================================
+  13. Category Section
+==============================================================*/
 :where([dir='rtl']) .cs_category_item .cs_caterory_thumbnail::before {
   right: 0;
   left: auto;
@@ -2807,9 +2876,9 @@ Product Cart Table
   padding: 25px 30px 25px 20px;
 }
 
-/*=====================================================
-15. Discount Banner
-=======================================================*/
+/*============================================================
+  15. Discount Banner
+==============================================================*/
 :where([dir='rtl']) .cs_promo_banner_style_1 .cs_promo_img,
 :where([dir='rtl']) .cs_promo_banner_style_14 .cs_promo_img {
   left: 0;
@@ -2849,9 +2918,9 @@ Product Cart Table
   padding-left: 0;
 }
 
-/*==============================================
-Coupon Card With Discount Button
-================================================*/
+/*============================================================
+  Coupon Card With Discount Button
+==============================================================*/
 :where([dir='rtl']) .cs_coupon_card_style_1 .cs_bubble_1 {
   right: -38px;
   left: auto;
@@ -2865,9 +2934,9 @@ Coupon Card With Discount Button
   right: auto;
 }
 
-/*======================================================
-16. Account Dashboard
-========================================================*/
+/*============================================================
+  16. Account Dashboard
+==============================================================*/
 :where([dir='rtl']) .cs_user_dashboard,
 :where([dir='rtl']) .cs_user_orders,
 :where([dir='rtl']) .cs_user_payments,
@@ -2898,9 +2967,9 @@ Coupon Card With Discount Button
   left: auto;
 }
 
-/*=================================================
-User Chatbox
-===================================================*/
+/*============================================================
+  User Chatbox
+==============================================================*/
 :where([dir='rtl']) .cs_user_chatbox_container .cs_user_list_container {
   border-left: 1px solid var(--gray-color2);
   border-right: none;
@@ -2928,17 +2997,17 @@ User Chatbox
   right: auto;
 }
 
-/*===================================================
-16. Iconbox
-=====================================================*/
+/*============================================================
+  16. Iconbox
+==============================================================*/
 :where([dir='rtl']) .cs_iconbox_style_3 .cs_iconbox_badge {
   left: -20px;
   right: auto;
 }
 
-/*==========================================================
-Iconbox Container & Wrapper
-============================================================*/
+/*============================================================
+  Iconbox Container & Wrapper
+==============================================================*/
 :where([dir='rtl']) .cs_iconbox_container.cs_type_2 .cs_iconbox_style_1 {
   padding-right: 55px;
   padding-left: 0;
@@ -2958,16 +3027,16 @@ Iconbox Container & Wrapper
   }
 }
 
-/*==================================================
-Newsletter
-====================================================*/
+/*============================================================
+  Newsletter
+==============================================================*/
 :where([dir='rtl']) .cs_newsletter_style_2 {
   padding: 90px 96px 100px 20px;
 }
 
-/*==================================================
-17. Product Order & Shipping
-====================================================*/
+/*============================================================
+  17. Product Order & Shipping
+==============================================================*/
 :where([dir='rtl']) .cs_order_summery_wrapper .cs_coupon_code_container {
   left: 0;
   right: auto;
@@ -2983,9 +3052,9 @@ Newsletter
   }
 }
 
-/*=========================================================
-Payment Modal Info & Summery
-===========================================================*/
+/*============================================================
+  Payment Modal Info & Summery
+==============================================================*/
 :where([dir='rtl']) .cs_shipping_methods .cs_custom_checkbox::after {
   right: 3px;
   left: auto;
@@ -3040,9 +3109,9 @@ Payment Modal Info & Summery
   left: auto;
 }
 
-/*===================================================
-17. Posts and Post Details
-=====================================================*/
+/*============================================================
+  17. Posts and Post Details
+==============================================================*/
 :where([dir='rtl']) .cs_post_style_1 .cs_post_meta:not(:first-child) {
   padding-right: 16px;
   padding-left: 0;
@@ -3052,9 +3121,9 @@ Payment Modal Info & Summery
   left: auto;
 }
 
-/*===============================================================
-Sidebar
-=================================================================*/
+/*============================================================
+  Sidebar
+==============================================================*/
 :where([dir='rtl']) .cs_sidebar.cs_style_1 .cs_sidebar_widget .cs_categories li a {
   background-position: 0% calc(100% - 0px);
 }
@@ -3063,9 +3132,9 @@ Sidebar
   right: auto;
 }
 
-/*===============================================================
-Post Details Page Styling
-=================================================================*/
+/*============================================================
+  Post Details Page Styling
+==============================================================*/
 :where([dir='rtl']) .cs_post_details .cs_post_meta:not(:first-child) {
   padding-right: 16px;
   padding-left: 0;
@@ -3075,15 +3144,12 @@ Post Details Page Styling
   left: auto;
 }
 
-/*=============================================================
-18. Products Styling
-===============================================================*/
+/*============================================================
+  18. Products Styling
+==============================================================*/
 :where([dir='rtl']) .cs_product_style_1 .cs_product_info {
   right: 0;
   left: auto;
-}
-:where([dir='rtl']) .cs_product_style_1 .cs_product_title a {
-  background-position: 0% calc(100% - 0px);
 }
 :where([dir='rtl']) .cs_product_style_2 .cs_discount_badge,
 :where([dir='rtl']) .cs_product_style_3 .cs_discount_badge,
@@ -3398,9 +3464,9 @@ Post Details Page Styling
   right: auto;
 }
 
-/*==========================================================
-Products Layouts & Grid
-============================================================*/
+/*============================================================
+  Products Layouts & Grid
+==============================================================*/
 :where([dir='rtl']) .cs_products_list_style_1 .cs_product_style_2 .cs_action_btns_wrapper,
 :where([dir='rtl']) .cs_products_list_style_1 .cs_product_style_6 .cs_action_btns_wrapper,
 :where([dir='rtl']) .cs_products_list_style_1 .cs_product_style_9 .cs_action_btns_wrapper,
@@ -3517,9 +3583,9 @@ Products Layouts & Grid
   }
 }
 
-/*=============================================
-Form and input Components Contact Section
-===============================================*/
+/*============================================================
+  Form and input Components Contact Section
+==============================================================*/
 :where([dir='rtl']) .cs_custom_checkbox input {
   right: 0;
   left: auto;
@@ -3537,9 +3603,9 @@ Form and input Components Contact Section
   left: auto;
 }
 
-/*=================================================
-Products View
-===================================================*/
+/*============================================================
+  Products View
+==============================================================*/
 :where([dir='rtl']) .cs_products {
   padding-right: 20px;
   padding-left: 0;
@@ -3553,17 +3619,30 @@ Products View
   }
 }
 
-/*=========================================================
-Tom Select For Select Element
-===========================================================*/
+/*============================================================
+  Tom Select For Select Element
+==============================================================*/
 :where([dir='rtl']) .tom_select::after {
   left: 15px;
   right: auto;
 }
 
-/*=========================================================
-Product Filter Float
-===========================================================*/
+:where([dir='rtl']) .tom_select .ts-control {
+  padding: 10px 15px 10px 40px;
+}
+
+:where([dir='rtl']) .cs_address_form .tom_select .ts-control {
+  padding: 12px 15px 13px 40px;
+}
+
+:where([dir='rtl']) .tom_select .ts-dropdown {
+  right: 0;
+  left: auto;
+}
+
+/*============================================================
+  Product Filter Float
+==============================================================*/
 :where([dir='rtl']) .cs_fullscreen_filter {
   right: 0;
   left: auto;
@@ -3578,10 +3657,24 @@ Product Filter Float
   left: 30px;
   right: auto;
 }
+@media (max-width: 991px) {
+  :where([dir='rtl']) .cs_products_with_filter > .cs_product_filter_style_1 {
+    left: auto;
+    right: 0;
+    transform: translateX(100%);
+  }
+  :where([dir='rtl']) .cs_products_with_filter > .cs_product_filter_style_1 .cs_filter_heading {
+    padding: 18px 24px 18px 60px;
+  }
+  :where([dir='rtl']) .cs_shop_filter_close {
+    left: 20px;
+    right: auto;
+  }
+}
 
-/*===========================================================
-Pagination Box
-=============================================================*/
+/*============================================================
+  Pagination Box
+==============================================================*/
 :where([dir='rtl']) .cs_pagination_box .cs_pagination_arrow_left {
   margin-left: 15px;
   margin-right: 0;
@@ -3591,9 +3684,9 @@ Pagination Box
   margin-left: 0;
 }
 
-/*=======================================================
-11. Single Product
-=========================================================*/
+/*============================================================
+  11. Single Product
+==============================================================*/
 :where([dir='rtl']) .cs_product_details .cs_product_color_list li {
   padding-right: 25px;
   padding-left: 0;
@@ -3619,9 +3712,9 @@ Pagination Box
   text-align: right;
 }
 
-/*=========================================================
-Review Modal
-==========================================================*/
+/*============================================================
+  Review Modal
+==============================================================*/
 :where([dir='rtl']) .cs_fullscreen_review_modal {
   right: 0;
   left: auto;
@@ -3635,9 +3728,9 @@ Review Modal
   right: auto;
 }
 
-/*====================================================
-Tab Content Styling
-======================================================*/
+/*============================================================
+  Tab Content Styling
+==============================================================*/
 :where([dir='rtl']) .cs_tabs .cs_articles_wrapper {
   padding-right: 20px;
   padding-left: 0;

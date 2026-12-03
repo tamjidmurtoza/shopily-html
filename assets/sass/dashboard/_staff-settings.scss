@@ -1,10 +1,10 @@
-/*==============================================================
-  05. staff settings pages
-  (staffs, add/edit staff, roles, create role, email settings,
-  payment methods, admin + seller profile)
-================================================================*/
+/*============================================================
+  39.11 Staff & Settings
+==============================================================*/
 
-/* ---------- Full height cards ---------- */
+/*========================================================= 
+  Full height cards
+===========================================================*/
 .cs_dash_staff_card,
 .cs_dash_set_card {
   min-height: calc(100vh - 185px);
@@ -36,7 +36,9 @@
   margin-bottom: 30px;
 }
 
-/* ---------- Search / bulk action ---------- */
+/*========================================================= 
+  Search / bulk action
+===========================================================*/
 .cs_dash_search.cs_dash_set_search_lg {
   width: 380px;
 }
@@ -58,7 +60,9 @@
   }
 }
 
-/* ---------- Tables ---------- */
+/*========================================================= 
+  Tables
+===========================================================*/
 .cs_dash_staff_table {
   th:first-child,
   td:first-child {
@@ -86,7 +90,9 @@
   line-height: 0;
 }
 
-/* ---------- Checkbox ---------- */
+/*========================================================= 
+  Checkbox
+===========================================================*/
 .cs_dash_set_checkbox {
   position: relative;
   display: inline-flex;
@@ -131,8 +137,8 @@
 
   input:checked + .cs_dash_set_checkbox_box,
   input:indeterminate + .cs_dash_set_checkbox_box {
-    border-color: var(--dash-green);
-    background-color: var(--dash-green);
+    border-color: var(--dash-green-fill);
+    background-color: var(--dash-green-fill);
 
     &::after {
       opacity: 1;
@@ -154,7 +160,9 @@
   }
 }
 
-/* ---------- Form layout ---------- */
+/*========================================================= 
+  Form layout
+===========================================================*/
 .cs_dash_label.cs_dash_set_label {
   margin-bottom: 15px;
   font-size: 14px;
@@ -190,7 +198,9 @@
   margin-top: 5px;
 }
 
-/* ---------- Image upload ---------- */
+/*========================================================= 
+  Image upload
+===========================================================*/
 .cs_dash_set_upload_row {
   display: flex;
   align-items: center;
@@ -299,7 +309,9 @@
   }
 }
 
-/* ---------- Permissions ---------- */
+/*========================================================= 
+  Permissions
+===========================================================*/
 .cs_dash_set_perm_group {
   margin: 0 0 20px;
   padding: 0;
@@ -332,7 +344,9 @@
   }
 }
 
-/* ---------- Profile tabs ---------- */
+/*========================================================= 
+  Profile tabs
+===========================================================*/
 .cs_dash_set_profile_card .cs_dash_set_title {
   margin-bottom: 25px;
 }
@@ -369,17 +383,25 @@
   display: none;
 }
 
+/* The <form> inside each tab panel adds no box of its own */
+.cs_dash_set_panel_form {
+  display: contents;
+}
+
 .cs_dash_set_profile_grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 30px;
 }
 
-.cs_dash_set_panel > .cs_dash_set_profile_fields {
+.cs_dash_set_panel > .cs_dash_set_profile_fields,
+.cs_dash_set_panel_form > .cs_dash_set_profile_fields {
   max-width: 713px;
 }
 
-/* ---------- Confirm modal ---------- */
+/*========================================================= 
+  Confirm modal
+===========================================================*/
 .cs_dash_set_confirm_box {
   max-width: 440px;
 
@@ -399,26 +421,34 @@
   color: var(--dash-text);
 }
 
-/* ---------- Dark mode ---------- */
+/*========================================================= 
+  Dark mode
+===========================================================*/
 .cs_dashboard_body.cs_dark {
   .cs_dash_set_upload_remove {
     background-color: var(--dash-card-bg);
   }
 }
 
-/* ---------- Responsive ---------- */
+/*========================================================= 
+  Responsive
+===========================================================*/
 @media (max-width: 1199px) {
-  .cs_dash_set_profile_grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   .cs_dash_set_panel > .cs_dash_set_profile_fields,
-  .cs_dash_set_profile_grid .cs_dash_set_profile_fields {
+  .cs_dash_set_panel_form > .cs_dash_set_profile_fields {
     max-width: none;
   }
 }
 
 @media (max-width: 991px) {
+  .cs_dash_set_profile_grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cs_dash_set_profile_grid .cs_dash_set_profile_fields {
+    max-width: none;
+  }
+
   .cs_dash_staff_card,
   .cs_dash_set_card {
     min-height: 0;

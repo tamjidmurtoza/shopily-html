@@ -1,6 +1,6 @@
-/*====================================================
-  13. Category Section
-======================================================*/
+/*============================================================
+  17. Category
+==============================================================*/
 .cs_category_item {
   width: min(100%, 216px);
 
@@ -114,6 +114,11 @@
   }
 }
 
+/* Border matches the blue the icon turns on hover (same as its filter) */
+.cs_category_item_style_4:hover .cs_caterory_thumbnail {
+  border-color: #3d85ff;
+}
+
 .cs_category_item_style_5 {
   &:hover {
     .cs_caterory_thumbnail {
@@ -174,9 +179,17 @@
   }
 }
 
-/*===============================================
- Category List
-=================================================*/
+/* The pastel cards stay light in dark mode, so their text keeps the
+   light-mode colours */
+.cs_dark .cs_category_item_style_8 {
+  --primary-color: #191919;
+  --secondary-color: #6e6e6e;
+  color: var(--secondary-color);
+}
+
+/*============================================================
+  Category List
+==============================================================*/
 .cs_category_list_style_1 {
   display: grid;
   grid-template-columns: repeat(6, 1fr);

@@ -1,12 +1,13 @@
-/*==============================================================
-  05. customers sellers pages
-================================================================*/
+/*============================================================
+  39.07 Customers & Sellers
+==============================================================*/
 
-/* ---------- List card (customers, sellers, payouts, commissions) ---------- */
+/*========================================================= 
+  List card
+===========================================================*/
 .cs_dash_people_card {
   display: flex;
   flex-direction: column;
-  // fills the viewport like the Figma frames: main padding + top bar + gap
   min-height: calc(100vh - 185px);
 
   .cs_dash_card_header {
@@ -25,7 +26,6 @@
     margin-top: auto;
   }
 
-  // global `label { margin-bottom: 8px }` from style.css offsets label wrappers
   .cs_dash_card_actions > label,
   .cs_dash_switch {
     margin-bottom: 0;
@@ -61,7 +61,6 @@
     white-space: nowrap;
   }
 
-  // block-level flex so the inline line-box strut doesn't grow the row (66px rows as in Figma)
   .cs_dash_table_actions {
     display: flex;
     gap: 25px;
@@ -93,7 +92,9 @@
   vertical-align: middle;
 }
 
-/* ---------- Seller commission settings form ---------- */
+/*========================================================= 
+  Seller commission settings form
+===========================================================*/
 .cs_dash_commission_form {
   width: 500px;
   max-width: 100%;
@@ -122,7 +123,9 @@
   min-width: 150px;
 }
 
-/* ---------- Detail / payout popups ---------- */
+/*========================================================= 
+  Detail / payout popups
+===========================================================*/
 .cs_dash_people_modal {
   align-items: flex-start;
   overflow-y: auto;
@@ -249,7 +252,9 @@
   color: var(--dash-text);
 }
 
-/* ---------- Responsive ---------- */
+/*========================================================= 
+  Responsive
+===========================================================*/
 @media (max-width: 991px) {
   .cs_dash_people_modal .cs_dash_modal_box {
     padding: 50px 40px;

@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Shopily - Multivendor eCommerce Marketplace Template With Admin & Seller Dashboard">
+    <meta name="keywords" content="artwork, autopart, bicycle, cosmetics, bookstore, electronics, fashion, flower, footware, furniture, gaming, gardening, grocery, jewelry, lingerie, liquor, marketplace, music, organic food, perfume, petfood, pharmacy, pottery, restaurant, showpiece, sunglass, watch, Shopily, multivendor ecommerce, HTML template, online store, multi-vendor marketplace">
+    <meta name="author" content="Laralink">
+    <!-- Site Title -->
+    <title>Sign In | Shopily - Multivendor eCommerce Marketplace Template With Admin & Seller Dashboard | Laralink</title>
+    <!-- Favicon -->
+    <link rel="icon" href="assets/img/favicon.webp">
+    <!-- All CSS Files -->
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/swiper.min.css">
+    <link rel="stylesheet" href="assets/css/tom-select.min.css">
+    <link rel="stylesheet" href="assets/css/fontawesome.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+  </head>
+  <body>
+    <!-- Start Preloader -->
+    <div class="cs_preloader" role="status">
+      <svg class="cs_preloader_icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <defs><clipPath id="cs_preloader_clip"><path d="M14 22h36l-3 30a4 4 0 0 1-4 4H21a4 4 0 0 1-4-4z"/></clipPath></defs>
+        <ellipse class="cs_preloader_shadow" cx="32" cy="61" rx="15" ry="2" fill="currentColor" stroke="none"/>
+        <g class="cs_preloader_bag">
+          <g clip-path="url(#cs_preloader_clip)"><rect class="cs_preloader_fill" x="10" y="22" width="44" height="36" fill="currentColor" stroke="none"/></g>
+          <path class="cs_preloader_handle" d="M24 26v-8a8 8 0 0 1 16 0v8"/>
+          <path d="M14 22h36l-3 30a4 4 0 0 1-4 4H21a4 4 0 0 1-4-4z"/>
+        </g>
+      </svg>
+      <span class="visually-hidden">Loading</span>
+    </div>
+    <script>try{var t=localStorage.getItem("shopily-theme");t&&document.body.classList.toggle("cs_dark",t==="dark");var q=/[?&]dir=(rtl|ltr)/.exec(location.search),d=q?q[1]:localStorage.getItem("shopily-dir");q&&localStorage.setItem("shopily-dir",d);d&&document.documentElement.setAttribute("dir",d)}catch(e){}</script>
+    <!-- End Preloader -->
+    <!-- Start Header Section -->
+    <header class="cs_site_header cs_header_main">
+      <div class="cs_top_header">
+        <div class="container">
+          <div class="cs_top_header_in">
+            <p class="cs_top_header_text">
+              <span class="cs_top_header_emoji" aria-hidden="true">✌🏼</span>
+              <span>Enjoy free shipping for orders totaling $250 or more!</span>
+            </p>
+            <ul class="cs_top_header_list">
+              <li>
+                <a href="seller-register.html" class="cs_top_header_link" aria-label="Become a seller">
+                  <img src="assets/img/header/seller.svg" alt="Become A Seller icon" width="17" height="17">
+                  <span>Become A Seller</span>
+                </a>
+              </li>
+              <li>
+                <span class="cs_top_header_link">
+                  <img src="assets/img/header/currency.svg" alt="Currency icon" width="8" height="15">
+                  <span>USD</span>
+                </span>
+              </li>
+              <li class="cs_header_dropdown_wrap">
+                <button type="button" class="cs_top_header_link cs_header_dropdown_btn" aria-label="Select language" aria-expanded="false">
+                  <img src="assets/img/header/globe.svg" alt="Language icon" width="17" height="17">
+                  <span>English</span>
+                  <img src="assets/img/header/topbar-arrow.svg" alt="Dropdown arrow" width="8" height="4">
+                </button>
+                <div class="cs_header_dropdown">
+                  <ul class="cs_header_dropdown_list">
+                    <li><a href="#" aria-label="Select English">English</a></li>
+                    <li><a href="#" aria-label="Select Spanish">Spanish</a></li>
+                    <li><a href="#" aria-label="Select French">French</a></li>
+                  </ul>
+                </div>
+              </li>
+              <li>
+                <button type="button" class="cs_mode_toggle" aria-label="Toggle light and dark mode">
+                  <img src="assets/img/header/moon.svg" alt="Dark mode icon" width="17" height="17" class="cs_show_light">
+                  <img src="assets/img/header/sun.svg" alt="Light mode icon" width="17" height="17" class="cs_show_dark">
+                  <span class="cs_show_light">Dark Mode</span>
+                  <span class="cs_show_dark">Light Mode</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="cs_main_header">
+        <div class="container">
+          <div class="cs_main_header_in">
+            <a href="index.html" class="cs_site_branding" aria-label="Shopily home">
+              <img src="assets/img/header/main/logo-icon.png" alt="Shopily logo" width="50" height="50">
+              <span>Shopily</span>
+            </a>
+            <form action="#" class="cs_header_search">
+              <input name="search" type="text" class="cs_header_search_input" placeholder="Type your product name" aria-label="Search products">
+              <button type="submit" class="cs_header_search_btn" aria-label="Search">
+                <img src="assets/img/header/main/search.svg" alt="Search icon" width="21" height="21" class="cs_show_light">
+                <img src="assets/img/header/main/search-dark.svg" alt="Search icon" width="60" height="50" class="cs_show_dark">
+              </button>
+            </form>
+            <div class="cs_header_contact">
+              <span class="cs_header_contact_title">Call us free</span>
+              <a href="tel:2441450774" class="cs_header_contact_number" aria-label="Call us">(244) 1450 774</a>
+            </div>
+            <div class="cs_header_actions">
+              <button type="button" class="cs_header_search_toggle" aria-label="Open search" aria-haspopup="dialog" data-search-open><img src="assets/img/header/main/search.svg" alt="" width="20" height="20" class="cs_show_light"><img src="assets/img/header/main/search-dark.svg" alt="" width="20" height="20" class="cs_show_dark"></button>
+              <div class="cs_header_dropdown_wrap">
+                <button type="button" class="cs_header_account_btn cs_header_dropdown_btn" aria-label="Account menu" aria-expanded="false">
+                  <img src="assets/img/header/user.svg" alt="Sign in / Register icon" width="15" height="20" class="cs_header_icon">
+                  <span class="cs_header_account_text">Sign in / Register</span>
+                  <img src="assets/img/header/user-arrow.svg" alt="Dropdown arrow" width="9" height="5" class="cs_header_icon">
+                </button>
+                <div class="cs_header_dropdown cs_account_dropdown">
+                  <a href="login.html" class="cs_account_signin_btn" aria-label="Sign in">Sign In</a>
+                  <a href="register.html" class="cs_account_register_link" aria-label="Register">Register</a>
+                  <ul class="cs_account_menu">
+                    <li>
+                      <a href="orders.html" aria-label="My orders">
+                        <span class="cs_account_menu_icon"><img src="assets/img/header/account-orders.svg" alt="My Orders icon" width="17" height="22"></span>
+                        <span>My Orders</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="payment.html" aria-label="Payments">
+                        <span class="cs_account_menu_icon"><img src="assets/img/header/account-payments.svg" alt="Payments icon" width="27" height="22"></span>
+                        <span>Payments</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="wishlist.html" aria-label="Wishlist">
+                        <span class="cs_account_menu_icon"><img src="assets/img/header/account-wishlist.svg" alt="Wishlist icon" width="22" height="22"></span>
+                        <span>Wishlist</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="chat-box.html" aria-label="Message center">
+                        <span class="cs_account_menu_icon"><img src="assets/img/header/account-messages.svg" alt="Message Center icon" width="22" height="22"></span>
+                        <span>Message Center</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="coupon.html" aria-label="My coupon">
+                        <span class="cs_account_menu_icon"><img src="assets/img/header/account-coupon.svg" alt="My Coupon icon" width="22" height="22"></span>
+                        <span>My Coupon</span>
+                      </a>
+                    </li>
+                  </ul>
+                  <ul class="cs_account_links">
+                    <li><a href="login.html#seller" aria-label="Seller log in">Seller Log In</a></li>
+                    <li><a href="refund.html" aria-label="Disputes and reports">Disputes and Reports</a></li>
+                    <li><a href="faq.html" aria-label="Help center">Help Center</a></li>
+                  </ul>
+                </div>
+              </div>
+              <a href="cart.html" class="cs_header_cart" aria-label="View cart">
+                <span class="cs_header_cart_icon">
+                  <img src="assets/img/header/cart.svg" alt="Cart icon" width="20" height="20" class="cs_header_icon">
+                  <span class="cs_header_cart_count">0</span>
+                </span>
+                <span class="cs_header_cart_text">Cart</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cs_header_nav">
+        <div class="container">
+          <div class="cs_header_nav_in">
+            <div class="cs_category_dropdown cs_header_dropdown_wrap">
+              <button type="button" class="cs_category_btn cs_header_dropdown_btn" aria-label="Browse all categories" aria-expanded="false">
+                <img src="assets/img/header/category-menu.svg" alt="All Categories icon" width="15" height="15">
+                <span>All Categories</span>
+                <img src="assets/img/header/category-arrow.svg" alt="Dropdown arrow" width="10" height="5" class="cs_category_btn_arrow">
+              </button>
+              <div class="cs_header_dropdown">
+                <ul class="cs_category_list">
+                  <li>
+                    <a href="electronics/index.html" aria-label="Smartphone and gadgets">
+                      <span class="cs_category_icon"><img src="assets/img/header/main/cat-mobile.svg" alt="Smartphone & Gadgets icon" width="15" height="22"></span>
+                      <span>Smartphone & Gadgets</span>
+                      <img src="assets/img/header/category-item-arrow.svg" alt="Dropdown arrow" width="10" height="5" class="cs_category_item_arrow cs_header_icon">
+                    </a>
+                  </li>
+                  <li>
+                    <a href="fashion/index.html" aria-label="Fashion">
+                      <span class="cs_category_icon"><img src="assets/img/header/main/cat-tshirt.svg" alt="Fashion icon" width="22" height="22"></span>
+                      <span>Fashion</span>
+                      <img src="assets/img/header/category-item-arrow.svg" alt="Dropdown arrow" width="10" height="5" class="cs_category_item_arrow cs_header_icon">
+                    </a>
+                  </li>
+                  <li>
+                    <a href="cosmetics/index.html" aria-label="Beauty and health">
+                      <span class="cs_category_icon"><img src="assets/img/header/main/cat-air-freshener.svg" alt="Beauty & Health icon" width="22" height="22"></span>
+                      <span>Beauty & Health</span>
+                      <img src="assets/img/header/category-item-arrow.svg" alt="Dropdown arrow" width="10" height="5" class="cs_category_item_arrow cs_header_icon">
+                    </a>
+                  </li>
+                  <li>
+                    <a href="furniture/index.html" aria-label="Furniture">
+                      <span class="cs_category_icon"><img src="assets/img/header/main/cat-chair-office.svg" alt="Furniture icon" width="22" height="22"></span>
+                      <span>Furniture</span>
+                      <img src="assets/img/header/category-item-arrow.svg" alt="Dropdown arrow" width="10" height="5" class="cs_category_item_arrow cs_header_icon">
+                    </a>
+                  </li>
+                  <li>
+                    <a href="jewelry/index.html" aria-label="Jewelry">
+                      <span class="cs_category_icon"><img src="assets/img/header/main/cat-ring-diamond.svg" alt="Jewelry icon" width="22" height="22"></span>
+                      <span>Jewelry</span>
+                      <img src="assets/img/header/category-item-arrow.svg" alt="Dropdown arrow" width="10" height="5" class="cs_category_item_arrow cs_header_icon">
+                    </a>
+                  </li>
+                  <li>
+                    <a href="showpiece/index.html" aria-label="Home decorative">
+                      <span class="cs_category_icon"><img src="assets/img/header/main/cat-lamp-floor.svg" alt="Home Decorative icon" width="22" height="22"></span>
+                      <span>Home Decorative</span>
+                      <img src="assets/img/header/category-item-arrow.svg" alt="Dropdown arrow" width="10" height="5" class="cs_category_item_arrow cs_header_icon">
+                    </a>
+                  </li>
+                  <li>
+                    <a href="electronics/index.html" aria-label="Electronics">
+                      <span class="cs_category_icon"><img src="assets/img/header/main/cat-speakers.svg" alt="Electronics icon" width="22" height="22"></span>
+                      <span>Electronics</span>
+                      <img src="assets/img/header/category-item-arrow.svg" alt="Dropdown arrow" width="10" height="5" class="cs_category_item_arrow cs_header_icon">
+                    </a>
+                  </li>
+                  <li>
+                    <a href="marketplace1/index.html" aria-label="Home appliances">
+                      <span class="cs_category_icon"><img src="assets/img/header/main/cat-tv-retro.svg" alt="Home Appliances icon" width="22" height="22"></span>
+                      <span>Home Appliances</span>
+                      <img src="assets/img/header/category-item-arrow.svg" alt="Dropdown arrow" width="10" height="5" class="cs_category_item_arrow cs_header_icon">
+                    </a>
+                  </li>
+                  <li>
+                    <a href="gaming/index.html" aria-label="Kids toys">
+                      <span class="cs_category_icon"><img src="assets/img/header/main/cat-teddy-bear.svg" alt="Kids Toys icon" width="22" height="22"></span>
+                      <span>Kids Toys</span>
+                      <img src="assets/img/header/category-item-arrow.svg" alt="Dropdown arrow" width="10" height="5" class="cs_category_item_arrow cs_header_icon">
+                    </a>
+                  </li>
+                  <li>
+                    <a href="lingerie/index.html" aria-label="Lingerie and sleepware">
+                      <span class="cs_category_icon"><img src="assets/img/header/main/cat-lingerie.svg" alt="Lingerie & Sleepware icon" width="16" height="22"></span>
+                      <span>Lingerie & Sleepware</span>
+                      <img src="assets/img/header/category-item-arrow.svg" alt="Dropdown arrow" width="10" height="5" class="cs_category_item_arrow cs_header_icon">
+                    </a>
+                  </li>
+                  <li>
+                    <a href="gardening/index.html" aria-label="Gardening tools">
+                      <span class="cs_category_icon"><img src="assets/img/header/main/cat-shovel.svg" alt="Gardening Tools icon" width="22" height="22"></span>
+                      <span>Gardening Tools</span>
+                      <img src="assets/img/header/category-item-arrow.svg" alt="Dropdown arrow" width="10" height="5" class="cs_category_item_arrow cs_header_icon">
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <nav class="cs_nav" aria-label="Main navigation">
+              <div class="cs_nav_list_wrap">
+                <ul class="cs_nav_list">
+                  <li><a href="index.html" aria-label="Home">Home</a></li>
+                  <li><a href="shop.html" aria-label="Women">Women</a></li>
+                  <li><a href="shop.html" aria-label="Men">Men</a></li>
+                  <li><a href="shop.html" aria-label="Kids">Kids</a></li>
+                  <li><a href="shop.html" aria-label="Electronics">Electronics</a></li>
+                  <li><a href="shop.html" aria-label="Accessories">Accessories</a></li>
+                  <li><a href="shop.html" aria-label="Gadgets">Gadgets</a></li>
+                  <li><a href="shop.html" aria-label="Mobiles">Mobiles</a></li>
+                  <li class="menu-item-has-children">
+                    <a href="shop.html" aria-label="Shop">Shop</a>
+                    <ul>
+                      <li><a href="shop.html" aria-label="Shop grid">Shop Grid</a></li>
+                      <li><a href="shop-v2.html" aria-label="Shop v2">Shop V2</a></li>
+                      <li><a href="product-details.html" aria-label="Product details">Product Details</a></li>
+                      <li><a href="cart.html" aria-label="Cart">Cart</a></li>
+                      <li><a href="checkout.html" aria-label="Checkout">Checkout</a></li>
+                      <li><a href="checkout-v2.html" aria-label="Checkout v2">Checkout V2</a></li>
+                      <li><a href="wishlist.html" aria-label="Wishlist">Wishlist</a></li>
+                    </ul>
+                  </li>
+                  <li class="menu-item-has-children">
+                    <a href="#" aria-label="Pages">Pages</a>
+                    <ul>
+                      <li><a href="about-us.html" aria-label="About us">About Us</a></li>
+                      <li><a href="blog.html" aria-label="Blog">Blog</a></li>
+                      <li><a href="blog-details.html" aria-label="Blog details">Blog Details</a></li>
+                      <li><a href="contact-us.html" aria-label="Contact us">Contact Us</a></li>
+                      <li><a href="faq.html" aria-label="FAQ">FAQ</a></li>
+                      <li><a href="coupon.html" aria-label="Coupon">Coupon</a></li>
+                      <li><a href="seller-home.html" aria-label="Seller home">Seller Home</a></li>
+                      <li><a href="account-dashboard.html" aria-label="My account">My Account</a></li>
+                      <li><a href="stores.html" aria-label="All stores">All Stores</a></li>
+                      <li><a href="track-order.html" aria-label="Track order">Track Order</a></li>
+                      <li><a href="compare.html" aria-label="Compare products">Compare</a></li>
+                      <li><a href="login.html" aria-label="Sign in page">Sign In</a></li>
+                      <li><a href="seller-register.html" aria-label="Become a seller page">Become a Seller</a></li>
+                      <li><a href="404.html" aria-label="404 page">404 Page</a></li>
+                      <li><a href="order-success.html" aria-label="Order success">Order Success</a></li>
+                      <li><a href="terms-condition.html" aria-label="Terms and conditions">Terms & Conditions</a></li>
+                      <li><a href="privacy-policy.html" aria-label="Privacy policy">Privacy Policy</a></li>
+                    </ul>
+                  </li>
+                </ul>
+              </div>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </header>
+    <!-- End Header Section -->
+    <main>
+    <!-- Start Sign In Section -->
+    <section>
+      <div class="cs_height_40 cs_height_lg_40"></div>
+      <div class="container">
+        <nav class="cs_bredcumb cs_fs_14" aria-label="breadcrumb">
+          <ol class="cs_mp_0 breadcrumb">
+            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Sign In</li>
+          </ol>
+        </nav>
+        <div class="cs_height_40 cs_height_lg_30"></div>
+        <div class="cs_auth_card">
+          <h1 class="cs_auth_title cs_fs_33 cs_medium">Welcome back</h1>
+          <p class="cs_auth_subtitle">Sign in to track orders, save favourites and check out faster.</p>
+          <div class="cs_auth_tabs" role="tablist" aria-label="Account type">
+            <button type="button" class="active" role="tab" aria-selected="true" data-role="customer">Customer</button>
+            <button type="button" role="tab" aria-selected="false" data-role="seller">Seller</button>
+          </div>
+          <form action="#" class="cs_address_form row cs_gap_y_20" id="signInForm" data-role="customer">
+            <div class="col-12">
+              <div class="cs_input_wrapper">
+                <label for="signInEmail">Email</label>
+                <input type="email" name="signInEmail" class="cs_form_field cs_radius_5" id="signInEmail" placeholder="Enter your email address" autocomplete="email" required>
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="cs_input_wrapper cs_password_field">
+                <label for="signInPassword">Password</label>
+                <input type="password" name="signInPassword" class="cs_form_field cs_radius_5" id="signInPassword" placeholder="Enter your password" autocomplete="current-password" required>
+                <button type="button" class="cs_password_toggle" aria-label="Show password"><i class="fa-regular fa-eye"></i></button>
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="cs_auth_row">
+                <label class="cs_auth_check"><input type="checkbox" name="remember"> Remember me</label>
+                <a href="forgot-password.html">Forgot password?</a>
+              </div>
+            </div>
+            <div class="col-12">
+              <button type="submit" class="cs_btn_style_1 cs_accent_bg cs_white_color cs_radius_5 w-100"><span>Sign In</span></button>
+            </div>
+          </form>
+          <div class="cs_auth_divider">or continue with</div>
+            <div class="cs_auth_social">
+              <a href="#" aria-label="Continue with Google"><i class="fa-brands fa-google"></i>Google</a>
+              <a href="#" aria-label="Continue with Facebook"><i class="fa-brands fa-facebook-f"></i>Facebook</a>
+            </div>
+          <p class="cs_auth_switch">New to Shopily? <a href="register.html">Create an account</a></p>
+          <p class="cs_auth_switch mt-2">Want to sell with us? <a href="seller-register.html">Become a seller</a></p>
+        </div>
+      </div>
+      <div class="cs_height_100 cs_height_lg_60"></div>
+    </section>
+    <!-- End Sign In Section -->
+    <!-- Start Newsletter Section -->
+    <section class="cs_newsletter_style_1 cs_dark_bg cs_bg_filed" data-src="assets/img/main/newsletter-bg-1.webp">
+      <div class="cs_height_100 cs_height_lg_60"></div>
+      <div class="container">
+        <div class="cs_newsletter_content">
+          <div class="cs_newsletter_heading">
+            <h2 class="cs_newsletter_title cs_fs_33 cs_medium cs_white_color mb-0">Subscribe to Our Newsletter</h2>
+          </div>
+          <form action="#" class="cs_newsletter_form">
+            <input aria-label="Enter your email address" type="email" name="email" class="cs_form_field cs_radius_5" placeholder="Enter your email address..." autocomplete="email" required>
+            <button type="submit" class="cs_btn_style_1 cs_accent_bg cs_white_color cs_radius_5"><span>SUBSCRIBE</span></button>
+          </form>
+        </div>
+      </div>
+      <div class="cs_height_100 cs_height_lg_60"></div>
+    </section>
+    <!-- End Newsletter Section -->
+    </main>
+    <!-- Start Footer Section -->
+    <footer class="cs_footer_style_1 cs_dark_bg">
+      <div class="container">
+       <div class="cs_footer_main">
+          <div class="row cs_gap_y_30">
+            <div class="col-lg-3 col-sm-6">
+              <div class="cs_footer_widget">
+               <h3 class="cs_widget_title cs_fs_18 cs_medium cs_white_color cs_mb_23 cs_mb_lg_18">GET TO KNOW US</h3>
+                <ul class="cs_footer_menu cs_white_color cs_mp_0">
+                  <li><a href="about-us.html" aria-label="View about us page">About Us</a></li>
+                  <li><a href="blog.html" aria-label="View blog page">Blog</a></li>
+                  <li><a href="reviews.html" aria-label="View reviews page">Reviews</a></li>
+                  <li><a href="seller-home.html" aria-label="View seller home page">Warehouse</a></li>
+                  <li><a href="contact-us.html" aria-label="View contact us page">Contact Us</a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="col-lg-3 col-sm-6">
+              <div class="cs_footer_widget">
+               <h3 class="cs_widget_title cs_fs_18 cs_medium cs_white_color cs_mb_23 cs_mb_lg_18">SUPPORT CENTER</h3>
+                <ul class="cs_footer_menu cs_white_color cs_mp_0">
+                  <li><a href="track-order.html" aria-label="Track order link">Track Orders</a></li>
+                  <li><a href="terms-condition.html" aria-label="View return policy">Return Policy</a></li>
+                  <li><a href="refund.html" aria-label="View refund process page">Refund Process</a></li>
+                  <li><a href="faq.html" aria-label="Visit faq page">Faq’s</a></li>
+                  <li><a href="chat-box.html" aria-label="View live chat page">Help Center</a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="col-lg-3 col-sm-6">
+              <div class="cs_footer_widget">
+               <h3 class="cs_widget_title cs_fs_18 cs_medium cs_white_color cs_mb_23 cs_mb_lg_18">EARN WITH US</h3>
+                <ul class="cs_footer_menu cs_white_color cs_mp_0">
+                  <li>
+                    <a href="seller-register.html" aria-label="Become A Seller">Become A Seller</a>
+                  </li>
+                  <li>
+                    <a href="seller-register.html" aria-label="Sell On Shopily">Sell On Shopily</a>
+                  </li>
+                  <li>
+                    <a href="#" aria-label="View affiliate program">Affiliate Program</a>
+                  </li>
+                  <li>
+                    <a href="seller-register.html" aria-label="Sell Digital Product">Sell Digital Product</a>
+                  </li>
+                  <li>
+                    <a href="seller-register.html" aria-label="Become A Vendor">Become A Vendor</a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="col-lg-3 col-sm-6">
+              <div class="cs_footer_widget">
+               <h3 class="cs_widget_title cs_fs_18 cs_medium cs_white_color cs_mb_23 cs_mb_lg_18">CONTACT INFORMATION</h3>
+                <div class="cs_contact cs_white_color cs_mb_25">
+                  <p>Call:<a href="tel:2441450774">(244) 1450 774</a></p>
+                  <p>Mon-Fri 08:00-18:00</p>
+                </div>
+                <div class="cs_socials_contact cs_mb_34">
+                  <h3 class="cs_fs_18 cs_medium cs_white_color mb-0">FOLLOW US :</h3>
+                  <div class="cs_social_btns_style_1 cs_white_color">
+                    <a href="#" aria-label="Social link"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="Social link"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#" aria-label="Social link"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="#" aria-label="Social link"><i class="fa-brands fa-instagram"></i></a>
+                  </div>
+                </div>
+                <div class="cs_paymeny_logo">
+                  <img src="assets/img/main/payment-logo.svg" alt="Payment logo" loading="lazy" decoding="async" width="192" height="24">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cs_footer_bottom">
+        <div class="container">
+          <div class="cs_bottom_content">
+            <div class="cs_copyright_text cs_fs_14 cs_medium">Copyright &copy; <span class="cs_getting_year"></span> Shopily. All Rights Reserved.</div>
+            <ul class="cs_privacy_links cs_fs_14 cs_mp_0">
+              <li><a href="privacy-policy.html" aria-label="Privacy policy">Privacy Policy</a></li>
+              <li><a href="terms-condition.html" aria-label="Terms and conditions">Terms & Condition</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <!-- End Footer Section -->
+    <!-- Start Scroll Top Button -->
+    <button type="button" class="cs_scrollup" aria-label="Back to top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <!-- End Scroll Top Button -->
+    <!-- Start Cookie Consent -->
+    <div class="cs_cookie_bar" id="cookieBar" role="region" aria-label="Cookie consent" aria-hidden="true">
+      <p>We use cookies to improve your shopping experience and analyse site traffic. Read our <a href="privacy-policy.html">cookie policy</a>.</p>
+      <div class="cs_cookie_actions">
+        <button type="button" class="cs_btn_style_1 cs_accent_bg cs_white_color cs_radius_5" data-cookie="accepted"><span>Accept All</span></button>
+        <button type="button" class="cs_btn_style_1 cs_primary_bg cs_white_color cs_radius_5" data-cookie="essential"><span>Essential Only</span></button>
+      </div>
+    </div>
+    <!-- End Cookie Consent -->
+    <script src="assets/js/swiper.min.js"></script>
+    <script src="assets/js/tom-select.min.js"></script>
+    <script src="assets/js/main.js"></script>
+  </body>
+</html>

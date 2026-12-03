@@ -1,10 +1,6 @@
-/*---------------------------------------------------------
-  showpiece header (Figma "MINIMAL SHOWPIECE")
-  Figma: hero > top bar (2088:467) / navbar (2088:446) / search (2088:489)
-  Side menu: "side menu" (2124:11704) — opened by the menu button
-  Inner pages (PRODUCT DETAILS 2111:306 / PRODUCT GRID 2118:7722): solid navbar + bottom line
-  Index (.cs_header_transparent): navbar floats over the hero slider
------------------------------------------------------------*/
+/*============================================================
+  07.28 Showpiece header
+==============================================================*/
 .cs_header_showpiece {
   .cs_top_header {
     color: #fff;
@@ -22,6 +18,17 @@
     width: 100%;
     border-bottom: none;
     background-color: transparent;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  /* Once the header sticks, the floating bar needs its own background */
+  &.cs_header_transparent.cs_stuck {
+    box-shadow: none;
+
+    .cs_main_header {
+      background-color: var(--gray-color5);
+      box-shadow: 0 6px 30px rgba(0, 0, 0, 0.08);
+    }
   }
 
   .cs_main_header_in {
@@ -84,8 +91,6 @@
   }
 
   .cs_header_cart {
-    padding-top: 10px;
-
     .cs_header_cart_count {
       color: var(--white-color);
       background-color: var(--primary-color);
@@ -115,7 +120,7 @@
   .cs_side_menu {
     position: fixed;
     top: 0;
-    left: 0;
+    left: var(--cs-gutter, 0px); // edge of the centred 1920px area
     z-index: 1001;
     width: 300px;
     max-width: 100%;

@@ -1,0 +1,46 @@
+/*============================================================
+  13. Back to Top
+==============================================================*/
+.cs_scrollup {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 999;
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--accent-color);
+  border-radius: 50%;
+  background-color: var(--accent-color);
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+  transition: all 0.3s ease;
+
+  &.active {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  &:hover {
+    color: #fff;
+    background-color: var(--primary-color);
+  }
+}
+
+.cs_dark .cs_scrollup:hover {
+  color: #191919;
+}
+
+/* RTL */
+:where([dir='rtl']) {
+  .cs_scrollup {
+    right: auto;
+    left: 20px;
+  }
+}

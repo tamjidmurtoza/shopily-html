@@ -1,10 +1,10 @@
-/*==============================================================
-  05. support pages
-  Support tickets, ticket reply, seller/customer chat,
-  product reviews, refund request / approval
-================================================================*/
+/*============================================================
+  39.08 Support
+==============================================================*/
 
-/* ---------- Full-height list card (ticket / review / refund) ---------- */
+/*========================================================= 
+  Full-height list card
+===========================================================*/
 .cs_dash_list_card {
   display: flex;
   flex-direction: column;
@@ -53,7 +53,9 @@
   vertical-align: middle;
 }
 
-/* ---------- Ticket reply ---------- */
+/*========================================================= 
+  Ticket reply
+===========================================================*/
 .cs_dash_ticket_grid {
   display: grid;
   grid-template-columns: 476px minmax(0, 1fr);
@@ -321,7 +323,9 @@
   }
 }
 
-/* ---------- Chat ---------- */
+/*========================================================= 
+  Chat
+===========================================================*/
 .cs_dash_chat {
   display: grid;
   grid-template-columns: 395px minmax(0, 1fr);
@@ -434,7 +438,7 @@
     height: 20px;
     padding: 2px 5px;
     border-radius: var(--dash-radius);
-    background-color: var(--dash-red);
+    background-color: var(--dash-red-fill);
     color: #fff;
     text-align: center;
   }
@@ -539,7 +543,7 @@
     }
 
     p {
-      background-color: var(--dash-blue);
+      background-color: var(--dash-blue-fill);
       color: #fff;
       text-align: right;
     }
@@ -587,7 +591,9 @@
   }
 }
 
-/* ---------- Product review ---------- */
+/*========================================================= 
+  Product review
+===========================================================*/
 .cs_dash_review_table {
   td {
     padding-top: 20px;
@@ -607,6 +613,7 @@
   gap: 6px;
 
   img {
+    flex: none;
     width: 24px;
     height: 24px;
   }
@@ -682,7 +689,9 @@
   }
 }
 
-/* ---------- Refund approval ---------- */
+/*========================================================= 
+  Refund approval
+===========================================================*/
 .cs_dash_refund_modal {
   .cs_dash_modal_box {
     padding: 30px 100px 50px;
@@ -730,7 +739,9 @@
   }
 }
 
-/* ---------- Responsive ---------- */
+/*========================================================= 
+  Responsive
+===========================================================*/
 @media (max-width: 1599px) {
   .cs_dash_ticket_grid {
     grid-template-columns: 400px minmax(0, 1fr);

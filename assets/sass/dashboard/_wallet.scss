@@ -1,8 +1,10 @@
-/*==============================================================
-  05. wallet pages
-================================================================*/
+/*============================================================
+  39.09 Wallet
+==============================================================*/
 
-/* ---------- Overview cards ---------- */
+/*========================================================= 
+  Overview cards
+===========================================================*/
 .cs_dash_wallet_stats .cs_dash_stat_card {
   display: flex;
   flex-direction: column;
@@ -20,7 +22,9 @@
   transform: translateY(-50%);
 }
 
-/* ---------- Layout row ---------- */
+/*========================================================= 
+  Layout row
+===========================================================*/
 .cs_dash_row.cs_dash_wallet_row {
   grid-template-columns: minmax(0, 1fr) 356px;
   align-items: start;
@@ -31,7 +35,9 @@
   }
 }
 
-/* ---------- History table card ---------- */
+/*========================================================= 
+  History table card
+===========================================================*/
 .cs_dash_wallet_history {
   .cs_dash_card_header {
     margin-bottom: 46px;
@@ -86,7 +92,9 @@
   }
 }
 
-/* ---------- Withdraw CTA ---------- */
+/*========================================================= 
+  Withdraw CTA
+===========================================================*/
 .cs_dash_withdraw_cta_card {
   padding: 20px;
 }
@@ -121,7 +129,7 @@
   }
 
   &:hover {
-    border-color: var(--dash-green);
+    border-color: var(--dash-green-fill);
 
     img {
       transform: translateY(4px);
@@ -129,7 +137,9 @@
   }
 }
 
-/* ---------- Modals ---------- */
+/*========================================================= 
+  Modals
+===========================================================*/
 .cs_dash_wallet_modal_title {
   margin: 0 0 30px;
   font-size: 24px;
@@ -219,7 +229,9 @@
   }
 }
 
-/* ---------- Responsive ---------- */
+/*========================================================= 
+  Responsive
+===========================================================*/
 @media (max-width: 1399px) {
   .cs_dash_row.cs_dash_wallet_row {
     grid-template-columns: minmax(0, 1fr);
@@ -227,6 +239,23 @@
 
   .cs_dash_withdraw_cta {
     min-height: 220px;
+  }
+}
+
+@media (min-width: 1200px) and (max-width: 1599px) {
+  .cs_dash_wallet_stats .cs_dash_stat_card {
+    padding: 24px 60px 24px 20px;
+
+    .cs_dash_stat_value {
+      font-size: 22px;
+      line-height: 32px;
+    }
+  }
+
+  .cs_dash_wallet_stat_icon {
+    right: 18px;
+    width: 32px;
+    height: 30px;
   }
 }
 

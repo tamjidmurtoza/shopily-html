@@ -1,11 +1,6 @@
-/*---------------------------------------------------------
-  pottery header
-  Figma: POTTERY > hero > top bar (3535:486) / navbar (3535:465)
-  Inner pages (PRODUCT DETAILS 3593:536 / PRODUCT GRID 3609:2026): navbar on a #f5f1e6 band
-  Index (.cs_header_transparent): navbar floats over the (#f5f1e6) hero slider.
-  The beige band / hero stay light in dark mode, so the navbar keeps its light palette;
-  dropdown panels follow the theme.
------------------------------------------------------------*/
+/*============================================================
+  07.26 Pottery header
+==============================================================*/
 .cs_header_pottery {
   .cs_top_header {
     color: #fff;
@@ -23,6 +18,17 @@
     left: 0;
     width: 100%;
     background-color: transparent;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  /* Once the header sticks, the floating bar needs its own background */
+  &.cs_header_transparent.cs_stuck {
+    box-shadow: none;
+
+    .cs_main_header {
+      background-color: #f5f1e6;
+      box-shadow: 0 6px 30px rgba(0, 0, 0, 0.08);
+    }
   }
 
   .cs_main_header_in {

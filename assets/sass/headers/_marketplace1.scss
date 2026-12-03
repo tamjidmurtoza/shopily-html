@@ -1,9 +1,6 @@
-/*---------------------------------------------------------
-  marketplace1 header
-  Figma: MARKETPLACE1 > hero > header (top bar / midle bar / nav)
-  + hidden "drop down" frame (search category list & mega menu).
-  The same design is used by marketplace2 (see _marketplace2.scss), hence the mixin.
------------------------------------------------------------*/
+/*============================================================
+  07.20 Marketplace 1 header
+==============================================================*/
 @mixin cs-marketplace-header($header) {
   #{$header} {
     .cs_top_header {
@@ -140,6 +137,10 @@
       &:hover {
         opacity: 0.85;
       }
+
+      .cs_signin_icon {
+        display: none;
+      }
     }
 
     .cs_header_wishlist {
@@ -212,6 +213,11 @@
       grid-template-columns: repeat(3, 215px);
       row-gap: 30px;
       width: 653px;
+      // Scroll inside the panel when it is taller than the screen
+      max-height: max(200px, calc(100vh - 260px));
+      max-height: max(200px, calc(100dvh - 260px));
+      overflow-y: auto;
+      overscroll-behavior: contain;
 
       a {
         display: inline-block;
@@ -322,13 +328,13 @@
       }
 
       .cs_site_branding {
-        font-size: 28px;
+        font-size: 26px;
         gap: 10px;
       }
 
       .cs_header_actions {
-        gap: 18px;
-        padding-left: 15px;
+        gap: 12px;
+        padding-left: 8px;
       }
 
       .cs_search_category {
@@ -344,6 +350,29 @@
 
         a {
           font-size: 14px;
+        }
+      }
+    }
+  }
+
+  /* Small phones: no wishlist icon, sign-in becomes a user icon */
+  @media (max-width: 450px) {
+    #{$header} {
+      .cs_header_wishlist {
+        display: none;
+      }
+
+      .cs_header_signin_btn {
+        padding: 0;
+        border-radius: 0;
+        background-color: transparent;
+
+        .cs_signin_text {
+          display: none;
+        }
+
+        .cs_signin_icon {
+          display: block;
         }
       }
     }

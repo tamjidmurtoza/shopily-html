@@ -1,6 +1,6 @@
-/*=================================================
- 11. Testimonials
-===================================================*/
+/*============================================================
+  24. Testimonials
+==============================================================*/
 .cs_testimonial_style_1 {
   padding: 0 40px;
   transform: translateY(30px);
@@ -80,6 +80,19 @@
       padding: 50px 15px 30px;
     }
   }
+}
+
+/* Quotes over a background image keep their light-mode gray in dark mode */
+.cs_dark .cs_bg_filed .cs_textimonial_content.cs_gray_color9 {
+  color: #767676;
+}
+
+/* The pastel cards stay light in dark mode, so their text keeps the
+   light-mode colours */
+.cs_dark .cs_testimonial_slider .cs_testimonial_style_2 .cs_textimonial_content {
+  --primary-color: #191919;
+  --secondary-color: #6e6e6e;
+  color: var(--secondary-color);
 }
 
 .cs_testimonial_slider {

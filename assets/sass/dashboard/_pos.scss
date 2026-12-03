@@ -1,11 +1,10 @@
-/*==============================================================
-  05. pos pages
-================================================================*/
+/*============================================================
+  39.12 POS
+==============================================================*/
 
-/* ---------- Icon-rail sidebar (POS pages start collapsed) ----------
-   Shared layout hides the sidebar completely when collapsed; on POS
-   pages the Figma shows a 70px icon rail instead. Scoped to
-   .cs_dash_pos_page so other pages are not affected. */
+/*========================================================= 
+  Icon-rail sidebar
+===========================================================*/
 @media (min-width: 1400px) {
   .cs_dashboard_body.cs_dash_pos_page.cs_sidebar_collapsed {
     --dash-rail-width: 70px;
@@ -54,6 +53,43 @@
       display: none;
     }
 
+    .cs_dash_has_sub.cs_flyout {
+      > .cs_dash_nav_link:not(.active) {
+        color: var(--dash-heading);
+        background-color: var(--dash-soft-bg);
+      }
+
+      > .cs_dash_submenu {
+        position: fixed;
+        top: var(--flyout-top, 100px);
+        left: calc(var(--dash-rail-width) + 10px);
+        display: flex;
+        gap: 4px;
+        width: 240px;
+        padding: 10px !important;
+        border-radius: var(--dash-radius);
+        background-color: var(--dash-card-bg);
+        box-shadow: 0 10px 35px rgba(0, 0, 0, 0.12);
+        z-index: 200;
+
+        &::before {
+          content: attr(data-title);
+          padding: 4px 15px 8px;
+          border-bottom: 1px solid var(--dash-border);
+          margin-bottom: 4px;
+          color: var(--dash-heading);
+          font-size: 16px;
+          font-weight: 600;
+          line-height: 26px;
+        }
+
+        a {
+          height: 44px;
+          padding: 0 15px;
+        }
+      }
+    }
+
     .cs_dash_main {
       margin-left: var(--dash-rail-width);
     }
@@ -64,7 +100,9 @@
   }
 }
 
-/* ---------- Layout ---------- */
+/*========================================================= 
+  Layout
+===========================================================*/
 .cs_dash_pos {
   display: grid;
   grid-template-columns: minmax(0, 950fr) minmax(0, 810fr);
@@ -110,6 +148,7 @@
     height: 15px;
     transform: translateY(-50%);
     pointer-events: none;
+    z-index: 2;
   }
 
   .cs_dash_select {
@@ -137,7 +176,6 @@
   margin: 0 -30px;
   padding: 0 30px 30px;
   overflow-y: auto;
-  scrollbar-width: thin;
 }
 
 .cs_dash_pos_grid {
@@ -177,7 +215,7 @@
     position: absolute;
     inset: -1px;
     border-radius: var(--dash-radius);
-    background-color: var(--dash-green);
+    background-color: var(--dash-green-fill);
     opacity: 0;
     transition: opacity 0.3s ease;
     pointer-events: none;
@@ -212,6 +250,7 @@
   height: 150px;
 
   img {
+    width: auto;
     max-width: 100%;
     max-height: 100%;
     object-fit: contain;
@@ -267,7 +306,9 @@
   color: var(--dash-heading);
 }
 
-/* ---------- Cart ---------- */
+/*========================================================= 
+  Cart
+===========================================================*/
 .cs_dash_pos_cart_card {
   display: flex;
   flex-direction: column;
@@ -377,7 +418,7 @@
     }
 
     &:hover {
-      background-color: var(--dash-green);
+      background-color: var(--dash-green-fill);
 
       &::before,
       &::after {
@@ -395,7 +436,9 @@
   }
 }
 
-/* ---------- Totals ---------- */
+/*========================================================= 
+  Totals
+===========================================================*/
 .cs_dash_pos_totals {
   display: grid;
   grid-template-columns: 1fr 85px minmax(120px, 212px);
@@ -450,7 +493,7 @@
   }
 
   &:focus {
-    border-color: var(--dash-blue);
+    border-color: var(--dash-blue-fill);
   }
 }
 
@@ -524,7 +567,7 @@
     transition: all 0.2s ease;
 
     &:checked {
-      border-color: var(--dash-green);
+      border-color: var(--dash-green-fill);
       background: radial-gradient(circle, #fff 0 3.5px, var(--dash-green) 4px);
     }
 
@@ -545,7 +588,9 @@
   }
 }
 
-/* ---------- Responsive ---------- */
+/*========================================================= 
+  Responsive
+===========================================================*/
 @media (max-width: 1599px) {
   .cs_dash_pos_toolbar {
     flex-wrap: wrap;
@@ -565,6 +610,10 @@
     height: auto;
     max-height: 640px;
   }
+
+  .cs_dash_pos_grid {
+    gap: 16px;
+  }
 }
 
 @media (max-width: 767px) {
@@ -583,7 +632,6 @@
 
   .cs_dash_pos_grid {
     grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-    gap: 15px;
   }
 
   .cs_dash_pos_product {
@@ -615,8 +663,9 @@
   }
 
   .cs_dash_pos_btns .cs_dash_btn {
-    flex: 1;
-    padding: 0 10px;
+    flex: 1 1 auto;
+    padding: 0 16px;
+    white-space: nowrap;
   }
 
   .cs_dash_pos_btns .cs_dash_btn.cs_place {

@@ -1,9 +1,7 @@
-/*---------------------------------------------------------
-  artwork header
-  Figma: ARTWORK > hero > top bar (3468:478) + nav (3470:2363)
------------------------------------------------------------*/
+/*============================================================
+  07.02 Artwork header
+==============================================================*/
 .cs_header_artwork {
-  /* Top bar (logo + search + utilities) */
   .cs_top_header {
     color: #fff;
     background-color: #191919;
@@ -65,7 +63,6 @@
 
   .cs_header_account_btn {
     display: inline-flex;
-    margin-top: 10px;
   }
 
   .cs_header_cart .cs_header_cart_count {

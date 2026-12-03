@@ -6,10 +6,26 @@
   4. Blog editor toolbar
   5. Tags input
 ================================================================*/
-(function ($) {
+(() => {
   "use strict";
 
-  $(function () {
+  const ready = (fn) => {
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", fn);
+    } else {
+      fn();
+    }
+  };
+
+  // Delegated listener on document: handler(e, matchedElement)
+  const on = (type, selector, handler) => {
+    document.addEventListener(type, (e) => {
+      const el = e.target instanceof Element ? e.target.closest(selector) : null;
+      if (el) handler(e, el);
+    });
+  };
+
+  ready(() => {
     selectAll();
     imageUpload();
     themeActivate();
@@ -19,63 +35,84 @@
 
   /* 1. Select-all checkbox in a table head toggles every row checkbox */
   function selectAll() {
-    $(document).on("change", "[data-check-all]", function () {
-      const checked = this.checked;
-      $(this).closest("table").find("tbody .cs_dash_cms_check").prop("checked", checked);
+    on("change", "[data-check-all]", (e, master) => {
+      const checked = master.checked;
+      master
+        .closest("table")
+        ?.querySelectorAll("tbody .cs_dash_cms_check")
+        .forEach((box) => {
+          box.checked = checked;
+        });
     });
-    $(document).on("change", "tbody .cs_dash_cms_check", function () {
-      const $table = $(this).closest("table");
-      const total = $table.find("tbody .cs_dash_cms_check").length;
-      const done = $table.find("tbody .cs_dash_cms_check:checked").length;
-      $table.find("[data-check-all]").prop("checked", total > 0 && total === done);
+    on("change", "tbody .cs_dash_cms_check", (e, box) => {
+      const table = box.closest("table");
+      if (!table) return;
+      const items = [...table.querySelectorAll("tbody .cs_dash_cms_check")];
+      const total = items.length;
+      const done = items.filter((item) => item.checked).length;
+      table.querySelectorAll("[data-check-all]").forEach((master) => {
+        master.checked = total > 0 && total === done;
+      });
     });
   }
 
   /* 2. Upload box: show the chosen image, remove button clears it */
   function imageUpload() {
-    $(document).on("change", ".cs_dash_cms_upload input[type='file']", function () {
-      const $box = $(this).closest(".cs_dash_cms_upload");
-      const file = this.files && this.files[0];
+    on("change", ".cs_dash_cms_upload input[type='file']", (e, input) => {
+      const box = input.closest(".cs_dash_cms_upload");
+      const file = input.files?.[0];
       if (!file || !/^image\//.test(file.type)) return;
       const reader = new FileReader();
-      reader.onload = function (e) {
-        let $img = $box.find(".cs_dash_cms_upload_preview");
-        if (!$img.length) {
-          $img = $('<img class="cs_dash_cms_upload_preview" alt="Selected image preview">').prependTo($box);
+      reader.onload = (ev) => {
+        if (!box) return;
+        let img = box.querySelector(".cs_dash_cms_upload_preview");
+        if (!img) {
+          img = document.createElement("img");
+          img.className = "cs_dash_cms_upload_preview";
+          img.alt = "Selected image preview";
+          box.prepend(img);
         }
-        $img.attr("src", e.target.result);
-        $box.addClass("cs_has_image");
+        img.setAttribute("src", ev.target.result);
+        box.classList.add("cs_has_image");
       };
       reader.readAsDataURL(file);
     });
 
-    $(document).on("click", ".cs_dash_cms_upload_remove", function () {
-      const $box = $(this).closest(".cs_dash_cms_upload");
-      $box.find(".cs_dash_cms_upload_preview").remove();
-      $box.find("input[type='file']").val("");
-      $box.removeClass("cs_has_image");
+    on("click", ".cs_dash_cms_upload_remove", (e, btn) => {
+      const box = btn.closest(".cs_dash_cms_upload");
+      if (!box) return;
+      box.querySelectorAll(".cs_dash_cms_upload_preview").forEach((img) => img.remove());
+      box.querySelectorAll("input[type='file']").forEach((input) => {
+        input.value = "";
+      });
+      box.classList.remove("cs_has_image");
     });
   }
 
   /* 3. Themes: clicking "Activate" makes that theme the activated one */
   function themeActivate() {
-    $(document).on("click", "[data-theme-activate]", function () {
-      const $grid = $(this).closest(".cs_dash_themes");
-      $grid.find("[data-theme-activate]").text("Activate").attr("aria-pressed", "false");
-      $(this).text("Activated").attr("aria-pressed", "true");
+    on("click", "[data-theme-activate]", (e, btn) => {
+      btn
+        .closest(".cs_dash_themes")
+        ?.querySelectorAll("[data-theme-activate]")
+        .forEach((el) => {
+          el.textContent = "Activate";
+          el.setAttribute("aria-pressed", "false");
+        });
+      btn.textContent = "Activated";
+      btn.setAttribute("aria-pressed", "true");
     });
   }
 
   /* 4. Minimal rich-text toolbar for the blog content editor */
   function editorToolbar() {
-    $(document).on("mousedown", ".cs_dash_cms_editor_toolbar button", function (e) {
+    on("mousedown", ".cs_dash_cms_editor_toolbar button", (e) => {
       e.preventDefault(); // keep the selection inside the editor
     });
-    $(document).on("click", ".cs_dash_cms_editor_toolbar button[data-cmd]", function () {
-      const $editor = $(this).closest(".cs_dash_cms_editor").find(".cs_dash_cms_editor_body");
-      $editor.trigger("focus");
+    on("click", ".cs_dash_cms_editor_toolbar button[data-cmd]", (e, btn) => {
+      btn.closest(".cs_dash_cms_editor")?.querySelector(".cs_dash_cms_editor_body")?.focus();
       try {
-        document.execCommand($(this).data("cmd"), false, null);
+        document.execCommand(btn.dataset.cmd, false, null);
       } catch (err) {
         /* execCommand unsupported: ignore */
       }
@@ -84,32 +121,42 @@
 
   /* 5. Tags: "ADD" (or Enter) splits the input by commas into removable chips */
   function tagsInput() {
-    function addTags($wrap) {
-      const $input = $wrap.find("[data-tags-input]");
-      const $list = $wrap.find("[data-tags-list]");
-      String($input.val())
+    const addTags = (wrap) => {
+      if (!wrap) return;
+      const input = wrap.querySelector("[data-tags-input]");
+      const list = wrap.querySelector("[data-tags-list]");
+      if (!input) return;
+      input.value
         .split(",")
-        .map(function (t) { return t.trim(); })
+        .map((t) => t.trim())
         .filter(Boolean)
-        .forEach(function (tag) {
-          const $li = $("<li></li>").text(tag);
-          $('<button type="button">&times;</button>').attr("aria-label", "Remove tag " + tag).appendTo($li);
-          $list.append($li);
+        .forEach((tag) => {
+          if (!list) return;
+          const li = document.createElement("li");
+          li.textContent = tag;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.innerHTML = "&times;";
+          btn.setAttribute("aria-label", `Remove tag ${tag}`);
+          li.append(btn);
+          list.append(li);
         });
-      $input.val("");
-    }
+      wrap.querySelectorAll("[data-tags-input]").forEach((el) => {
+        el.value = "";
+      });
+    };
 
-    $(document).on("click", "[data-tags-add]", function () {
-      addTags($(this).closest("[data-tags]"));
+    on("click", "[data-tags-add]", (e, btn) => {
+      addTags(btn.closest("[data-tags]"));
     });
-    $(document).on("keydown", "[data-tags-input]", function (e) {
+    on("keydown", "[data-tags-input]", (e, input) => {
       if (e.key === "Enter") {
         e.preventDefault();
-        addTags($(this).closest("[data-tags]"));
+        addTags(input.closest("[data-tags]"));
       }
     });
-    $(document).on("click", "[data-tags-list] button", function () {
-      $(this).closest("li").remove();
+    on("click", "[data-tags-list] button", (e, btn) => {
+      btn.closest("li")?.remove();
     });
   }
-})(jQuery);
+})();

@@ -1,15 +1,14 @@
-/*==============================================================
-  03. Shared components
-================================================================*/
+/*============================================================
+  39.03 Shared components
+==============================================================*/
 
-/* style.css gives every <label> an 8px bottom margin; components built
-   as <label> (search, switch) must not inherit it. Zero specificity, so
-   .cs_dash_label and page partials still win. */
 :where(.cs_dashboard_body) label {
   margin-bottom: 0;
 }
 
-/* ---------- Card ---------- */
+/*========================================================= 
+  Card
+===========================================================*/
 .cs_dash_card {
   background-color: var(--dash-card-bg);
   border-radius: var(--dash-radius);
@@ -44,7 +43,9 @@
   gap: 10px;
 }
 
-/* ---------- Buttons ---------- */
+/*========================================================= 
+  Buttons
+===========================================================*/
 .cs_dash_btn {
   display: inline-flex;
   align-items: center;
@@ -72,17 +73,17 @@
   }
 
   &.cs_blue {
-    background-color: var(--dash-blue);
+    background-color: var(--dash-blue-fill);
     color: #fff;
   }
 
   &.cs_green {
-    background-color: var(--dash-green);
+    background-color: var(--dash-green-fill);
     color: #fff;
   }
 
   &.cs_red {
-    background-color: var(--dash-red);
+    background-color: var(--dash-red-fill);
     color: #fff;
   }
 
@@ -109,7 +110,9 @@
   }
 }
 
-/* ---------- Search ---------- */
+/*========================================================= 
+  Search
+===========================================================*/
 .cs_dash_search {
   display: flex;
   align-items: center;
@@ -144,10 +147,25 @@
   }
 }
 
-/* ---------- Table ---------- */
+/*========================================================= 
+  Table
+===========================================================*/
 .cs_dash_table_wrap {
   width: 100%;
   overflow-x: auto;
+}
+
+.cs_draggable {
+  cursor: grab;
+
+  &.cs_dragging {
+    cursor: grabbing;
+    user-select: none;
+
+    * {
+      cursor: grabbing !important;
+    }
+  }
 }
 
 .cs_dash_table {
@@ -174,6 +192,7 @@
     line-height: 26px;
     color: var(--dash-heading);
     vertical-align: middle;
+    white-space: nowrap;
   }
 
   .text-end {
@@ -196,6 +215,7 @@
   a,
   button {
     display: inline-flex;
+    flex: none;
     padding: 0;
     border: 0;
     background: transparent;
@@ -205,10 +225,14 @@
   img {
     width: 24px;
     height: 24px;
+    flex: none;
+    max-width: none;
   }
 }
 
-/* ---------- Badges ---------- */
+/*========================================================= 
+  Badges
+===========================================================*/
 .cs_dash_badge {
   display: inline-block;
   min-width: 71px;
@@ -221,15 +245,15 @@
   white-space: nowrap;
 
   &.cs_green {
-    background-color: var(--dash-green);
+    background-color: var(--dash-green-fill);
   }
 
   &.cs_red {
-    background-color: var(--dash-red);
+    background-color: var(--dash-red-fill);
   }
 
   &.cs_blue {
-    background-color: var(--dash-blue);
+    background-color: var(--dash-blue-fill);
   }
 
   &.cs_orange {
@@ -237,7 +261,9 @@
   }
 }
 
-/* ---------- Pagination ---------- */
+/*========================================================= 
+  Pagination
+===========================================================*/
 .cs_dash_table_footer {
   display: flex;
   align-items: center;
@@ -299,14 +325,16 @@
 
     &:hover,
     &.active {
-      border-color: var(--dash-green);
-      background-color: var(--dash-green);
+      border-color: var(--dash-green-fill);
+      background-color: var(--dash-green-fill);
       color: #fff;
     }
   }
 }
 
-/* ---------- Pill tabs (Yearly / Monthly / Weekly / Today) ---------- */
+/*========================================================= 
+  Pill tabs
+===========================================================*/
 .cs_dash_pill_tabs {
   display: inline-flex;
   align-items: center;
@@ -329,13 +357,15 @@
 
     &.active {
       min-width: 103px;
-      background-color: var(--dash-blue);
+      background-color: var(--dash-blue-fill);
       color: #fff;
     }
   }
 }
 
-/* ---------- Forms ---------- */
+/*========================================================= 
+  Forms
+===========================================================*/
 .cs_dash_form_group {
   margin-bottom: 25px;
 }
@@ -369,7 +399,7 @@
   }
 
   &:focus {
-    border-color: var(--dash-blue);
+    border-color: var(--dash-blue-fill);
   }
 }
 
@@ -379,6 +409,74 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='7' viewBox='0 0 13 7' fill='none'%3E%3Cpath d='M1 1L6.5 6L12 1' stroke='%236E6E6E' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 20px center;
+  cursor: pointer;
+}
+
+.cs_dash_select.ts-wrapper {
+  position: relative;
+  cursor: pointer;
+
+  &.focus {
+    border-color: var(--dash-blue-fill);
+  }
+
+  .ts-control,
+  &.single.input-active .ts-control {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    padding: inherit !important;
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    color: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    cursor: pointer;
+  }
+
+  .ts-control > .item {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+}
+
+.cs_dash_ts_dropdown.ts-dropdown {
+  z-index: 1100;
+  margin-top: 6px;
+  padding: 5px 0;
+  border: 1px solid var(--dash-border);
+  border-radius: var(--dash-radius);
+  background-color: var(--dash-card-bg);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  color: var(--dash-text);
+  font-size: 15px;
+  line-height: 24px;
+  overflow: hidden;
+
+  .ts-dropdown-content {
+    max-height: 280px;
+  }
+
+  .option {
+    padding: 8px 20px;
+    cursor: pointer;
+    transition: color 0.2s ease, background-color 0.2s ease;
+
+    &.active {
+      background-color: var(--dash-soft-bg);
+      color: var(--dash-heading);
+    }
+
+    &.selected {
+      color: var(--dash-blue-fill);
+      font-weight: 500;
+    }
+  }
 }
 
 .cs_dash_textarea {
@@ -387,52 +485,6 @@
   resize: vertical;
 }
 
-/* Toggle switch */
-.cs_dash_switch {
-  position: relative;
-  display: inline-block;
-  width: 44px;
-  height: 24px;
-  flex: none;
-
-  input {
-    position: absolute;
-    opacity: 0;
-    width: 0;
-    height: 0;
-  }
-
-  span {
-    position: absolute;
-    inset: 0;
-    border-radius: 24px;
-    background-color: var(--dash-border);
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-
-    &::before {
-      content: '';
-      position: absolute;
-      top: 3px;
-      left: 3px;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background-color: #fff;
-      transition: transform 0.3s ease;
-    }
-  }
-
-  input:checked + span {
-    background-color: var(--dash-green);
-
-    &::before {
-      transform: translateX(20px);
-    }
-  }
-}
-
-/* ---------- Modal ---------- */
 .cs_dash_modal {
   position: fixed;
   inset: 0;
@@ -491,7 +543,9 @@ body.cs_dash_modal_open {
   overflow: hidden;
 }
 
-/* ---------- Responsive ---------- */
+/*========================================================= 
+  Responsive
+===========================================================*/
 @media (max-width: 767px) {
   .cs_dash_card {
     padding: 20px 15px;
@@ -520,7 +574,9 @@ body.cs_dash_modal_open {
   }
 }
 
-/* ---------- Table column widths ---------- */
+/*========================================================= 
+  Table column widths
+===========================================================*/
 .cs_dash_col_40 { width: 40%; }
 .cs_dash_col_42 { width: 42%; }
 .cs_dash_col_57 { width: 57%; }

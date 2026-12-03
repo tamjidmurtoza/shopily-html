@@ -1,6 +1,6 @@
-/*==============================================================
- 11. Cards
-================================================================*/
+/*============================================================
+  15. Cards
+==============================================================*/
 .cs_card_style_1,
 .cs_card_style_4 {
   width: 100%;
@@ -227,6 +227,15 @@
     margin-left: initial;
   }
 
+  @media (min-width: 992px) {
+    width: calc(var(--cs-vw, 1vw) * 50 - var(--bs-gutter-x, 24px) / 2);
+    margin-left: calc(100% + var(--bs-gutter-x, 24px) / 2 - var(--cs-vw, 1vw) * 50);
+
+    &.cs_type_1 {
+      margin-left: initial;
+    }
+  }
+
   @media (max-width: 991px) {
     width: 100%;
     margin: 0;
@@ -234,6 +243,24 @@
     justify-content: center;
     padding: 80px 40px;
   }
+}
+
+/* Dark mode: the text sits on a light illustration, so keep it dark ... */
+.cs_dark .cs_card_style_13 .cs_card_info .cs_primary_color {
+  color: var(--dark-color);
+}
+
+/* ... except on cs_type_1, where it sits over the transparent part of the
+   image (showing the dark gray background) */
+.cs_dark .cs_card_style_13.cs_type_1 .cs_card_info :is(.cs_primary_color, .cs_dark_color) {
+  color: var(--primary-color);
+}
+
+/* RTL: the illustrations are not mirrored, so keep the text on the same
+   (empty) side as LTR instead of letting it land on the bike */
+:where([dir='rtl']) .cs_card_style_13 .cs_card_info.ms-auto {
+  margin-left: auto !important;
+  margin-right: 0 !important;
 }
 
 .cs_card_style_14 {

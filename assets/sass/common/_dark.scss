@@ -1,6 +1,6 @@
-/*===================================================
-  18. Dark Version Styling
-=====================================================*/
+/*============================================================
+  37. Dark Mode
+==============================================================*/
 
 .cs_dark {
   .cs_btn_style_1.cs_primary_bg {
@@ -35,6 +35,15 @@
     img {
       filter: brightness(0) saturate(100%) invert(100%) sepia(100%) saturate(0%) hue-rotate(8deg) brightness(104%) contrast(107%);
     }
+  }
+
+  /* The plain black electronics brand logos vanish on the dark page: show
+     them in white (the coloured ones have their own boxes and stay as is) */
+  .cs_logo :is(img[src$='electronics/partner-logo-1.svg'],
+    img[src$='electronics/partner-logo-2.svg'],
+    img[src$='electronics/partner-logo-3.svg'],
+    img[src$='electronics/partner-logo-9.svg']) {
+    filter: brightness(0) invert(1);
   }
 
   .cs_horizontal_slider.cs_type_1 {

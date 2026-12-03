@@ -1,8 +1,10 @@
-/*==============================================================
-  04. Dashboard home
-================================================================*/
+/*============================================================
+  39.04 Home
+==============================================================*/
 
-/* ---------- Stat cards ---------- */
+/*========================================================= 
+  Stat cards
+===========================================================*/
 .cs_dash_stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -78,7 +80,9 @@
   object-fit: contain;
 }
 
-/* ---------- Grid rows ---------- */
+/*========================================================= 
+  Grid rows
+===========================================================*/
 .cs_dash_row {
   display: grid;
   gap: var(--dash-gap);
@@ -94,7 +98,9 @@
   }
 }
 
-/* ---------- Chart cards ---------- */
+/*========================================================= 
+  Chart cards
+===========================================================*/
 .cs_dash_chart_card {
   min-height: 509px;
   padding: 24px 30px 30px;
@@ -167,14 +173,15 @@
     flex: none;
   }
 
-  // Swatch colours match the chart series in dashboard.js
   .cs_legend_blue { background-color: #3f85fe; }
   .cs_legend_green { background-color: #30a346; }
   .cs_legend_mint { background-color: #38cb89; }
   .cs_legend_red { background-color: #ef4b4b; }
 }
 
-/* ---------- Top products ---------- */
+/*========================================================= 
+  Top products
+===========================================================*/
 .cs_dash_top_products {
   padding: 22px 30px 30px;
 
@@ -249,8 +256,36 @@
   }
 }
 
-/* ---------- Responsive ---------- */
-@media (max-width: 1599px) {
+/*========================================================= 
+  Responsive
+===========================================================*/
+@media (min-width: 1200px) and (max-width: 1599px) {
+  .cs_dash_stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .cs_dash_stat_card {
+    padding: 22px 20px;
+  }
+
+  .cs_dash_stat_value {
+    font-size: 26px;
+    line-height: 38px;
+  }
+
+  .cs_dash_stat_meta {
+    font-size: 11px;
+  }
+
+  .cs_dash_stat_graph {
+    top: 24px;
+    right: 20px;
+    width: 56px;
+    height: 40px;
+  }
+}
+
+@media (max-width: 1199px) {
   .cs_dash_stats {
     grid-template-columns: repeat(2, 1fr);
   }

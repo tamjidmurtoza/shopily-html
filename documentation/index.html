@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Documentation for Shopily - Multivendor eCommerce Marketplace Template With Admin & Seller Dashboard">
+  <meta name="author" content="Laralink">
+  <title>Documentation | Shopily - Multivendor eCommerce Marketplace Template With Admin & Seller Dashboard | Laralink</title>
+  <link rel="icon" href="assets/img/favicon.webp">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    // Apply the saved theme before first paint (avoids a light flash in dark mode)
+    try {
+      var t = localStorage.getItem("shopily-docs-theme");
+      if (t) document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <!-- Mobile top bar -->
+  <header class="doc-topbar">
+    <span class="doc-logo"><img src="assets/img/logo-icon.png" alt="Shopily logo" width="34" height="34">Shopily</span>
+    <button type="button" class="menu-toggle" aria-controls="docSidebar" aria-expanded="false">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1 3h14M1 8h14M1 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      Menu
+    </button>
+  </header>
+  <div class="doc-overlay" hidden></div>
+
+  <div class="doc-wrap">
+  <!-- Sidebar -->
+  <aside class="doc-sidebar" id="docSidebar">
+    <div class="doc-brand">
+      <span class="doc-logo"><img src="assets/img/logo-icon.png" alt="Shopily logo" width="40" height="40">Shopily</span>
+      <span class="doc-version">v1.0.0</span>
+    </div>
+    <div class="doc-search">
+      <label class="visually-hidden" for="docSearch">Search documentation</label>
+      <input type="search" id="docSearch" placeholder="Search the docs…" autocomplete="off">
+    </div>
+    <nav class="doc-nav" aria-label="Documentation sections">
+      <ol>
+        <li><a href="#intro">Introduction</a></li>
+        <li><a href="#start">Getting Started</a></li>
+        <li><a href="#files">Files & Folders</a></li>
+        <li><a href="#demos">Store Demos</a></li>
+        <li><a href="#pages">Pages</a></li>
+        <li><a href="#structure">HTML Structure</a></li>
+        <li><a href="#customize">Customization</a></li>
+        <li><a href="#css">CSS & SCSS</a></li>
+        <li><a href="#dark">Dark Mode</a></li>
+        <li><a href="#rtl">RTL Support</a></li>
+        <li><a href="#js">JavaScript</a></li>
+        <li><a href="#components">Components</a></li>
+        <li><a href="#dashboard">Dashboards</a></li>
+        <li><a href="#deploy">Deployment</a></li>
+        <li><a href="#a11y">Accessibility</a></li>
+        <li><a href="#credits">Sources & Credits</a></li>
+        <li><a href="#support">Support</a></li>
+        <li><a href="#changelog">Changelog</a></li>
+      </ol>
+      <p class="doc-nav-empty">No section matches.</p>
+    </nav>
+    <div class="doc-sidebar-footer">
+      <span>by Laralink</span>
+      <button type="button" class="theme-toggle" aria-pressed="false">
+        <svg class="icon-moon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13.5 9.6A6 6 0 0 1 6.4 2.5a6 6 0 1 0 7.1 7.1Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <svg class="icon-sun" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3 3l1 1M12 12l1 1M3 13l1-1M12 4l1-1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span class="theme-label">Dark mode</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Content -->
+  <main class="doc-main" id="content">
+    <div class="doc-content">
+
+      <!-- Hero -->
+      <div class="doc-hero" id="top" tabindex="-1">
+        <h1>Shopily Documentation</h1>
+        <p class="lead">Multivendor eCommerce Website HTML Template</p>
+        <ul class="doc-meta">
+          <li><strong>Version:</strong> 1.0.0</li>
+          <li><strong>Author:</strong> Laralink</li>
+          <li><strong>Built with:</strong> HTML5, Bootstrap 5, SCSS, vanilla JavaScript</li>
+        </ul>
+      </div>
+
+      <!-- 01. Introduction -->
+      <section class="doc-section" id="intro">
+        <h2><span class="num">01</span> Introduction</h2>
+        <p>Thank you for purchasing <strong>Shopily</strong>. This document explains how the template is organised and how to edit it. Read <a href="#start">Getting Started</a> first; the rest works as a reference.</p>
+        <div class="cards">
+          <div class="card"><span class="big">32</span><strong>Home demos</strong><span>Main marketplace + 31 niche stores</span></div>
+          <div class="card"><span class="big">202</span><strong>HTML pages</strong><span>Storefront, account and dashboards</span></div>
+          <div class="card"><span class="big">2</span><strong>Dashboards</strong><span>Admin (47 pages) and seller (22 pages)</span></div>
+          <div class="card"><span class="big">2</span><strong>Modes</strong><span>Light / dark, plus RTL on every page</span></div>
+        </div>
+        <h3>Key features</h3>
+        <ul>
+          <li>31 store demos, each with its own header, home page, shop page and product details page.</li>
+          <li>Complete shopping flow: shop, product details, quick view, cart drawer, cart, checkout (2 styles), payment, order success, invoice, order tracking, wishlist and compare.</li>
+          <li>Customer account: dashboard, orders, addresses, reviews, refunds, support tickets, chat and settings.</li>
+          <li>Sign in (customer and seller), register, forgot / reset password and a "Become a Seller" registration page.</li>
+          <li>Admin and seller dashboards with charts, product and order management, POS, wallet, payouts, CMS, staff roles and support tickets.</li>
+          <li>Light and dark mode on every page, remembered across the storefront and dashboards.</li>
+          <li>Right-to-left (RTL) layout for every page with a single attribute.</li>
+          <li>Newsletter popup, cookie consent bar, back-to-top button and an age check for the liquor demo.</li>
+          <li>Responsive from 320px, keyboard accessible, no jQuery dependency.</li>
+          <li>Clean, commented SCSS source with an npm build.</li>
+        </ul>
+        <div class="note">
+          <p><strong>Front-end only.</strong> Shopily is a static HTML template. It has no back-end, database or payment processing. Forms, cart, checkout and dashboards are working demos that you connect to your own back-end or CMS.</p>
+        </div>
+      </section>
+
+      <!-- 02. Getting started -->
+      <section class="doc-section" id="start">
+        <h2><span class="num">02</span> Getting Started</h2>
+        <h3>Requirements</h3>
+        <ul>
+          <li>A code editor, for example <a href="https://code.visualstudio.com/">VS Code</a>.</li>
+          <li>A modern browser (Chrome, Firefox, Safari, Edge; last 2 versions).</li>
+          <li>Optional: <a href="https://nodejs.org/">Node.js</a> 18 or newer, only if you want to compile the SCSS.</li>
+        </ul>
+        <h3>Installation</h3>
+        <ol class="steps">
+          <li><strong>Unzip the package</strong>You get the <code>shopily-html/</code> template folder, with this documentation in <code>shopily-html/documentation/</code>.</li>
+          <li><strong>Open a page</strong>Open <code>shopily-html/index.html</code> in a browser. For the best result serve the folder with a local web server, such as the VS Code <em>Live Server</em> extension, so video embeds and the clipboard behave the same as online.</li>
+          <li><strong>Choose your demo</strong>Each store demo is a folder (<code>fashion/</code>, <code>electronics/</code> …). It links to the shared assets with <code>../assets/…</code> and to the shared pages with <code>../cart.html</code>, <code>../checkout.html</code> and so on. See <a href="#demos">Store Demos</a>.</li>
+          <li><strong>Make it yours</strong>Replace the logo, texts and images, then set your colors. See <a href="#customize">Customization</a>.</li>
+          <li><strong>Upload</strong>Upload the contents of <code>shopily-html/</code> to your hosting. You can delete demos you don't use (see below). See <a href="#deploy">Deployment</a> for the full steps.</li>
+        </ol>
+        <h3>Removing demos you don't need</h3>
+        <p>Every demo folder is independent. To keep only one store, for example fashion:</p>
+        <ol>
+          <li>Delete the other demo folders and their image folders in <code>assets/img/&lt;demo&gt;/</code>.</li>
+          <li>Keep the shared root pages (<code>cart.html</code>, <code>checkout.html</code> …) and <code>assets/</code>.</li>
+          <li>Point the logo links and the root <code>index.html</code> to your demo, or move the demo's <code>index.html</code> to the root and change its <code>../</code> paths to <code>./</code>.</li>
+        </ol>
+      </section>
+
+      <!-- 03. Files & folders -->
+      <section class="doc-section" id="files">
+        <h2><span class="num">03</span> Files & Folders</h2>
+        <div class="code">
+          <span class="code-label">package contents</span>
+<pre class="tree"><code><span class="dir">shopily-html/</span>
+├── index.html                Main multi-category marketplace home
+├── *.html                    Shared pages: shop, cart, checkout, account, blog …
+├── <span class="dir">&lt;demo&gt;/</span>                  One folder per store demo (31), e.g. fashion/
+│   ├── index.html            Store home page
+│   ├── shop.html             Product grid / list
+│   ├── product-details.html  Single product
+│   └── restaurants.html      Restaurants listing (restaurant/ only)
+├── <span class="dir">admin/</span>                    Admin dashboard (47 pages)
+├── <span class="dir">seller/</span>                   Seller dashboard (22 pages)
+├── <span class="dir">assets/</span>
+│   ├── <span class="dir">css/</span>                  style.css (compiled) + plugin CSS
+│   ├── <span class="dir">sass/</span>                 SCSS source of style.css
+│   ├── <span class="dir">js/</span>                   main.js, dashboard*.js + plugin scripts
+│   ├── <span class="dir">img/</span>                  Images, one sub-folder per demo
+│   └── <span class="dir">fonts/</span>                Font Awesome icon fonts
+├── package.json              npm scripts to compile the SCSS
+└── <span class="dir">documentation/</span>            This documentation</code></pre>
+        </div>
+      </section>
+
+      <!-- 04. Demos -->
+      <section class="doc-section" id="demos">
+        <h2><span class="num">04</span> Store Demos</h2>
+        <p>Each demo has <code>index.html</code>, <code>shop.html</code> and <code>product-details.html</code>, its own header design and a matching footer. The Restaurant demo also has <code>restaurants.html</code>, a restaurants listing page. The links below open each demo's home page from this package.</p>
+        <ul class="demo-grid">
+          <li><a href="../index.html">Main Marketplace<small>index.html</small></a></li>
+          <li><a href="../artwork/index.html">Artwork<small>artwork/</small></a></li>
+          <li><a href="../autopart/index.html">Auto Parts<small>autopart/</small></a></li>
+          <li><a href="../bicycle/index.html">Bicycle<small>bicycle/</small></a></li>
+          <li><a href="../bookstore/index.html">Bookstore<small>bookstore/</small></a></li>
+          <li><a href="../cosmetics/index.html">Cosmetics<small>cosmetics/</small></a></li>
+          <li><a href="../electronics/index.html">Electronics<small>electronics/</small></a></li>
+          <li><a href="../fashion/index.html">Fashion<small>fashion/</small></a></li>
+          <li><a href="../flower/index.html">Flower<small>flower/</small></a></li>
+          <li><a href="../footware/index.html">Footwear<small>footware/</small></a></li>
+          <li><a href="../furniture/index.html">Furniture<small>furniture/</small></a></li>
+          <li><a href="../gaming/index.html">Gaming<small>gaming/</small></a></li>
+          <li><a href="../gardening/index.html">Gardening<small>gardening/</small></a></li>
+          <li><a href="../grocery1/index.html">Grocery 1<small>grocery1/</small></a></li>
+          <li><a href="../grocery2/index.html">Grocery 2<small>grocery2/</small></a></li>
+          <li><a href="../grocery3/index.html">Grocery 3<small>grocery3/</small></a></li>
+          <li><a href="../jewelry/index.html">Jewelry<small>jewelry/</small></a></li>
+          <li><a href="../lingerie/index.html">Lingerie<small>lingerie/</small></a></li>
+          <li><a href="../liquor/index.html">Liquor<small>liquor/</small></a></li>
+          <li><a href="../marketplace1/index.html">Marketplace 1<small>marketplace1/</small></a></li>
+          <li><a href="../marketplace2/index.html">Marketplace 2<small>marketplace2/</small></a></li>
+          <li><a href="../music/index.html">Music<small>music/</small></a></li>
+          <li><a href="../organic-food-1/index.html">Organic Food 1<small>organic-food-1/</small></a></li>
+          <li><a href="../organic-food-2/index.html">Organic Food 2<small>organic-food-2/</small></a></li>
+          <li><a href="../perfume/index.html">Perfume<small>perfume/</small></a></li>
+          <li><a href="../petfood/index.html">Pet Food<small>petfood/</small></a></li>
+          <li><a href="../pharmacy/index.html">Pharmacy<small>pharmacy/</small></a></li>
+          <li><a href="../pottery/index.html">Pottery<small>pottery/</small></a></li>
+          <li><a href="../restaurant/index.html">Restaurant<small>restaurant/</small></a></li>
+          <li><a href="../showpiece/index.html">Showpiece<small>showpiece/</small></a></li>
+          <li><a href="../sunglass/index.html">Sunglass<small>sunglass/</small></a></li>
+          <li><a href="../watch/index.html">Watch<small>watch/</small></a></li>
+        </ul>
+        <div class="note warn">
+          <p><strong>Liquor demo:</strong> it shows an age confirmation popup on the first visit. The answer is stored in the browser (<code>liquorAgeVerified</code>). Clear the site data to see it again.</p>
+        </div>
+      </section>
+
+      <!-- 05. Pages -->
+      <section class="doc-section" id="pages">
+        <h2><span class="num">05</span> Pages</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Group</th><th>Pages</th></tr></thead>
+            <tbody>
+              <tr><td>Shop</td><td class="wrap">shop.html, shop-v2.html, product-details.html, cart.html, checkout.html, checkout-v2.html, payment.html, order-success.html, coupon.html, wishlist.html, compare.html, track-order.html, invoice.html</td></tr>
+              <tr><td>Sign in / up</td><td class="wrap">login.html (customer and seller tabs; <code>login.html#seller</code> opens the seller tab), register.html, forgot-password.html, reset-password.html, seller-register.html</td></tr>
+              <tr><td>Customer account</td><td class="wrap">account-dashboard.html, orders.html, order-details.html, address.html, address-edit.html, reviews.html, refund.html, settings.html, chat-box.html, create-support-ticket.html</td></tr>
+              <tr><td>Content</td><td class="wrap">about-us.html, blog.html, blog-details.html, contact-us.html, faq.html, terms-condition.html, seller-home.html, stores.html, 404.html</td></tr>
+              <tr><td>Admin dashboard</td><td class="wrap"><code>admin/</code>: overview, products, categories, attributes, orders & order details, POS, customers, sellers, seller commission & payouts, withdraw and refund requests, wallet, blog & blog categories, pages, templates, testimonials, subscribers, reviews, staff & roles, payment and email settings, support tickets, chat, profile</td></tr>
+              <tr><td>Seller dashboard</td><td class="wrap"><code>seller/</code>: overview, products, categories, attributes, orders & order details, POS, coupons, wallet, withdraw requests, commission history, refund requests, support tickets, chat, profile</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The 404 page works as a real error page only once your server uses it. On Apache, for example, add <code>ErrorDocument 404 /404.html</code> to <code>.htaccess</code>.</p>
+      </section>
+
+      <!-- 06. HTML structure -->
+      <section class="doc-section" id="structure">
+        <h2><span class="num">06</span> HTML Structure</h2>
+        <p>All storefront pages share the same layout:</p>
+        <div class="anatomy" aria-label="Page layout">
+          <div><span>Header (top bar, logo, search, menu)</span><code>header.cs_site_header</code></div>
+          <div class="main-area"><span>Page sections</span><code>section</code></div>
+          <div><span>Footer</span><code>footer.cs_footer</code></div>
+          <div><span>Cookie bar, newsletter popup, scripts</span><code>#cookieBar, #newsletterPopup</code></div>
+        </div>
+        <div class="code">
+          <span class="code-label">fashion/index.html (simplified)</span>
+<pre><code><span class="c-tag">&lt;head&gt;</span>
+  <span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-val">"stylesheet"</span> <span class="c-attr">href</span>=<span class="c-val">"../assets/css/bootstrap.min.css"</span><span class="c-tag">&gt;</span>
+  <span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-val">"stylesheet"</span> <span class="c-attr">href</span>=<span class="c-val">"../assets/css/swiper.min.css"</span><span class="c-tag">&gt;</span>
+  <span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-val">"stylesheet"</span> <span class="c-attr">href</span>=<span class="c-val">"../assets/css/tom-select.min.css"</span><span class="c-tag">&gt;</span>
+  <span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-val">"stylesheet"</span> <span class="c-attr">href</span>=<span class="c-val">"../assets/css/fontawesome.min.css"</span><span class="c-tag">&gt;</span>
+  <span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-val">"stylesheet"</span> <span class="c-attr">href</span>=<span class="c-val">"../assets/css/style.css"</span><span class="c-tag">&gt;</span>
+<span class="c-tag">&lt;/head&gt;</span>
+<span class="c-tag">&lt;body&gt;</span>
+  <span class="c-tag">&lt;header</span> <span class="c-attr">class</span>=<span class="c-val">"cs_site_header cs_header_fashion"</span><span class="c-tag">&gt;</span> … <span class="c-tag">&lt;/header&gt;</span>
+  <span class="c-tag">&lt;section&gt;</span> … <span class="c-tag">&lt;/section&gt;</span>
+  <span class="c-tag">&lt;footer</span> <span class="c-attr">class</span>=<span class="c-val">"cs_footer"</span><span class="c-tag">&gt;</span> … <span class="c-tag">&lt;/footer&gt;</span>
+
+  <span class="c-tag">&lt;script</span> <span class="c-attr">src</span>=<span class="c-val">"../assets/js/swiper.min.js"</span><span class="c-tag">&gt;&lt;/script&gt;</span>
+  <span class="c-tag">&lt;script</span> <span class="c-attr">src</span>=<span class="c-val">"../assets/js/tom-select.min.js"</span><span class="c-tag">&gt;&lt;/script&gt;</span>
+  <span class="c-tag">&lt;script</span> <span class="c-attr">src</span>=<span class="c-val">"../assets/js/main.js"</span><span class="c-tag">&gt;&lt;/script&gt;</span>
+<span class="c-tag">&lt;/body&gt;</span></code></pre>
+        </div>
+        <ul>
+          <li>Pages in the root folder use <code>assets/…</code>; pages inside a demo, <code>admin/</code> or <code>seller/</code> folder use <code>../assets/…</code>.</li>
+          <li>Each demo header is scoped with <code>.cs_header_&lt;demo&gt;</code> and styled in <code>assets/sass/headers/_&lt;demo&gt;.scss</code>.</li>
+          <li>Below 1200px the main menu turns into an off-canvas menu. <code>main.js</code> adds the hamburger button automatically.</li>
+          <li>Comment markers such as <code>&lt;!-- Start Hero Section --&gt;</code> / <code>&lt;!-- End Hero Section --&gt;</code> make sections easy to find, copy or remove.</li>
+        </ul>
+      </section>
+
+      <!-- 07. Customization -->
+      <section class="doc-section" id="customize">
+        <h2><span class="num">07</span> Customization</h2>
+
+        <h3>Logo & favicon</h3>
+        <p>The logo is an <code>&lt;img&gt;</code> in the header and footer: replace the file or change its <code>src</code>. Demo logos are in <code>assets/img/header/&lt;demo&gt;/</code>; the main logo is <code>assets/img/logo.svg</code>. The favicon is <code>assets/img/favicon.webp</code>, linked in every page <code>&lt;head&gt;</code>.</p>
+
+        <h3>Colors</h3>
+        <p>All colors are CSS custom properties defined in <code>assets/sass/default/_variable.scss</code> and compiled into <code>style.css</code>. Change a value and every component follows:</p>
+        <div class="code">
+          <span class="code-label">assets/sass/default/_variable.scss</span>
+<pre><code>:root {
+  --white-color: #fff;
+  --primary-color: #191919;   <span class="c-com">/* headings, dark buttons */</span>
+  --secondary-color: #6e6e6e; <span class="c-com">/* body text */</span>
+  --accent-color: #30a346;    <span class="c-com">/* links, buttons, highlights */</span>
+  --red-color: #ef4b4b;
+  --gray-color1: #f9f9f9;     <span class="c-com">/* light section backgrounds */</span>
+  …
+}</code></pre>
+        </div>
+        <p>Without compiling SCSS, you can override them in your own stylesheet loaded after <code>style.css</code>:</p>
+        <div class="code">
+          <span class="code-label">assets/css/custom.css</span>
+<pre><code>:root {
+  --accent-color: #e4572e;
+}
+.cs_dark {
+  --white-color: #101418;
+}</code></pre>
+        </div>
+        <p>Some demos use their own accent colors (for example restaurant or perfume). Those values are in the demo's header partial in <code>assets/sass/headers/</code>.</p>
+
+        <h3>Fonts</h3>
+        <p>Fonts are self-hosted: the <code>.woff2</code> files live in <code>assets/fonts/</code> and their <code>@font-face</code> rules are in the Sass partial <code>assets/sass/default/_fonts.scss</code>, which is compiled into <code>style.css</code>. No external font CDN is used. To change a font, add its <code>.woff2</code> files and <code>@font-face</code> rules to <code>_fonts.scss</code>, run <code>npm run build</code>, then update the variable:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Variable</th><th>Default</th><th>Used for</th></tr></thead>
+            <tbody>
+              <tr><td><code>--primary-font</code></td><td>Rubik</td><td>Body text on all pages</td></tr>
+              <tr><td><code>--secondary-font</code></td><td>Rubik</td><td>Headings</td></tr>
+              <tr><td><code>--perfume-font</code></td><td>Cormorant Garamond</td><td>Perfume demo</td></tr>
+              <tr><td><code>--sunglass-font</code></td><td>Rufina</td><td>Sunglass demo</td></tr>
+              <tr><td><code>--flower-font</code></td><td>Unna</td><td>Flower demo</td></tr>
+              <tr><td><code>--restaurant-font</code></td><td>Oswald</td><td>Restaurant demo</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Images</h3>
+        <p>Images are grouped per demo in <code>assets/img/&lt;demo&gt;/</code>. Keep the same proportions as the placeholders so layouts stay aligned; WebP is recommended. Give content images meaningful <code>alt</code> text and decorative ones <code>alt=""</code>.</p>
+        <p>Background images are set with a <code>data-src</code> attribute, which <code>main.js</code> turns into a CSS background:</p>
+        <div class="code">
+<pre><code><span class="c-tag">&lt;div</span> <span class="c-attr">class</span>=<span class="c-val">"cs_hero cs_bg_filed"</span> <span class="c-attr">data-src</span>=<span class="c-val">"../assets/img/fashion/hero-bg.webp"</span><span class="c-tag">&gt;</span> … <span class="c-tag">&lt;/div&gt;</span></code></pre>
+        </div>
+
+        <h3>Spacing helpers</h3>
+        <p>Vertical space between sections uses empty helper divs. The first class applies on desktop, the <code>_lg_</code> class below 992px:</p>
+        <div class="code">
+<pre><code><span class="c-tag">&lt;div</span> <span class="c-attr">class</span>=<span class="c-val">"cs_height_100 cs_height_lg_70"</span><span class="c-tag">&gt;&lt;/div&gt;</span></code></pre>
+        </div>
+        <p>Other helpers follow the same naming: margins such as <code>cs_mb_16</code>, font sizes such as <code>cs_fs_14</code>, and weights <code>cs_normal</code>, <code>cs_medium</code>, <code>cs_semibold</code>, <code>cs_bold</code>.</p>
+
+        <h3>Menu</h3>
+        <p>The main menu is a nested list. To add a dropdown, give an item the class <code>menu-item-has-children</code> and a child <code>&lt;ul&gt;</code>:</p>
+        <div class="code">
+<pre><code><span class="c-tag">&lt;li</span> <span class="c-attr">class</span>=<span class="c-val">"menu-item-has-children"</span><span class="c-tag">&gt;</span>
+  <span class="c-tag">&lt;a</span> <span class="c-attr">href</span>=<span class="c-val">"shop.html"</span><span class="c-tag">&gt;</span>Shop<span class="c-tag">&lt;/a&gt;</span>
+  <span class="c-tag">&lt;ul&gt;</span>
+    <span class="c-tag">&lt;li&gt;&lt;a</span> <span class="c-attr">href</span>=<span class="c-val">"shop.html"</span><span class="c-tag">&gt;</span>Shop Grid<span class="c-tag">&lt;/a&gt;&lt;/li&gt;</span>
+    <span class="c-tag">&lt;li&gt;&lt;a</span> <span class="c-attr">href</span>=<span class="c-val">"product-details.html"</span><span class="c-tag">&gt;</span>Product Details<span class="c-tag">&lt;/a&gt;&lt;/li&gt;</span>
+  <span class="c-tag">&lt;/ul&gt;</span>
+<span class="c-tag">&lt;/li&gt;</span></code></pre>
+        </div>
+      </section>
+
+      <!-- 08. CSS & SCSS -->
+      <section class="doc-section" id="css">
+        <h2><span class="num">08</span> CSS & SCSS</h2>
+        <p>All template styles are in one file, <code>assets/css/style.css</code>, compiled from <code>assets/sass/style.scss</code>. The CSS file is ready to use; you only need the SCSS if you prefer to edit the source.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Folder</th><th>Contents</th></tr></thead>
+            <tbody>
+              <tr><td><code>sass/default/</code></td><td class="wrap">Color and font variables, typography</td></tr>
+              <tr><td><code>sass/common/</code></td><td class="wrap">Spacing, general helpers, header, footer, slider, video modal, preloader, dark mode, RTL, accessibility</td></tr>
+              <tr><td><code>sass/headers/</code></td><td class="wrap">One partial per demo header (<code>_fashion.scss</code>, <code>_watch.scss</code> …)</td></tr>
+              <tr><td><code>sass/shortcode/</code></td><td class="wrap">Components: hero, cards, products, product details, cart, checkout, tabs, FAQ, blog, testimonials, newsletter. <code>_extras.scss</code> holds the auth pages, stores, tracking, invoice, 404, compare, quick view, newsletter popup and cookie bar.</td></tr>
+              <tr><td><code>sass/dashboard/</code></td><td class="wrap">Admin and seller dashboards, scoped to <code>.cs_dashboard_body</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Compiling SCSS</h3>
+        <p>Install Node.js 18+, open a terminal in <code>shopily-html/</code> and run:</p>
+        <div class="code">
+          <span class="code-label">terminal</span>
+<pre><code>npm install      <span class="c-com"># once: installs Sass, PostCSS and Autoprefixer</span>
+npm run build    <span class="c-com"># compiles and prefixes assets/css/style.css (readable) and style.min.css (minified)</span>
+npm run dev      <span class="c-com"># watches the SCSS and recompiles style.css on every save</span></code></pre>
+        </div>
+        <p>The pages load the readable <code>style.css</code>. For production you can switch the <code>&lt;link&gt;</code> to <code>style.min.css</code>; both are built from the same SCSS.</p>
+        <div class="note">
+          <p><strong>Packaging.</strong> <code>npm run package</code> rebuilds the CSS and writes a clean copy to <code>dist/shopily-html/</code> (and <code>dist/shopily-html.zip</code>), without <code>node_modules</code>, editor folders or the live-preview landing page. It also checks that every local link resolves.</p>
+        </div>
+        <div class="note warn">
+          <p><strong>Pick one workflow.</strong> If you edit <code>style.css</code> by hand and later run <code>npm run build</code>, your manual edits are overwritten. Either work in SCSS, or put your changes in a separate <code>custom.css</code> loaded after <code>style.css</code>.</p>
+        </div>
+      </section>
+
+      <!-- 09. Dark mode -->
+      <section class="doc-section" id="dark">
+        <h2><span class="num">09</span> Dark Mode</h2>
+        <p>The sun / moon button (<code>.cs_mode_toggle</code> on the storefront, <code>.cs_dash_mode_toggle</code> in the dashboards) adds or removes the <code>cs_dark</code> class on <code>&lt;body&gt;</code>. The choice is saved in <code>localStorage</code> under the key <code>shopily-theme</code>, so it carries over between the storefront and the dashboards.</p>
+        <ul>
+          <li>Storefront dark values: the <code>.cs_dark</code> block in <code>sass/default/_variable.scss</code>, plus extra rules in <code>sass/common/_dark.scss</code>.</li>
+          <li>Dashboard dark values: <code>.cs_dashboard_body.cs_dark</code> in <code>sass/dashboard/_variables.scss</code>.</li>
+        </ul>
+        <p>To make a page dark by default, add the class in the markup. A visitor's saved choice still wins.</p>
+        <div class="code">
+<pre><code><span class="c-tag">&lt;body</span> <span class="c-attr">class</span>=<span class="c-val">"cs_dark"</span><span class="c-tag">&gt;</span></code></pre>
+        </div>
+        <p>To remove dark mode, delete the toggle button from the header. Nothing else is needed.</p>
+      </section>
+
+      <!-- 10. RTL -->
+      <section class="doc-section" id="rtl">
+        <h2><span class="num">10</span> RTL Support</h2>
+        <p>Switch any page to right-to-left by changing its opening tag:</p>
+        <div class="code">
+<pre><code><span class="c-tag">&lt;html</span> <span class="c-attr">lang</span>=<span class="c-val">"ar"</span> <span class="c-attr">dir</span>=<span class="c-val">"rtl"</span><span class="c-tag">&gt;</span></code></pre>
+        </div>
+        <p>To preview RTL without editing files, add <code>?dir=rtl</code> to any page URL (or <code>?dir=ltr</code> to go back), or use the floating <strong>RTL / LTR</strong> button on the left edge. The choice is remembered while browsing. The button is a demo helper: remove it by setting <code>const DIR_SWITCHER = false;</code> near the top of section 04.1 in <code>assets/js/main.js</code> (storefront) and in <code>assets/js/dashboard.js</code> (dashboards). The small inline script after <code>&lt;body&gt;</code> that applies a saved <code>?dir</code> choice can stay; it does nothing unless a direction was chosen.</p>
+        <p>The mirrored rules are in <code>sass/common/_rtl.scss</code> (storefront) and <code>sass/dashboard/_rtl.scss</code> (dashboards). They are scoped to <code>[dir="rtl"]</code>, so LTR pages are untouched. Sliders and dashboard charts pick up the direction automatically.</p>
+      </section>
+
+      <!-- 11. JavaScript -->
+      <section class="doc-section" id="js">
+        <h2><span class="num">11</span> JavaScript</h2>
+        <p>All scripts are plain JavaScript (no jQuery). Each file runs in its own scope and starts with a table of contents.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>File</th><th>Loaded on</th><th>Purpose</th></tr></thead>
+            <tbody>
+              <tr><td><code>main.js</code></td><td>Storefront pages</td><td class="wrap">Menu, sticky header, dropdowns, dark mode, sliders, video popup, countdown, tabs, grid / list view, quantity buttons, cart drawer, filters, image zoom, coupon copy, age check, quick view, auth forms, order tracking, compare, newsletter popup, cookie consent, custom selects, footer year</td></tr>
+              <tr><td><code>dashboard.js</code></td><td>All dashboard pages</td><td class="wrap">Dark mode, sidebar & submenus, profile dropdown, modals, pill tabs, charts</td></tr>
+              <tr><td><code>dashboard-orders.js</code></td><td>Orders, POS</td><td class="wrap">Order filters, delete row, print invoice, POS product filter and cart</td></tr>
+              <tr><td><code>dashboard-products.js</code></td><td>Products, categories, attributes</td><td class="wrap">Image upload previews, attribute value rows</td></tr>
+              <tr><td><code>dashboard-cms.js</code></td><td>Blog, pages, templates, testimonials</td><td class="wrap">Select-all, image upload, template activate, editor toolbar, tags input</td></tr>
+              <tr><td><code>dashboard-sellers.js</code></td><td>Payout request</td><td class="wrap">Fills the pay and message modals from the clicked row</td></tr>
+              <tr><td><code>dashboard-settings.js</code></td><td>Staff, roles, settings, profile</td><td class="wrap">Check-all, image upload, settings tabs</td></tr>
+              <tr><td><code>dashboard-support.js</code></td><td>Tickets, chat, reviews, refunds</td><td class="wrap">Table filters, reply editor, chat, refund popup</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Every feature checks that its markup exists before running, so removing a section from a page never causes errors. To turn a feature off everywhere, remove its call from the <code>init()</code> list near the top of <code>main.js</code>.</p>
+        <p>Data saved in the browser (<code>localStorage</code>):</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Key</th><th>Stores</th></tr></thead>
+            <tbody>
+              <tr><td><code>shopily-theme</code></td><td>Light / dark choice</td></tr>
+              <tr><td><code>shopily-newsletter-hidden</code></td><td>Newsletter popup dismissed or subscribed</td></tr>
+              <tr><td><code>shopily-cookie-consent</code></td><td><code>accepted</code> or <code>essential</code></td></tr>
+              <tr><td><code>liquorAgeVerified</code></td><td>Age check passed (liquor demo)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 12. Components -->
+      <section class="doc-section" id="components">
+        <h2><span class="num">12</span> Components</h2>
+
+        <h3>Slider</h3>
+        <p>Sliders use <a href="https://swiperjs.com/">Swiper</a> and are configured with data attributes on <code>.cs_slider_container</code>, inside a <code>.cs_slider</code> wrapper:</p>
+        <div class="code">
+<pre><code><span class="c-tag">&lt;div</span> <span class="c-attr">class</span>=<span class="c-val">"cs_slider"</span><span class="c-tag">&gt;</span>
+  <span class="c-tag">&lt;div</span> <span class="c-attr">class</span>=<span class="c-val">"cs_slider_container"</span>
+       <span class="c-attr">data-autoplay</span>=<span class="c-val">"0"</span> <span class="c-attr">data-loop</span>=<span class="c-val">"1"</span> <span class="c-attr">data-speed</span>=<span class="c-val">"600"</span> <span class="c-attr">data-gap</span>=<span class="c-val">"24"</span>
+       <span class="c-attr">data-slides-per-view</span>=<span class="c-val">"responsive"</span>
+       <span class="c-attr">data-xs-slides</span>=<span class="c-val">"1"</span> <span class="c-attr">data-sm-slides</span>=<span class="c-val">"2"</span> <span class="c-attr">data-md-slides</span>=<span class="c-val">"3"</span> <span class="c-attr">data-lg-slides</span>=<span class="c-val">"4"</span><span class="c-tag">&gt;</span>
+    <span class="c-tag">&lt;div</span> <span class="c-attr">class</span>=<span class="c-val">"swiper-wrapper"</span><span class="c-tag">&gt;</span>
+      <span class="c-tag">&lt;div</span> <span class="c-attr">class</span>=<span class="c-val">"swiper-slide"</span><span class="c-tag">&gt;</span> … <span class="c-tag">&lt;/div&gt;</span>
+    <span class="c-tag">&lt;/div&gt;</span>
+  <span class="c-tag">&lt;/div&gt;</span>
+  <span class="c-tag">&lt;button</span> <span class="c-attr">class</span>=<span class="c-val">"cs_left_arrow"</span><span class="c-tag">&gt;</span>…<span class="c-tag">&lt;/button&gt;</span>
+  <span class="c-tag">&lt;button</span> <span class="c-attr">class</span>=<span class="c-val">"cs_right_arrow"</span><span class="c-tag">&gt;</span>…<span class="c-tag">&lt;/button&gt;</span>
+  <span class="c-tag">&lt;div</span> <span class="c-attr">class</span>=<span class="c-val">"swiper-pagination"</span><span class="c-tag">&gt;&lt;/div&gt;</span>
+<span class="c-tag">&lt;/div&gt;</span></code></pre>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Attribute</th><th>Default</th><th>Description</th></tr></thead>
+            <tbody>
+              <tr><td><code>data-autoplay</code></td><td>0</td><td class="wrap"><code>0</code> off, <code>1</code> on (every 6 s), or a delay in ms such as <code>4000</code>. Turned off when the visitor prefers reduced motion.</td></tr>
+              <tr><td><code>data-loop</code></td><td>0</td><td class="wrap"><code>1</code> loops the slides</td></tr>
+              <tr><td><code>data-speed</code></td><td>600</td><td class="wrap">Transition time in ms</td></tr>
+              <tr><td><code>data-center</code></td><td>0</td><td class="wrap"><code>1</code> centers the active slide</td></tr>
+              <tr><td><code>data-fade-slide</code></td><td>0</td><td class="wrap"><code>1</code> uses a fade effect (one slide per view)</td></tr>
+              <tr><td><code>data-gap</code></td><td>24</td><td class="wrap">Space between slides in px</td></tr>
+              <tr><td><code>data-slides-per-view</code></td><td>3</td><td class="wrap">A number, or <code>responsive</code> to use the breakpoint attributes below</td></tr>
+              <tr><td><code>data-xs-slides</code> … <code>data-xxl-slides</code></td><td>1–3</td><td class="wrap">Slides per view from 0 / 575 / 768 / 1024 / 1200 / 1400px (<code>xs</code>, <code>sm</code>, <code>md</code>, <code>lg</code>, <code>xl</code>, <code>xxl</code>)</td></tr>
+              <tr><td><code>data-xs-gap</code> … <code>data-xxl-gap</code></td><td>data-gap</td><td class="wrap">Gap per breakpoint</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Add a <code>.cs_slider_number</code> element inside <code>.cs_slider</code> to show a slide counter.</p>
+
+        <h3>Product card & quick view</h3>
+        <p>Product cards use the classes <code>cs_product_style_1</code>, <code>cs_product_style_2</code> and so on. The eye button (<code>.cs_view_btn</code>) on any card opens the quick view popup. It reads the card's image, title, price, compare price and rating, so no extra markup is needed.</p>
+        <div class="code">
+<pre><code><span class="c-tag">&lt;div</span> <span class="c-attr">class</span>=<span class="c-val">"cs_product_style_9"</span><span class="c-tag">&gt;</span>
+  <span class="c-tag">&lt;div</span> <span class="c-attr">class</span>=<span class="c-val">"cs_product_thumbnail position-relative"</span><span class="c-tag">&gt;</span>
+    <span class="c-tag">&lt;img</span> <span class="c-attr">src</span>=<span class="c-val">"../assets/img/fashion/product-img-1.webp"</span> <span class="c-attr">alt</span>=<span class="c-val">"Casual dress"</span><span class="c-tag">&gt;</span>
+    <span class="c-tag">&lt;div</span> <span class="c-attr">class</span>=<span class="c-val">"cs_wishlist_btns position-absolute"</span><span class="c-tag">&gt;</span>
+      <span class="c-tag">&lt;button</span> <span class="c-attr">type</span>=<span class="c-val">"button"</span> <span class="c-attr">class</span>=<span class="c-val">"cs_wishlist_btn"</span><span class="c-tag">&gt;</span>…<span class="c-tag">&lt;/button&gt;</span>
+      <span class="c-tag">&lt;button</span> <span class="c-attr">type</span>=<span class="c-val">"button"</span> <span class="c-attr">class</span>=<span class="c-val">"cs_view_btn"</span><span class="c-tag">&gt;</span>…<span class="c-tag">&lt;/button&gt;</span> <span class="c-com">&lt;!-- quick view --&gt;</span>
+    <span class="c-tag">&lt;/div&gt;</span>
+  <span class="c-tag">&lt;/div&gt;</span>
+  <span class="c-tag">&lt;div</span> <span class="c-attr">class</span>=<span class="c-val">"cs_product_info"</span><span class="c-tag">&gt;</span>
+    <span class="c-tag">&lt;h3</span> <span class="c-attr">class</span>=<span class="c-val">"cs_product_title"</span><span class="c-tag">&gt;&lt;a</span> <span class="c-attr">href</span>=<span class="c-val">"product-details.html"</span><span class="c-tag">&gt;</span>Casual Dress<span class="c-tag">&lt;/a&gt;&lt;/h3&gt;</span>
+    <span class="c-tag">&lt;span</span> <span class="c-attr">class</span>=<span class="c-val">"cs_price"</span><span class="c-tag">&gt;</span>$30.00<span class="c-tag">&lt;/span&gt;</span> <span class="c-tag">&lt;s</span> <span class="c-attr">class</span>=<span class="c-val">"cs_compare_price"</span><span class="c-tag">&gt;</span>$38.00<span class="c-tag">&lt;/s&gt;</span>
+    <span class="c-tag">&lt;div</span> <span class="c-attr">class</span>=<span class="c-val">"cs_rating"</span> <span class="c-attr">data-rating</span>=<span class="c-val">"4.5"</span><span class="c-tag">&gt;&lt;div</span> <span class="c-attr">class</span>=<span class="c-val">"cs_rating_percentage"</span><span class="c-tag">&gt;&lt;/div&gt;&lt;/div&gt;</span>
+  <span class="c-tag">&lt;/div&gt;</span>
+<span class="c-tag">&lt;/div&gt;</span></code></pre>
+        </div>
+
+        <h3>Star rating</h3>
+        <p>Set the score (0–5, decimals allowed) with <code>data-rating</code> on <code>.cs_rating</code>; the stars fill automatically.</p>
+
+        <h3>Countdown</h3>
+        <p>Offer timers read <code>data-endtime</code> in one of two ways:</p>
+        <ul>
+          <li><strong>A number of hours</strong>, e.g. <code>"720"</code> (30 days, used in the demos): an evergreen offer. The deadline is remembered per page in the visitor's browser, so reloading keeps counting down, and a new cycle starts automatically when it reaches zero. It never shows "Offer Ended".</li>
+          <li><strong>An ISO date</strong>, e.g. <code>"2027-12-31T23:59:59"</code> (visitor's local time), for a real deadline. After that date the timer shows "Offer Ended".</li>
+        </ul>
+        <div class="code">
+<pre><code><span class="c-tag">&lt;div</span> <span class="c-attr">class</span>=<span class="c-val">"cs_countdown"</span> <span class="c-attr">data-endtime</span>=<span class="c-val">"720"</span><span class="c-tag">&gt;</span>
+  <span class="c-tag">&lt;span</span> <span class="c-attr">id</span>=<span class="c-val">"cs_hours"</span><span class="c-tag">&gt;&lt;/span&gt;</span> <span class="c-tag">&lt;span</span> <span class="c-attr">id</span>=<span class="c-val">"cs_minutes"</span><span class="c-tag">&gt;&lt;/span&gt;</span> <span class="c-tag">&lt;span</span> <span class="c-attr">id</span>=<span class="c-val">"cs_seconds"</span><span class="c-tag">&gt;&lt;/span&gt;</span>
+<span class="c-tag">&lt;/div&gt;</span></code></pre>
+        </div>
+
+        <h3>Progress bar</h3>
+        <p>Set the fill in percent with <code>data-progress</code> on <code>.cs_progress</code>, which contains a <code>.cs_progress_in</code> bar.</p>
+
+        <h3>Video popup</h3>
+        <p>Any link with the class <code>cs_video_open</code> opens its <code>href</code> in a popup player. Use an embed URL such as <code>https://www.youtube.com/embed/VIDEO_ID</code>.</p>
+
+        <h3>Image zoom</h3>
+        <p>Give the element around a product image the class <code>cs_zoom_plus</code> to zoom on hover. If the image has a <code>data-src</code>, that (larger) file is used for the zoom.</p>
+
+        <h3>Custom select</h3>
+        <p>Add the class <code>tom_select</code> to a <code>&lt;select&gt;</code> to turn it into the styled dropdown (<a href="https://tom-select.js.org/">Tom Select</a>). An empty first option is shown as the placeholder:</p>
+        <div class="code">
+<pre><code><span class="c-tag">&lt;select</span> <span class="c-attr">name</span>=<span class="c-val">"category"</span> <span class="c-attr">class</span>=<span class="c-val">"tom_select"</span><span class="c-tag">&gt;</span>
+  <span class="c-tag">&lt;option</span> <span class="c-attr">value</span>=<span class="c-val">""</span><span class="c-tag">&gt;</span>Select a category<span class="c-tag">&lt;/option&gt;</span>
+  <span class="c-tag">&lt;option</span> <span class="c-attr">value</span>=<span class="c-val">"fashion"</span><span class="c-tag">&gt;</span>Fashion<span class="c-tag">&lt;/option&gt;</span>
+<span class="c-tag">&lt;/select&gt;</span></code></pre>
+        </div>
+
+        <h3>Newsletter popup</h3>
+        <p>Home pages include <code>#newsletterPopup</code>. It opens 5 seconds after load (unless another popup is open) and stays hidden once the visitor subscribes or ticks "Don't show this again". Delete the block to remove it, or change the delay in section 28 of <code>main.js</code>.</p>
+
+        <h3>Cookie consent</h3>
+        <p>The <code>#cookieBar</code> block appears on the first visit. Buttons with <code>data-cookie="accepted"</code> or <code>data-cookie="essential"</code> save the choice. Load analytics only when <code>localStorage.getItem("shopily-cookie-consent") === "accepted"</code>.</p>
+
+        <h3>Forms</h3>
+        <p>All forms are demos without a submission target. Set their <code>action</code> and <code>method</code> attributes to your back-end endpoint (or your newsletter provider's URL). For preview only, the sign-in form redirects to the customer or seller dashboard; remove that handler in section 26 of <code>main.js</code> when you connect real authentication.</p>
+      </section>
+
+      <!-- 13. Dashboards -->
+      <section class="doc-section" id="dashboard">
+        <h2><span class="num">13</span> Dashboards</h2>
+        <p>The admin (<code>admin/</code>) and seller (<code>seller/</code>) dashboards share one layout: a collapsible sidebar (<code>.cs_dash_sidebar</code>), a top bar and a content area. The <code>&lt;body&gt;</code> has the class <code>cs_dashboard_body</code>, which scopes all dashboard styles.</p>
+        <h3>Dashboard variables</h3>
+        <div class="code">
+          <span class="code-label">assets/sass/dashboard/_variables.scss</span>
+<pre><code>.cs_dashboard_body {
+  --dash-body-bg: #f6f6f6;
+  --dash-card-bg: #fff;
+  --dash-heading: #191919;
+  --dash-text: #6e6e6e;
+  --dash-green: #28843b;
+  --dash-sidebar-width: 345px;
+  --dash-radius: 5px;
+  …
+}</code></pre>
+        </div>
+        <h3>Modals</h3>
+        <p>Open a dashboard modal with <code>data-modal-open="#modalId"</code> on a button, and close it with <code>data-modal-close</code> on any element inside it. <kbd>Esc</kbd> and a click on the backdrop also close it.</p>
+        <h3>Charts</h3>
+        <p>Charts use <a href="https://www.chartjs.org/">Chart.js</a> and only run on pages that include <code>chart.min.js</code> and a matching canvas: <code>#revenueChart</code>, <code>#sellingChart</code>, <code>#activityChart</code> and <code>#overviewChart</code>. The overview doughnut's labels and values can be set in HTML:</p>
+        <div class="code">
+<pre><code><span class="c-tag">&lt;canvas</span> <span class="c-attr">id</span>=<span class="c-val">"overviewChart"</span> <span class="c-attr">data-labels</span>=<span class="c-val">"Available,Withdraw,Pending"</span>
+        <span class="c-attr">data-values</span>=<span class="c-val">"10000,14000,8000"</span> <span class="c-attr">data-prefix</span>=<span class="c-val">"$"</span> <span class="c-attr">data-suffix</span>=<span class="c-val">" USD"</span><span class="c-tag">&gt;&lt;/canvas&gt;</span></code></pre>
+        </div>
+        <p>The other charts read their data from arrays in section 06 of <code>dashboard.js</code>. Replace those arrays with data from your API.</p>
+      </section>
+
+      <!-- 14. Deployment -->
+      <section class="doc-section" id="deploy">
+        <h2><span class="num">14</span> Deployment</h2>
+        <p>Shopily is a static site: plain HTML, CSS, JavaScript and images. It runs on any web host and needs no server-side language, database or Node.js on the server. All links and asset paths are relative, so the site works at a domain root (<code>example.com/</code>) or in a sub-folder (<code>example.com/shop/</code>) without changes.</p>
+
+        <h3>1. Prepare the files</h3>
+        <ol class="steps">
+          <li><strong>Compile the CSS</strong>Skip this if you never edited the SCSS. If you did, run <code>npm run build</code> so <code>assets/css/style.css</code> contains your latest changes, prefixed and minified. <code>npm run dev</code> output is not prefixed for older browsers, so always finish with <code>npm run build</code>. It also writes <code>style.min.css</code> if you prefer to load the minified file.</li>
+          <li><strong>Replace the demo content</strong>Swap the placeholder images, texts, logo and favicon for your own. Remove the demos you don't use (see <a href="#start">Getting Started</a>).</li>
+          <li><strong>Connect the forms</strong>Give every form an <code>action</code> and <code>method</code> pointing to your back-end or form service, and remove the demo sign-in redirect (section 26 of <code>main.js</code>). See <a href="#components">Components → Forms</a>.</li>
+          <li><strong>Check the dates</strong>Set each countdown's <code>data-endtime</code> to a future date, or it shows "Offer Ended".</li>
+        </ol>
+
+        <h3>2. Choose what to upload</h3>
+        <p>Upload the contents of <code>shopily-html/</code>, except the development files below. The site does not use them, and leaving them out keeps your upload smaller:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Leave out</th><th>Why</th></tr></thead>
+            <tbody>
+              <tr><td><code>node_modules/</code></td><td class="wrap">Build tools installed by <code>npm install</code>; only needed on your computer</td></tr>
+              <tr><td><code>assets/sass/</code></td><td class="wrap">SCSS source; browsers only load the compiled <code>assets/css/style.css</code></td></tr>
+              <tr><td><code>package.json</code>, <code>package-lock.json</code></td><td class="wrap">npm configuration for the build</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>3. Upload to your host</h3>
+        <h4>Shared hosting (cPanel, Plesk, FTP)</h4>
+        <ol>
+          <li>Open your host's <em>File Manager</em>, or connect with an FTP client such as <a href="https://filezilla-project.org/">FileZilla</a>.</li>
+          <li>Go to the web root, usually <code>public_html/</code> or <code>www/</code>. To publish in a sub-folder, create it there first.</li>
+          <li>Upload the files. In File Manager it is faster to upload one zip file and use <em>Extract</em>.</li>
+          <li>Make sure <code>index.html</code> sits directly in the web root (or your sub-folder), not inside an extra <code>shopily-html/</code> folder.</li>
+        </ol>
+        <h4>Static hosting (Netlify, Vercel, Cloudflare Pages, GitHub Pages)</h4>
+        <p><code>style.css</code> is already compiled, so these services only need to serve the folder. When the setup asks for build settings, use:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Setting</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Framework preset</td><td class="wrap">None / Other (static HTML)</td></tr>
+              <tr><td>Build command</td><td class="wrap">Leave empty. To build on the server instead, use <code>npm run build</code>; the service then needs <code>package.json</code> and <code>assets/sass/</code>.</td></tr>
+              <tr><td>Publish / output directory</td><td class="wrap">The folder that contains <code>index.html</code> (the project root, often written <code>.</code> or <code>/</code>)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li><strong>Netlify:</strong> the quickest way is to drag the folder onto <a href="https://app.netlify.com/drop">Netlify Drop</a>.</li>
+          <li><strong>Vercel</strong> and <strong>Cloudflare Pages:</strong> import your Git repository, or upload the folder, using the settings above.</li>
+          <li><strong>GitHub Pages:</strong> push the files to a repository, then under <em>Settings → Pages</em> choose <em>Deploy from a branch</em> with the root folder.</li>
+        </ul>
+        <p>These services use <code>404.html</code> as the error page automatically.</p>
+
+        <h3>4. Configure the server (optional)</h3>
+        <p>On Apache hosting, add a <code>.htaccess</code> file to the web root to use the 404 page, compress text files and let browsers cache assets:</p>
+        <div class="code">
+          <span class="code-label">.htaccess</span>
+<pre><code>ErrorDocument 404 /404.html
+
+<span class="c-com"># Compress text files</span>
+&lt;IfModule mod_deflate.c&gt;
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml
+&lt;/IfModule&gt;
+
+<span class="c-com"># Cache CSS, JS, fonts and images for 30 days</span>
+&lt;IfModule mod_expires.c&gt;
+  ExpiresActive On
+  ExpiresByType text/css "access plus 30 days"
+  ExpiresByType application/javascript "access plus 30 days"
+  ExpiresByType font/woff2 "access plus 30 days"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+&lt;/IfModule&gt;</code></pre>
+        </div>
+        <p>On Nginx, the equivalent goes in your <code>server</code> block:</p>
+        <div class="code">
+          <span class="code-label">nginx.conf</span>
+<pre><code>error_page 404 /404.html;
+gzip on;
+gzip_types text/css application/javascript image/svg+xml;
+
+location ~* \.(css|js|woff2|webp|svg)$ {
+  expires 30d;
+}</code></pre>
+        </div>
+        <p>If the site lives in a sub-folder, use that path in the 404 rule, for example <code>/shop/404.html</code>.</p>
+        <div class="note warn">
+          <p><strong>Use HTTPS.</strong> Browsers only allow the coupon "copy" button to write to the clipboard on secure (<code>https://</code>) pages. Most hosts include a free SSL certificate; turn it on before going live.</p>
+        </div>
+        <div class="note">
+          <p><strong>Updating CSS or JS later?</strong> Visitors may still have the old file cached. Add a version to the link when you change it, for example <code>style.css?v=2</code>, so browsers fetch the new file.</p>
+        </div>
+
+        <h3>5. Check the live site</h3>
+        <ul>
+          <li>Open the home page and a few inner pages: shop, product details, cart, checkout, and an admin and seller page if you use them.</li>
+          <li>Open the browser's developer tools (<kbd>F12</kbd>). The <em>Console</em> should show no errors, and the <em>Network</em> tab no red (404) files.</li>
+          <li>Try the menu on a phone, the dark mode toggle, a slider and a popup.</li>
+          <li>Visit a page that doesn't exist to confirm your 404 page appears.</li>
+        </ul>
+      </section>
+
+      <!-- 15. Accessibility -->
+      <section class="doc-section" id="a11y">
+        <h2><span class="num">15</span> Accessibility & Browser Support</h2>
+        <ul>
+          <li>Semantic landmarks, labelled icon buttons and form fields, and visible keyboard focus.</li>
+          <li>Popups move focus inside when they open, close with <kbd>Esc</kbd>, and return focus to the button that opened them.</li>
+          <li>Text colors meet WCAG AA contrast in light and dark mode.</li>
+          <li>Animations and autoplay sliders are turned off when the visitor prefers reduced motion.</li>
+          <li>Layouts work from 320px wide up to large desktop screens.</li>
+        </ul>
+        <p>Supported browsers: the latest 2 versions of Chrome, Firefox, Safari and Edge, including mobile Safari and Chrome.</p>
+      </section>
+
+      <!-- 16. Credits -->
+      <section class="doc-section" id="credits">
+        <h2><span class="num">16</span> Sources & Credits</h2>
+        <h3>Scripts & styles</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Library</th><th>Version</th><th>License</th></tr></thead>
+            <tbody>
+              <tr><td><a href="https://getbootstrap.com/">Bootstrap</a> (CSS)</td><td>5.3.9</td><td>MIT</td></tr>
+              <tr><td><a href="https://swiperjs.com/">Swiper</a></td><td>14.5.0</td><td>MIT</td></tr>
+              <tr><td><a href="https://tom-select.js.org/">Tom Select</a></td><td>2.7.0</td><td>Apache 2.0</td></tr>
+              <tr><td><a href="https://www.chartjs.org/">Chart.js</a></td><td>4.6.2</td><td>MIT</td></tr>
+              <tr><td><a href="https://fontawesome.com/">Font Awesome Free</a></td><td>7.3.1</td><td class="wrap">Icons CC BY 4.0, fonts SIL OFL 1.1, code MIT</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Fonts</h3>
+        <p>From <a href="https://fonts.google.com/">Google Fonts</a> under the SIL Open Font License: Rubik, Cormorant Garamond, Rufina, Unna, Oswald, Berkshire Swash, Libre Franklin, Montserrat Alternates.</p>
+        <h3>Images</h3>
+        <p>Images in the live preview are for demonstration only and are <strong>not included</strong> in the download. In the package every demo photo is replaced with a grey placeholder of the same size, so layouts stay intact. Replace them with your own images or images you hold a license for.</p>
+        <p>Icons, logos and illustrations made for this template (SVG files and logo images in <code>assets/img/</code>) are included and covered by your item license.</p>
+      </section>
+
+      <!-- 17. Support -->
+      <section class="doc-section" id="support">
+        <h2><span class="num">17</span> Support</h2>
+        <p>If this documentation doesn't answer your question, contact us through the support tab on our ThemeForest profile page. Please include your purchase code and, if possible, a link or screenshot.</p>
+        <p>Support covers questions about the template's features, bugs and the included files. It doesn't include custom development, back-end integration or third-party plugins.</p>
+        <h3>Common questions</h3>
+        <h4>A video or the copy button doesn't work when I open the file directly.</h4>
+        <p>Browsers restrict some features on <code>file://</code> pages. Serve the folder with a local server (for example VS Code Live Server).</p>
+        <h4>My CSS changes disappeared.</h4>
+        <p>Running <code>npm run build</code> regenerates <code>style.css</code> from the SCSS. Make changes in SCSS or in a separate <code>custom.css</code>; see <a href="#css">CSS & SCSS</a>.</p>
+        <h4>The countdown says "Offer Ended".</h4>
+        <p>Its <code>data-endtime</code> date is in the past. Set a future date; see <a href="#components">Components</a>.</p>
+        <h4>The newsletter popup or cookie bar no longer appears.</h4>
+        <p>They show once per browser. Clear the site data (or the <code>localStorage</code> keys listed under <a href="#js">JavaScript</a>) to see them again.</p>
+      </section>
+
+      <!-- 18. Changelog -->
+      <section class="doc-section" id="changelog">
+        <h2><span class="num">18</span> Changelog</h2>
+        <div class="code">
+          <span class="code-label">changelog.txt</span>
+<pre><code>Version 1.0.0
+- Initial release</code></pre>
+        </div>
+      </section>
+
+      <footer class="doc-footer">
+        <p>Shopily &middot; Multivendor eCommerce Website HTML Template &middot; &copy; Laralink. Thank you for your purchase!</p>
+      </footer>
+    </div>
+  </main>
+  </div>
+
+  <button type="button" class="back-to-top" aria-label="Back to top">
+    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

@@ -1,19 +1,11 @@
-/*==============================================================
-  Dashboard RTL (right-to-left) support
-  ----------------------------------------------------------------
-  Active when the page has <html lang="ar" dir="rtl">. Dashboard
-  pages also load style.css, so the shared fixes in
-  common/_rtl.scss (Bootstrap utilities, arrow icons, LTR phone
-  numbers) apply here too.
-
-  Rules are scoped to :where([dir='rtl']) so each override keeps
-  the specificity of the LTR rule it mirrors; keep this partial the
-  last import in dashboard.scss. When you add a left/right value in
-  a dashboard partial, add its mirror here under the same selector.
-================================================================*/
+/*============================================================
+  39.14 RTL
+==============================================================*/
 
 
-/* ---------- Sidebar ---------- */
+/*========================================================= 
+  Sidebar
+===========================================================*/
 :where([dir='rtl']) .cs_dash_sidebar {
   right: 0;
   left: auto;
@@ -30,7 +22,9 @@
   margin-right: auto;
 }
 
-/* ---------- Main area ---------- */
+/*========================================================= 
+  Main area
+===========================================================*/
 :where([dir='rtl']) .cs_dash_main {
   margin-right: var(--dash-sidebar-width);
   margin-left: 0;
@@ -39,7 +33,7 @@
   text-align: right;
 }
 :where([dir='rtl']) .cs_dash_profile_info .cs_dash_profile_role {
-  text-align: left;
+  text-align: right;
 }
 :where([dir='rtl']) .cs_dash_profile_dropdown {
   left: -30px;
@@ -68,7 +62,9 @@
   }
 }
 
-/* ---------- Table ---------- */
+/*========================================================= 
+  Table
+===========================================================*/
 :where([dir='rtl']) .cs_dash_table th {
   text-align: right;
 }
@@ -76,7 +72,9 @@
   text-align: left;
 }
 
-/* ---------- Forms ---------- */
+/*========================================================= 
+  Forms
+===========================================================*/
 :where([dir='rtl']) .cs_dash_select {
   padding-left: 45px;
   padding-right: 0;
@@ -90,13 +88,17 @@
   transform: translateX(-20px);
 }
 
-/* ---------- Modal ---------- */
+/*========================================================= 
+  Modal
+===========================================================*/
 :where([dir='rtl']) .cs_dash_modal_close {
   left: 20px;
   right: auto;
 }
 
-/* ---------- Stat cards ---------- */
+/*========================================================= 
+  Stat cards
+===========================================================*/
 :where([dir='rtl']) .cs_dash_stat_card {
   padding: 24px 31px 24px 30px;
 }
@@ -104,8 +106,18 @@
   left: 30px;
   right: auto;
 }
+@media (min-width: 1200px) and (max-width: 1599px) {
+  :where([dir='rtl']) .cs_dash_stat_card {
+    padding: 22px 20px;
+  }
+  :where([dir='rtl']) .cs_dash_stat_graph {
+    left: 20px;
+  }
+}
 
-/* ---------- Top products ---------- */
+/*========================================================= 
+  Top products
+===========================================================*/
 :where([dir='rtl']) .cs_dash_top_products p span {
   padding-right: 8px;
   padding-left: 0;
@@ -113,7 +125,9 @@
   border-left: none;
 }
 
-/* ---------- Form modals (category / attribute) ---------- */
+/*========================================================= 
+  Form modals
+===========================================================*/
 :where([dir='rtl']) .cs_dash_prd_value_field {
   margin-left: -44px;
   margin-right: 0;
@@ -124,13 +138,17 @@
   }
 }
 
-/* ---------- Order list: filters ---------- */
+/*========================================================= 
+  Order list: filters
+===========================================================*/
 :where([dir='rtl']) .cs_dash_order_filters .cs_dash_select {
   padding: 9px 10px 9px 40px;
   background-position: left 12px center;
 }
 
-/* ---------- Order details ---------- */
+/*========================================================= 
+  Order details
+===========================================================*/
 :where([dir='rtl']) .cs_dash_order_status_form .cs_dash_select {
   padding: 9px 10px 9px 40px;
   background-position: left 12px center;
@@ -159,7 +177,9 @@
   margin-right: 0;
 }
 
-/* ---------- List card (customers, sellers, payouts, commissions) ---------- */
+/*========================================================= 
+  List card
+===========================================================*/
 :where([dir='rtl']) .cs_dash_people_filter .cs_dash_select {
   padding: 9px 10px 9px 45px;
 }
@@ -171,12 +191,16 @@
   transform: translateX(-20px);
 }
 
-/* ---------- Full-height list card (ticket / review / refund) ---------- */
+/*========================================================= 
+  Full-height list card
+===========================================================*/
 :where([dir='rtl']) .cs_dash_list_card .cs_dash_select {
   padding: 9px 10px 9px 45px;
 }
 
-/* ---------- Ticket reply ---------- */
+/*========================================================= 
+  Ticket reply
+===========================================================*/
 :where([dir='rtl']) .cs_dash_ticket_details .cs_dash_select {
   padding: 9px 10px 9px 45px;
 }
@@ -211,7 +235,9 @@
   margin-left: 0;
 }
 
-/* ---------- Chat ---------- */
+/*========================================================= 
+  Chat
+===========================================================*/
 :where([dir='rtl']) .cs_dash_chat_contacts {
   border-left: 1px solid var(--dash-border);
   border-right: none;
@@ -233,7 +259,9 @@
   padding: 6px 27px 6px 7px;
 }
 
-/* ---------- Product review ---------- */
+/*========================================================= 
+  Product review
+===========================================================*/
 :where([dir='rtl']) .cs_dash_switch.cs_dash_switch_sm span::before {
   left: 25px;
   right: auto;
@@ -270,7 +298,9 @@
   }
 }
 
-/* ---------- Overview cards ---------- */
+/*========================================================= 
+  Overview cards
+===========================================================*/
 :where([dir='rtl']) .cs_dash_wallet_stats .cs_dash_stat_card {
   padding: 30px 31px 30px 90px;
 }
@@ -278,8 +308,18 @@
   left: 30px;
   right: auto;
 }
+@media (min-width: 1200px) and (max-width: 1599px) {
+  :where([dir='rtl']) .cs_dash_wallet_stats .cs_dash_stat_card {
+    padding: 24px 20px 24px 60px;
+  }
+  :where([dir='rtl']) .cs_dash_wallet_stat_icon {
+    left: 18px;
+  }
+}
 
-/* ---------- List toolbar (Bulk action / Apply / filters / search / create) ---------- */
+/*========================================================= 
+  List toolbar
+===========================================================*/
 :where([dir='rtl']) .cs_dash_cms_toolbar .cs_dash_select {
   padding: 9px 10px 9px 40px;
   background-position: left 16px center;
@@ -289,7 +329,9 @@
   margin-left: 0;
 }
 
-/* ---------- Table tweaks ---------- */
+/*========================================================= 
+  Table tweaks
+===========================================================*/
 :where([dir='rtl']) .cs_dash_cms_table .cs_dash_cms_check_cell {
   padding-left: 0;
 }
@@ -301,14 +343,18 @@
   transform: translateX(-20px);
 }
 
-/* ---------- Forms ---------- */
+/*========================================================= 
+  Forms
+===========================================================*/
 :where([dir='rtl']) .cs_dash_cms_form .cs_dash_select,
 :where([dir='rtl']) .cs_dash_blog_form .cs_dash_select {
   padding-left: 45px;
   padding-right: 0;
 }
 
-/* ---------- Blog post form ---------- */
+/*========================================================= 
+  Blog post form
+===========================================================*/
 :where([dir='rtl']) .cs_dash_cms_tags li {
   padding: 2px 10px 2px 6px;
 }
@@ -327,17 +373,23 @@
   }
 }
 
-/* ---------- Search / bulk action ---------- */
+/*========================================================= 
+  Search / bulk action
+===========================================================*/
 :where([dir='rtl']) .cs_dash_set_bulk .cs_dash_select {
   padding: 9px 10px 9px 45px;
 }
 
-/* ---------- Tables ---------- */
+/*========================================================= 
+  Tables
+===========================================================*/
 :where([dir='rtl']) .cs_dash_table .cs_dash_set_check_cell {
   padding-left: 0;
 }
 
-/* ---------- Checkbox ---------- */
+/*========================================================= 
+  Checkbox
+===========================================================*/
 :where([dir='rtl']) .cs_dash_set_checkbox .cs_dash_set_checkbox_box::after {
   right: 6px;
   left: auto;
@@ -349,13 +401,17 @@
   left: auto;
 }
 
-/* ---------- Permissions ---------- */
+/*========================================================= 
+  Permissions
+===========================================================*/
 :where([dir='rtl']) .cs_dash_set_perm_list .cs_dash_set_checkbox {
   padding-left: 20px;
   padding-right: 0;
 }
 
-/* ---------- Confirm modal ---------- */
+/*========================================================= 
+  Confirm modal
+===========================================================*/
 :where([dir='rtl']) .cs_dash_set_confirm_box .cs_dash_card_title {
   padding-left: 30px;
   padding-right: 0;
@@ -365,9 +421,15 @@
     margin-right: var(--dash-rail-width);
     margin-left: 0;
   }
+  :where([dir='rtl']) .cs_dashboard_body.cs_dash_pos_page.cs_sidebar_collapsed .cs_dash_has_sub.cs_flyout > .cs_dash_submenu {
+    right: calc(var(--dash-rail-width) + 10px);
+    left: auto;
+  }
 }
 
-/* ---------- Layout ---------- */
+/*========================================================= 
+  Layout
+===========================================================*/
 :where([dir='rtl']) .cs_dash_pos_select > img {
   right: 10px;
   left: auto;
@@ -384,7 +446,9 @@
   text-align: right;
 }
 
-/* ---------- Cart ---------- */
+/*========================================================= 
+  Cart
+===========================================================*/
 :where([dir='rtl']) .cs_dash_table.cs_dash_pos_cart .cs_no {
   padding-left: 10px;
   padding-right: 0;
@@ -402,7 +466,9 @@
   transform: translate(-50%, -50%) rotate(-90deg);
 }
 
-/* ---------- Totals ---------- */
+/*========================================================= 
+  Totals
+===========================================================*/
 :where([dir='rtl']) .cs_dash_pos_totals {
   padding-left: 18px;
   padding-right: 0;
@@ -431,9 +497,9 @@
   }
 }
 
-/*==============================================================
-05. coupons pages
-================================================================*/
+/*============================================================
+  05. coupons pages
+==============================================================*/
 :where([dir='rtl']) .cs_dash_coupon_modal .cs_dash_modal_close {
   left: 15px;
   right: auto;

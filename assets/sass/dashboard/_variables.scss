@@ -1,6 +1,6 @@
-/*==============================================================
-  01. Dashboard variables
-================================================================*/
+/*============================================================
+  39.01 Variables
+==============================================================*/
 .cs_dashboard_body {
   --dash-body-bg: #f6f6f6;
   --dash-card-bg: #fff;
@@ -9,9 +9,12 @@
   --dash-border: #e8e8e8;
   --dash-soft-bg: rgba(232, 232, 232, 0.3);
   --dash-input-bg: #fff;
-  --dash-green: #30a346;
-  --dash-red: #ef4b4b;
-  --dash-blue: #3f85fe;
+  --dash-green: #28843b;
+  --dash-red: #da3434;
+  --dash-blue: #1f6fe5;
+  --dash-green-fill: #28843b;
+  --dash-red-fill: #da3434;
+  --dash-blue-fill: #1f6fe5;
   --dash-teal: #38cb89;
   --dash-orange: #ffab00;
   --dash-pink: #fa26a0;
@@ -21,6 +24,9 @@
   --dash-radius: 5px;
 
   &.cs_dark {
+    --dash-green: #30a346;
+    --dash-red: #ef4b4b;
+    --dash-blue: #3f85fe;
     --dash-body-bg: #111;
     --dash-card-bg: #191919;
     --dash-heading: #fff;

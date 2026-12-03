@@ -1,8 +1,6 @@
-/*---------------------------------------------------------
-  autopart header
-  Figma: AUTOPART HOME > header > top bar (1955:289) / search bar (1955:311) / nav (1955:357)
-  All categories open state: "Expand menu" (1988:879)
------------------------------------------------------------*/
+/*============================================================
+  07.03 Auto parts header
+==============================================================*/
 .cs_header_autopart {
   .cs_top_header {
     color: #fff;
@@ -158,7 +156,7 @@
       }
     }
 
-    /* Fly-out submenu (Figma "submenu") */
+    /* Fly-out submenu */
     .cs_category_submenu {
       position: absolute;
       top: 0;

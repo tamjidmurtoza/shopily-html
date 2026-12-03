@@ -1,0 +1,104 @@
+/*============================================================
+  40. Accessibility helpers
+==============================================================*/
+:where(
+  .cs_dash_hamburger,
+  .cs_dash_mode_toggle,
+  .cs_dash_pagination > a,
+  .cs_mode_toggle,
+  .cs_top_header_link,
+  .cs_header_dropdown_btn,
+  .cs_header_account_btn,
+  .cs_header_signin_btn,
+  .cs_header_wishlist,
+  .cs_header_icon_btn,
+  .cs_header_search_toggle,
+  .cs_header_cart,
+  .cs_header_locator,
+  .cs_side_menu_btn,
+  .cs_cart_close_btn,
+  .cs_review_btn,
+  .cs_menu_toggle,
+  .cs_menu_dropdown_toggle,
+  .cs_wishlist_btn,
+  .cs_view_btn,
+  .cs_quantity_button
+) {
+  position: relative;
+}
+
+.cs_dash_hamburger,
+.cs_dash_mode_toggle,
+.cs_dash_pagination > a,
+.cs_mode_toggle,
+.cs_top_header_link,
+.cs_header_dropdown_btn,
+.cs_header_account_btn,
+.cs_header_signin_btn,
+.cs_header_wishlist,
+.cs_header_icon_btn,
+.cs_header_search_toggle,
+.cs_header_cart,
+.cs_header_locator,
+.cs_side_menu_btn,
+.cs_cart_close_btn,
+.cs_review_btn,
+.cs_menu_toggle,
+.cs_menu_dropdown_toggle,
+.cs_wishlist_btn,
+.cs_view_btn,
+.cs_quantity_button {
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    min-width: 44px;
+    min-height: 44px;
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* Menu toggles are real <button>s (keyboard + screen reader); keep the old look */
+button.cs_menu_toggle,
+button.cs_menu_dropdown_toggle {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+}
+
+/* Visible keyboard focus for icon-only controls */
+:where(.cs_menu_toggle, .cs_menu_dropdown_toggle, .cs_wishlist_btn, .cs_view_btn, .cs_quantity_button, .cs_input_rating i):focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+.cs_header_search:focus-within {
+  box-shadow: 0 0 0 2px var(--accent-color);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Inline SVG icon sprite (repeated icons are <symbol>s referenced with <use>) */
+.cs_svg_sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}

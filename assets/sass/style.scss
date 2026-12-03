@@ -1,102 +1,216 @@
-/*--------------------------------------------------------------
->> TABLE OF CONTENTS:
-----------------------------------------------------------------
-01. Color Variable
-02. Typography
-03. Spacing
-04. General
-05. Headers
-06. Footer
-07. preloader
-08. Slider
-08. FAQ
-10. Hero
-11. Cards
-12. CTA
-13. Category
-14. Contact
-15. Discount Banner
-16. Iconbox
-17. Post
-18. Products
-19. Product Details
---------------------------------------------------------------*/
+/*============================================================
+  >> TABLE OF CONTENTS
+  Base
+  01. Fonts
+  02. Variables
+  03. Typography
+  04. Spacing
+  05. General
 
-@import 'default/variable';
-@import 'default/typhography';
-@import 'common/spacing';
-@import 'common/general';
-@import 'common/header';
-@import 'headers/main';
-@import 'headers/artwork';
-@import 'headers/autopart';
-@import 'headers/bicycle';
-@import 'headers/bookstore';
-@import 'headers/cosmetics';
-@import 'headers/electronics';
-@import 'headers/fashion';
-@import 'headers/flower';
-@import 'headers/footware';
-@import 'headers/furniture';
-@import 'headers/gaming';
-@import 'headers/gardening';
-@import 'headers/grocery1';
-@import 'headers/grocery2';
-@import 'headers/grocery3';
-@import 'headers/jewelry';
-@import 'headers/lingerie';
-@import 'headers/liquor';
-@import 'headers/marketplace1';
-@import 'headers/marketplace2';
-@import 'headers/music';
-@import 'headers/organic-food-1';
-@import 'headers/organic-food-2';
-@import 'headers/perfume';
-@import 'headers/petfood';
-@import 'headers/pharmacy';
-@import 'headers/pottery';
-@import 'headers/restaurant';
-@import 'headers/showpiece';
-@import 'headers/sunglass';
-@import 'headers/watch';
-@import 'common/footer';
-@import 'common/preloader';
-@import 'common/slider';
-@import 'common/video-modal';
-@import 'shortcode/faq';
-@import 'shortcode/hero';
-@import 'shortcode/cards';
-@import 'shortcode/cart';
-@import 'shortcode/cta';
-@import 'shortcode/category';
-@import 'shortcode/contact';
-@import 'shortcode/discount';
-@import 'shortcode/dashboard';
-@import 'shortcode/iconbox';
-@import 'shortcode/newsletter';
-@import 'shortcode/order-shipping';
-@import 'shortcode/post';
-@import 'shortcode/products';
-@import 'shortcode/productDetails';
-@import 'shortcode/tabs';
-@import 'shortcode/testimonial';
-@import 'common/dark';
-@import 'common/rtl';
+  Layout
+  06. Header
+  07. Demo Headers
+      07.01 Main header
+      07.02 Artwork header
+      07.03 Auto parts header
+      07.04 Bicycle header
+      07.05 Bookstore header
+      07.06 Cosmetics header
+      07.07 Electronics header
+      07.08 Fashion header
+      07.09 Flower header
+      07.10 Footware header
+      07.11 Furniture header
+      07.12 Gaming header
+      07.13 Gardening header
+      07.14 Grocery 1 header
+      07.15 Grocery 2 header
+      07.16 Grocery 3 header
+      07.17 Jewelry header
+      07.18 Lingerie header
+      07.19 Liquor header
+      07.20 Marketplace 1 header
+      07.21 Marketplace 2 header
+      07.22 Music header
+      07.23 Perfume header
+      07.24 Pet food header
+      07.25 Pharmacy header
+      07.26 Pottery header
+      07.27 Restaurant header
+      07.28 Showpiece header
+      07.29 Sunglass header
+      07.30 Watch header
+  08. Footer
 
-/*--------------------------------------------------------------
-  Dashboard (Admin & Seller panel) - scoped to .cs_dashboard_body
---------------------------------------------------------------*/
-@import 'dashboard/variables';
-@import 'dashboard/layout';
-@import 'dashboard/components';
-@import 'dashboard/home';
-@import 'dashboard/products';
-@import 'dashboard/orders';
-@import 'dashboard/customers-sellers';
-@import 'dashboard/support';
-@import 'dashboard/wallet';
-@import 'dashboard/cms';
-@import 'dashboard/staff-settings';
-@import 'dashboard/pos';
-@import 'dashboard/coupons';
-@import 'dashboard/rtl';
+  Components
+  09. Preloader
+  10. Slider
+  11. Video Modal
+  12. Popups (quick view, search modal, newsletter popup, cookie consent)
+  13. Back to Top
+
+  Sections
+  14. Hero
+  15. Cards
+  16. CTA Banner
+  17. Category
+  18. Contact
+  19. Discount Banner
+  20. Iconbox
+  21. Newsletter
+  22. Posts & Post Details
+  23. Tabs
+  24. Testimonials
+
+  Shop
+  25. Products
+  26. Product Details
+  27. Frequently Bought Together
+  28. Cart
+  29. Order & Shipping
+  30. Account Dashboard
+  31. Auth (sign in, register, password, seller signup)
+  32. Store List
+  33. Order Tracking
+  34. Invoice
+  35. Compare
+  36. 404 Page
+
+  Theme
+  37. Dark Mode
+  38. RTL
+
+  Admin & Seller Dashboard (scoped to .cs_dashboard_body)
+  39. Admin & Seller Dashboard
+      39.01 Variables
+      39.02 Layout
+      39.03 Shared components
+      39.04 Home
+      39.05 Products
+      39.06 Orders
+      39.07 Customers & Sellers
+      39.08 Support
+      39.09 Wallet
+      39.10 CMS pages
+      39.11 Staff & Settings
+      39.12 POS
+      39.13 Coupons
+      39.14 RTL
+
+  Accessibility
+  40. Accessibility helpers
+==============================================================*/
+
+/*============================================================
+  Base
+==============================================================*/
+@use 'default/fonts';
+@use 'default/variable';
+@use 'default/typography';
+@use 'common/spacing';
+@use 'common/general';
+
+/*============================================================
+  Layout
+==============================================================*/
+@use 'common/header';
+@use 'headers/main';
+@use 'headers/artwork';
+@use 'headers/autopart';
+@use 'headers/bicycle';
+@use 'headers/bookstore';
+@use 'headers/cosmetics';
+@use 'headers/electronics';
+@use 'headers/fashion';
+@use 'headers/flower';
+@use 'headers/footware';
+@use 'headers/furniture';
+@use 'headers/gaming';
+@use 'headers/gardening';
+@use 'headers/grocery1';
+@use 'headers/grocery2';
+@use 'headers/grocery3';
+@use 'headers/jewelry';
+@use 'headers/lingerie';
+@use 'headers/liquor';
+@use 'headers/marketplace1';
+@use 'headers/marketplace2';
+@use 'headers/music';
+@use 'headers/perfume';
+@use 'headers/petfood';
+@use 'headers/pharmacy';
+@use 'headers/pottery';
+@use 'headers/restaurant';
+@use 'headers/showpiece';
+@use 'headers/sunglass';
+@use 'headers/watch';
+@use 'common/footer';
+
+/*============================================================
+  Components
+==============================================================*/
+@use 'common/preloader';
+@use 'common/slider';
+@use 'common/video-modal';
+@use 'common/popups';
+@use 'common/scrollup';
+
+/*============================================================
+  Sections
+==============================================================*/
+@use 'shortcode/hero';
+@use 'shortcode/cards';
+@use 'shortcode/cta';
+@use 'shortcode/category';
+@use 'shortcode/contact';
+@use 'shortcode/discount';
+@use 'shortcode/iconbox';
+@use 'shortcode/newsletter';
+@use 'shortcode/post';
+@use 'shortcode/tabs';
+@use 'shortcode/testimonial';
+
+/*============================================================
+  Shop
+==============================================================*/
+@use 'shortcode/products';
+@use 'shortcode/productDetails';
+@use 'shortcode/frequently-bought';
+@use 'shortcode/cart';
+@use 'shortcode/order-shipping';
+@use 'shortcode/dashboard';
+@use 'shortcode/auth';
+@use 'shortcode/store-list';
+@use 'shortcode/order-tracking';
+@use 'shortcode/invoice';
+@use 'shortcode/compare';
+@use 'shortcode/error-page';
+
+/*============================================================
+  Theme
+==============================================================*/
+@use 'common/dark';
+@use 'common/rtl';
+
+/*============================================================
+  Admin & Seller Dashboard
+==============================================================*/
+@use 'dashboard/variables' as dash-variables;
+@use 'dashboard/layout' as dash-layout;
+@use 'dashboard/components' as dash-components;
+@use 'dashboard/home' as dash-home;
+@use 'dashboard/products' as dash-products;
+@use 'dashboard/orders' as dash-orders;
+@use 'dashboard/customers-sellers' as dash-customers-sellers;
+@use 'dashboard/support' as dash-support;
+@use 'dashboard/wallet' as dash-wallet;
+@use 'dashboard/cms' as dash-cms;
+@use 'dashboard/staff-settings' as dash-staff-settings;
+@use 'dashboard/pos' as dash-pos;
+@use 'dashboard/coupons' as dash-coupons;
+@use 'dashboard/rtl' as dash-rtl;
+
+/*============================================================
+  Accessibility
+==============================================================*/
+@use 'common/a11y';

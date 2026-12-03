@@ -4,92 +4,123 @@
   - Remove uploaded images
   - Attribute value rows (add / remove)
 ================================================================*/
-(function ($) {
+(() => {
   "use strict";
+
+  const ready = (fn) => {
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", fn);
+    } else {
+      fn();
+    }
+  };
+
+  // Delegated listener on document: handler(e, matchedElement)
+  const on = (type, selector, handler) => {
+    document.addEventListener(type, (e) => {
+      const el = e.target instanceof Element ? e.target.closest(selector) : null;
+      if (el) handler(e, el);
+    });
+  };
 
   function readImage(file, done) {
     if (!file || !/^image\//.test(file.type)) return;
     const reader = new FileReader();
-    reader.onload = function (e) {
+    reader.onload = (e) => {
       done(e.target.result);
     };
     reader.readAsDataURL(file);
   }
 
-  $(function () {
+  ready(() => {
     /* ---------- Single image preview (category image, cover image) ---------- */
-    $(document).on("change", "[data-upload-preview]", function () {
-      const $input = $(this);
-      const $box = $input.closest(".cs_dash_prd_upload");
-      const $cover = $input.closest(".cs_dash_prd_cover");
+    on("change", "[data-upload-preview]", (e, input) => {
+      const box = input.closest(".cs_dash_prd_upload");
+      const cover = input.closest(".cs_dash_prd_cover");
 
-      readImage(this.files[0], function (src) {
-        if ($cover.length) {
-          $cover.children("img").attr("src", src);
-          $cover.removeClass("cs_empty");
+      readImage(input.files?.[0], (src) => {
+        if (cover) {
+          cover.querySelectorAll(":scope > img").forEach((img) => img.setAttribute("src", src));
+          cover.classList.remove("cs_empty");
           return;
         }
-        let $preview = $box.find(".cs_dash_prd_upload_preview");
-        if (!$preview.length) {
-          $preview = $('<img class="cs_dash_prd_upload_preview" alt="Selected image preview">').prependTo($box);
+        if (!box) return;
+        let preview = box.querySelector(".cs_dash_prd_upload_preview");
+        if (!preview) {
+          preview = document.createElement("img");
+          preview.className = "cs_dash_prd_upload_preview";
+          preview.alt = "Selected image preview";
+          box.prepend(preview);
         }
-        $preview.attr("src", src);
-        $box.addClass("cs_has_image");
+        preview.setAttribute("src", src);
+        box.classList.add("cs_has_image");
       });
-      $input.val("");
+      input.value = "";
     });
 
     /* ---------- Thumbnail images ---------- */
-    $(document).on("change", "[data-upload-thumbs]", function () {
-      const $add = $(this).closest(".cs_dash_prd_upload");
-      $.each(this.files, function (i, file) {
-        readImage(file, function (src) {
-          const $thumb = $(
-            '<div class="cs_dash_prd_thumb">' +
-              '<img alt="Product thumbnail">' +
-              '<button type="button" class="cs_dash_prd_img_remove" data-remove-image aria-label="Remove thumbnail image">' +
-              '<img src="../assets/img/dashboard/products/icon-trash-sm.svg" alt="">' +
-              "</button>" +
-              "</div>"
-          );
-          $thumb.children("img").attr("src", src);
-          $thumb.insertBefore($add);
+    on("change", "[data-upload-thumbs]", (e, input) => {
+      const add = input.closest(".cs_dash_prd_upload");
+      [...(input.files || [])].forEach((file) => {
+        readImage(file, (src) => {
+          if (!add) return;
+          const thumb = document.createElement("div");
+          thumb.className = "cs_dash_prd_thumb";
+          thumb.innerHTML =
+            '<img alt="Product thumbnail">' +
+            '<button type="button" class="cs_dash_prd_img_remove" data-remove-image aria-label="Remove thumbnail image">' +
+            '<img src="../assets/img/dashboard/products/icon-trash-sm.svg" alt="">' +
+            "</button>";
+          thumb.querySelector(":scope > img").setAttribute("src", src);
+          add.before(thumb);
         });
       });
-      $(this).val("");
+      input.value = "";
     });
 
     /* ---------- Remove image ---------- */
-    $(document).on("click", "[data-remove-image]", function () {
-      const $cover = $(this).closest(".cs_dash_prd_cover");
-      if ($cover.length) {
-        $cover.addClass("cs_empty");
+    on("click", "[data-remove-image]", (e, btn) => {
+      const cover = btn.closest(".cs_dash_prd_cover");
+      if (cover) {
+        cover.classList.add("cs_empty");
         return;
       }
-      $(this).closest(".cs_dash_prd_thumb").remove();
+      btn.closest(".cs_dash_prd_thumb")?.remove();
     });
 
     /* ---------- Attribute values ---------- */
     let valueCount = 0;
 
-    $(document).on("click", "[data-add-value]", function () {
-      const $list = $(this).closest("form").find(".cs_dash_prd_value_list");
-      const $last = $list.children(".cs_dash_prd_value_row").last();
-      const $row = $last.clone();
-      const id = $list.attr("id") + "_new_" + ++valueCount;
-      $row.find("label").attr("for", id);
-      $row.find("input").attr("id", id).val("");
-      $row.appendTo($list);
-      $row.find("input").trigger("focus");
+    on("click", "[data-add-value]", (e, btn) => {
+      const list = btn.closest("form")?.querySelector(".cs_dash_prd_value_list");
+      const rows = list ? list.querySelectorAll(":scope > .cs_dash_prd_value_row") : [];
+      const last = rows[rows.length - 1];
+      if (!last) return;
+      const row = last.cloneNode(true);
+      const id = `${list.id}_new_${++valueCount}`;
+      row.querySelectorAll("label").forEach((label) => label.setAttribute("for", id));
+      row.querySelectorAll("input").forEach((input) => {
+        input.id = id;
+        input.value = "";
+      });
+      list.append(row);
+      row.querySelector("input")?.focus();
     });
 
-    $(document).on("click", "[data-remove-value]", function () {
-      const $row = $(this).closest(".cs_dash_prd_value_row");
-      if ($row.siblings(".cs_dash_prd_value_row").length) {
-        $row.remove();
+    on("click", "[data-remove-value]", (e, btn) => {
+      const row = btn.closest(".cs_dash_prd_value_row");
+      if (!row) return;
+      const hasSiblings = [...row.parentElement.children].some(
+        (sib) => sib !== row && sib.matches(".cs_dash_prd_value_row")
+      );
+      if (hasSiblings) {
+        row.remove();
       } else {
-        $row.find("input").val("").trigger("focus");
+        row.querySelectorAll("input").forEach((input) => {
+          input.value = "";
+        });
+        row.querySelector("input")?.focus();
       }
     });
   });
-})(jQuery);
+})();

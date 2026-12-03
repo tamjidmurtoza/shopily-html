@@ -1,12 +1,9 @@
-/*---------------------------------------------------------
-  gaming header
-  Figma: GAMING > top bar (1747:2381) + nav (1747:2345) over the hero,
-  GAMING DARK > top bar (1931:1552) + nav (1931:1508) (same, "Light Mode" toggle),
-  PRODUCT DETAILS (1793:1604) / SHOP GRID (1818:830) > hero banner (205px) with the same bars
------------------------------------------------------------*/
+/*============================================================
+  07.12 Gaming header
+==============================================================*/
 .cs_header_gaming {
   color: #fff;
-  background: #191919 url(../img/header/gaming/banner.png) no-repeat center 14px / 100% auto;
+  background: #191919 url(../img/header/gaming/banner.webp) no-repeat center 14px / 100% auto;
 
   .cs_top_header {
     background-color: #191919;
@@ -109,6 +106,11 @@
     left: 0;
     width: 100%;
     background: transparent;
+
+    &.cs_stuck {
+      position: fixed;
+      background: #191919;
+    }
   }
 }
 

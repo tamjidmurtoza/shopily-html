@@ -1,6 +1,7 @@
-/*---------------------------------------------------------
-  grocery3 header
-  Figma: GROSERY3 > hero > top — identical to the grocery2 header,
-  so it reuses the mixin defined in _grocery2.scss.
------------------------------------------------------------*/
+/*============================================================
+  07.16 Grocery 3 header
+  Identical to the grocery2 header, so it reuses the mixin defined in _grocery2.scss.
+==============================================================*/
+@use 'grocery2' as *;
+
 @include cs-grocery-topbar-header(".cs_header_grocery3");

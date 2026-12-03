@@ -1,8 +1,6 @@
-/*---------------------------------------------------------
-  cosmetics header
-  Figma: COSMETICS > hero > header (1468:4039) – no top bar,
-  30px white space above the search row, purple nav bar
------------------------------------------------------------*/
+/*============================================================
+  07.06 Cosmetics header
+==============================================================*/
 .cs_header_cosmetics {
   .cs_main_header_in {
     display: flex;
@@ -58,7 +56,7 @@
     margin-right: 3px;
   }
 
-  /* Figma cart frame is 32px wide: icon + overflowing count bubble */
+  /* Cart frame is 32px wide: icon + overflowing count bubble */
   .cs_header_cart_icon {
     padding-right: 12px;
   }
@@ -98,7 +96,7 @@
   filter: none;
 }
 
-/* Figma centres the nav 23.5px left of the frame centre */
+/* Nav is centred 23.5px left of the frame centre */
 @media (min-width: 1400px) {
   .cs_header_cosmetics .cs_header_nav_in {
     padding-right: 47px;
@@ -128,13 +126,20 @@
 
 @media (max-width: 1199px) {
   .cs_header_cosmetics {
+    .cs_header_nav {
+      background-color: transparent;
+    }
+
     .cs_header_nav_in {
-      justify-content: flex-end;
-      min-height: 60px;
+      min-height: 0;
     }
 
     .cs_nav .cs_menu_toggle {
-      color: #fff;
+      display: none;
+    }
+
+    .cs_header_actions > .cs_menu_toggle {
+      display: inline-block;
     }
 
     .cs_nav .cs_nav_list_wrap {
@@ -174,7 +179,8 @@
 @media (max-width: 575px) {
   .cs_header_cosmetics {
     .cs_header_actions {
-      gap: 24px;
+      gap: 14px;
+      padding-left: 10px;
     }
 
     .cs_account_dropdown {

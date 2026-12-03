@@ -1,8 +1,6 @@
-/*---------------------------------------------------------
-  petfood header
-  Figma: PET FOOD > header (1519:455) over the hero (top bar 1519:454),
-  PRODUCT DETAILS (1568:1643) / SHOP GRID (1580:3741) > header with its own background
------------------------------------------------------------*/
+/*============================================================
+  07.24 Pet food header
+==============================================================*/
 .cs_header_petfood {
   color: #fff;
   background-color: #82105e;
@@ -172,6 +170,10 @@
   .cs_menu_toggle {
     color: #fff;
   }
+
+  .cs_account_dropdown {
+    right: 0;
+  }
 }
 
 /* Home: transparent header over the hero (hero bg shows through) */
@@ -185,6 +187,11 @@
 
     .cs_main_header::before {
       display: none;
+    }
+
+    &.cs_stuck {
+      position: fixed;
+      background-color: #82105e;
     }
   }
 }
@@ -266,7 +273,7 @@
     }
 
     .cs_account_dropdown {
-      right: -50px;
+      right: 0;
     }
   }
 }
