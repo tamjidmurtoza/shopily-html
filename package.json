@@ -5,9 +5,7 @@
   "description": "Shopily - Multivendor eCommerce Marketplace Template With Admin & Seller Dashboard",
   "author": "Laralink",
   "scripts": {
-    "build": "npm run build:css && npm run build:min",
-    "build:css": "sass --style=expanded --no-source-map assets/sass/style.scss assets/css/style.css && postcss assets/css/style.css --use autoprefixer --no-map --replace",
-    "build:min": "sass --style=compressed --no-source-map assets/sass/style.scss assets/css/style.min.css && postcss assets/css/style.min.css --use autoprefixer --no-map --replace",
+    "build": "sass --style=compressed --no-source-map assets/sass/style.scss assets/css/style.css && postcss assets/css/style.css --use autoprefixer --no-map --replace",
     "dev": "sass --watch --style=expanded --no-source-map assets/sass/style.scss assets/css/style.css",
     "package": "node scripts/package.js"
   },
